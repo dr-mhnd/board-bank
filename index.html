@@ -237,6 +237,9 @@ html[data-pen=erase] mark.hl{cursor:pointer;outline:1px dashed var(--bad)}
 @media(max-width:760px){.hlbar{bottom:84px;right:12px}.hltip{bottom:138px;right:12px}}
 @media print{.hlbar,.hltip{display:none!important}mark.hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 #v-quiz,#v-cards{max-width:980px;margin-inline:auto}
+.lqbtn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;margin-top:18px;padding:14px 18px;border-radius:14px;border:1.5px dashed var(--br2);background:linear-gradient(135deg,#1a756b22,#47aa9814);color:var(--ink);font:800 15.5px Cairo;cursor:pointer;text-align:start;transition:.2s}
+.lqbtn:hover{background:linear-gradient(135deg,#1a756b44,#47aa9826);border-style:solid;transform:translateY(-1px)}
+.lqbtn small{font-weight:600;color:var(--mute);font-size:12.5px;margin-inline-start:auto}
 footer{text-align:center;padding:10px 0 30px;color:var(--mute);font-size:13px}
 footer .sign{color:var(--br2);font-size:24px;margin:0 0 4px}
 footer .sign::before{display:none}
@@ -577,7 +580,9 @@ function drawStudy(){
   gi.forEach((x,j)=>{const l=x.l,e=l&&LSEN[l.k],aid=`ls-${g}-${j}`;
    const title=l?(en&&e?e.n:l.n):(en?"Miscellaneous":"متفرقات"),bul=l?(en&&e?e.b:l.b):[];
    toc+=`<a href="#${aid}">${esc(title)} (${x.qs.length})</a>`;
+   const np=l?Math.min(12,lessonPool(l.k,g,list).length):0;
    html+=`<div class="les ${en?"en":""}" id="${aid}"><h3>📖 ${esc(title)} <em>${x.qs.length} ${en?(x.qs.length>1?"questions":"question"):"سؤال"}</em></h3>${bul.length?`<ul>${bul.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}
+   ${np?`<button class="lqbtn noprint" data-lq="${l.k}" data-lg="${g}">🎯 ${en?`Test yourself on this lesson · ${np} new questions`:`امتحن حالك بهاد الدرس · ${np} سؤال جديد`}<small>${en?"not from this model":"مش من هاد النموذج"}</small></button>`:""}
    <details><summary>${en?"Key facts tested in this model — answers (open after studying)":"الحقائق اللي بيسأل عنها النموذج — فيها الأجوبة (افتحها بعد ما تدرس)"}</summary>${x.qs.map(i=>{const q=Q[i];return`<div class="kf">${esc(q.q)}<b>✓ ${esc(q.o[q.a])}</b></div>`}).join("")}</details></div>`})});
  const s=SS["m"+k],h=MH[k];
  $("#v-study").innerHTML=`<div class="card"><div class="row"><div><div class="muted">${en?"Study guide":"ملف الدراسة"}</div><h2 style="margin:2px 0 0">${en?`Model ${k+1} — lessons to study`:`نموذج ${k+1} — الدروس اللي لازم تدرسها`}</h2></div><span class="sp"></span>
@@ -586,6 +591,16 @@ function drawStudy(){
  <div class="row noprint" style="margin-top:14px"><button class="btn" data-mod="${k}">${s?"كمّل النموذج":h?"أعد حلّ النموذج":"ابدأ النموذج"}</button><button class="btn soft" id="print">🖨 اطبع أو احفظ PDF</button><button class="btn ghost" data-v="models">كل النماذج</button></div>
  <div class="toc noprint">${toc}</div></div>${html}`;
 }
+let LIX=null;
+function lessonPool(lk,g,excl){
+ if(!LIX){LIX={};Q.forEach((q,i)=>{const l=lessonFor(q);if(l)(LIX[l.k]||(LIX[l.k]=[])).push(i)})}
+ const ex=new Set(excl),L0=LS.find(l=>l.k===lk);
+ let p=(LIX[lk]||[]).filter(i=>!ex.has(i)&&grpOf(Q[i].t)===g);
+ if(p.length<8&&L0){const have=new Set(p);Q.forEach((q,i)=>{if(!ex.has(i)&&!have.has(i)&&q.t===L0.t&&grpOf(q.t)===g){const l=lessonFor(q);if(!l||l.k===lk||l.t===L0.t)p.push(i)}})}
+ return p}
+function lessonQuiz(lk,g){const l=LS.find(x=>x.k===lk),e=LSEN[lk];
+ const p=shuf(lessonPool(lk,g,MODELS[SG.k]));if(!p.length){alert("ما في أسئلة إضافية لهاد الدرس.");return}
+ begin({key:"ls:"+lk,title:`امتحن حالك · ${l?(SG.lang==="en"&&e?e.n:l.n):""}`,exam:false,list:p.slice(0,12)})}
 function openStudy(k){SG.k=k;view("study");drawStudy()}
 
 /* ---------- history ---------- */
@@ -692,6 +707,7 @@ document.addEventListener("click",e=>{
  if(d.v){if(d.v==="cards")FC=null;view(d.v);return}
  if(d.res){resume(d.res);return}
  if(d.study!==undefined){openStudy(+d.study);return}
+ if(d.lq!==undefined){lessonQuiz(d.lq,d.lg);return}
  if(d.lang){SG.lang=d.lang;drawStudy();return}
  if(b.id==="print"){document.querySelectorAll(".les details").forEach(x=>x.open=false);print();return}
  if(d.mod!==undefined){const k=+d.mod;if(SS["m"+k])resume("m"+k);else begin({key:"m"+k,title:`نموذج ${k+1}`,model:k,exam:true,mins:DUR,list:MODELS[k].slice()});return}
