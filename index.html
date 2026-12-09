@@ -551,7 +551,7 @@ function drawResult(){
  <div class="card"><h2>حسب الموضوع</h2>${Object.keys(by).sort((a,b)=>by[a].c/by[a].n-by[b].c/by[b].n).map(k=>bar(T[k],by[k].c,by[k].n)).join("")}</div>
  ${wr.length?`<div class="card" id="lsum"><h2>الدروس اللي غلطت فيها: راجعها منيح</h2><p class="muted" style="margin:0 0 14px">كل درس معه ملخّصه والأسئلة اللي غلطت فيها مع الجواب الصح وشرحه.</p>${lsum}</div>`:""}
  <div class="card"><div class="row"><h2 style="margin:0">مراجعة كل الأسئلة</h2><span class="sp"></span><button class="chip" id="onlyW" aria-pressed="false">الغلط بس</button></div>
- ${list.map((i,c)=>{const q=Q[i],o=ord[c],a=ans[c];return`<div class="rv" data-ok="${ok[c]}"><div class="qtop"><b>${c+1}.</b>${meta(q)}<span class="sp"></span><span style="color:${ok[c]?"var(--ok)":"var(--bad)"};font-weight:700">${ok[c]?"✓ صح":a===null?"— بدون جواب":"✗ غلط"}</span></div><p class="stem" style="margin-top:8px">${esc(q.q)}</p><div class="exp"><span class="ans g">✓ ${esc(q.o[q.a])}</span>${a!==null&&!ok[c]?`<span class="ans r">✗ You chose: ${esc(q.o[o[a]])}</span>`:""}${esc(q.e)}</div><button class="chip" data-l="${i}" style="margin-top:10px">📖 راجع الدرس</button> <button class="chip aiask hide" data-ask="${i}" style="margin-top:10px">💬 اسأل د. مهند</button><div></div></div>`}).join("")}</div>`;
+ ${list.map((i,c)=>{const q=Q[i],o=ord[c],a=ans[c];return`<div class="rv" data-ok="${ok[c]}"><div class="qtop"><b>${c+1}.</b>${meta(q)}<span class="sp"></span><span style="color:${ok[c]?"var(--ok)":"var(--bad)"};font-weight:700">${ok[c]?"✓ صح":a===null?"— بدون جواب":"✗ غلط"}</span></div><p class="stem" style="margin-top:8px">${esc(q.q)}</p><div class="exp"><span class="ans g">✓ ${esc(q.o[q.a])}</span>${a!==null&&!ok[c]?`<span class="ans r">✗ You chose: ${esc(q.o[o[a]])}</span>`:""}${fmtExp(q.e)}</div><button class="chip" data-l="${i}" style="margin-top:10px">📖 راجع الدرس</button> <button class="chip aiask hide" data-ask="${i}" data-ch="${a!=null?o[a]:""}" style="margin-top:10px">💬 اشرحلي هاد السؤال</button><div></div></div>`}).join("")}</div>`;
 }
 
 /* ---------- flashcards ---------- */
@@ -629,15 +629,17 @@ function drawHistory(){
 }
 
 /* ---------- AI assistant: د. مهند ---------- */
-let SAMPLE=null,AIQ=null,AIH=[],AIBUSY=false,AICTRL=null;
+let AIC=null,SAMPLE=null,AIQ=null,AIH=[],AIBUSY=false,AICTRL=null;
 function aiCurrent(){
- if(AIQ!=null)return{i:AIQ,reveal:true,exam:false};
+ if(AIQ!=null)return{i:AIQ,reveal:true,exam:false,chosen:AIC};
  if(VIEW==="quiz"&&R){const a=R.ans[R.cur];return{i:R.list[R.cur],ord:R.ord[R.cur],ans:a,reveal:!R.exam&&a!==null,exam:R.exam}}
  if(VIEW==="cards"&&FC&&FC.cur<FC.deck.length)return{i:FC.deck[FC.cur].i,reveal:FC.on,exam:false};
  return null}
 function aiCtxText(){const c=aiCurrent();if(!c)return"";const q=Q[c.i],l=lessonFor(q);
  let t=`السؤال اللي قدّام الطالب (${T[q.t]}):\n${q.q}\nالخيارات:\n${q.o.map((x,j)=>`${L[j]}. ${x}`).join("\n")}`;
  if(c.reveal)t+=`\nالجواب الصح حسب البنك: ${q.o[q.a]}\nشرح البنك: ${q.e}`;
+ if(c.chosen!=null&&c.chosen!==""&&Q[c.i].o[c.chosen]!=null)t+=`
+الطالب اختار: ${q.o[c.chosen]}${+c.chosen===q.a?" (صح)":" (غلط)"}`;
  if(c.ans!=null&&c.ord&&c.reveal)t+=`\nالطالب اختار: ${q.o[c.ord[c.ans]]}`;
  if(l)t+=`\nملخّص الدرس المرتبط (${l.n}): ${l.b.join(" | ")}`;
  if(c.exam&&!c.reveal)t+=`\nتنبيه: الطالب جوّا امتحان تجريبي وما سلّم. ممنوع تحكيله الجواب أو تلمّح لأي خيار هو الصح. اشرح المفاهيم العامة بس، وقلّه إنك بتشرحله الجواب بعد ما يسلّم.`;
@@ -672,10 +674,12 @@ async function aiSend(text){
  }catch(e){out.remove();if(e&&e.name==="AbortError"){}else if(e&&e.code==="not_granted"){aiMsg("e","المساعد مش مفعّل بهاد العرض.");$("#aifab").classList.add("hide")}else if(e&&e.code==="rate_limited")aiMsg("e","كتير أسئلة ورا بعض، استنى شوي وجرّب كمان مرة.");else aiMsg("e","صار خطأ بالاتصال. جرّب كمان مرة.")}
  AIBUSY=false;$("#aisend").disabled=false;AICTRL=null}
 document.addEventListener("click",e=>{const b=e.target.closest("#aifab,#aitop,#aiclose,[data-sug],[data-ask]");if(!b)return;
- if(b.id==="aifab"||b.id==="aitop"){$("#aip").classList.contains("on")?aiClose():(AIQ=null,aiOpen())}
+ if(b.id==="aifab"||b.id==="aitop"){AIC=null;$("#aip").classList.contains("on")?aiClose():(AIQ=null,aiOpen())}
  else if(b.id==="aiclose")aiClose();
  else if(b.dataset.sug)aiSend(b.dataset.sug);
- else if(b.dataset.ask){AIQ=+b.dataset.ask;aiOpen()}});
+ else if(b.dataset.ask){AIQ=+b.dataset.ask;AIC=b.dataset.ch!==undefined&&b.dataset.ch!==""?+b.dataset.ch:null;aiOpen();
+  const q=Q[AIQ];const wrong=AIC!=null&&AIC!==q.a;
+  setTimeout(()=>aiSend(`اشرحلي هاد السؤال: «${q.q.length>110?q.q.slice(0,110)+"…":q.q}»`+(wrong?` — ليش الجواب الصح «${q.o[q.a]}»، وليش اختياري «${q.o[AIC]}» غلط؟`:` — ليش الجواب الصح «${q.o[q.a]}»، وشو لازم أعرف عن باقي الخيارات؟`)),350)}});
 $("#aif").addEventListener("submit",e=>{e.preventDefault();aiSend($("#ait").value)});
 $("#ait").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();aiSend($("#ait").value)}});
 (async()=>{for(let t=0;t<20&&!(window.claude&&typeof window.claude.use==="function");t++)await new Promise(r=>setTimeout(r,250));
