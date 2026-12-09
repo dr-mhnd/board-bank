@@ -179,6 +179,19 @@ details>summary h2::after{content:"  ▾";color:var(--mute);font-size:15px}
 .hist b{display:block}.hist span{font-size:13px;color:var(--mute)}
 .rq{font:14px/1.5 "Open Sans";direction:ltr;text-align:left;margin:6px 0;padding:8px 12px;border-inline-start:3px solid var(--amb);background:var(--s2);border-radius:8px}
 
+.modw{display:flex;flex-direction:column;gap:6px}.modw .mod{flex:1}
+.sbtn{border:1px solid var(--line);background:var(--s2);border-radius:12px;padding:7px 10px;cursor:pointer;font-weight:700;font-size:13px;color:var(--br2)}
+.sbtn:hover{border-color:var(--br2)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.toc a{font-size:13px;text-decoration:none;color:var(--ink);background:var(--s2);border-radius:999px;padding:4px 12px}
+.les{border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px;background:var(--s1);box-shadow:var(--sh);scroll-margin-top:80px}
+.les.en{direction:ltr;text-align:left;font-family:"Open Sans",sans-serif}
+.les h3{font-size:18px;color:var(--br2);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.les h3 em{font-style:normal;font-size:12px;font-weight:700;background:var(--s2);color:var(--ink);padding:2px 9px;border-radius:7px}
+.les ul{margin:10px 0 0;padding-inline-start:20px;line-height:1.85;font-size:15.5px}.les li{margin:5px 0}
+.les details{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.les summary{font-weight:700;font-size:14px;color:var(--mute)}
+.kf{direction:ltr;text-align:left;font:14px/1.6 "Open Sans";padding:9px 12px;border-radius:10px;background:var(--s2);margin-top:8px}.kf b{color:var(--ok);display:block;margin-top:3px}
+.ghd{font-size:15px;font-weight:800;color:var(--mute);margin:22px 4px 10px}
+@media print{.bar,.nav,footer,.noprint{display:none!important}body{background:#fff;color:#000}body::before{display:none}main{padding:0;max-width:none}.les,.card{box-shadow:none;break-inside:avoid;border-color:#ccc}.les h3{color:#0F4A47}}
 footer{text-align:center;padding:10px 0 30px;color:var(--mute);font-size:13px}
 footer .sign{color:var(--br2);font-size:24px;margin:0 0 4px}
 footer .sign::before{display:none}
@@ -220,6 +233,7 @@ footer .sign::before{display:none}
 <section id="v-history" class="hide"></section>
 <section id="v-quiz" class="hide"></section>
 <section id="v-result" class="hide"></section>
+<section id="v-study" class="hide"></section>
 <footer><div class="sign">د. مهند حمد</div>بنك أسئلة التصنيفي الفلسطيني · المسار الجراحي</footer>
 </main>
 
@@ -258,6 +272,8 @@ footer .sign::before{display:none}
 <script src="data/o5.js?v=3"></script>
 <script src="data/lessons.js?v=3"></script>
 <script src="data/lessons2.js?v=3"></script>
+<script src="data/lessons_en1.js?v=3"></script>
+<script src="data/lessons_en2.js?v=3"></script>
 <script>
 {
 const Q=window.QB||[],LS=window.LS||[];
@@ -316,7 +332,7 @@ function updDot(){const n=wrongN(),d=$("#wdot");d.textContent=n>99?"99+":n;d.cla
 /* ---------- views ---------- */
 let VIEW="home";
 function view(v){VIEW=v;document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("hide",s.id!=="v-"+v));
- document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v||(v==="result"&&b.dataset.v==="history")));
+ document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v||(v==="result"&&b.dataset.v==="history")||(v==="study"&&b.dataset.v==="models")));
  if(v!=="quiz"){clearInterval(tick);if(R&&!R.done)persist();if(v!=="result")R=null}
  ({home:drawHome,models:drawModels,practice:drawPractice,cards:drawCards,history:drawHistory}[v]||(()=>{}))();
  updDot();window.scrollTo({top:0});}
@@ -363,7 +379,7 @@ function drawModels(){
  $("#v-models").innerHTML=`<div class="card"><h2>نماذج الامتحان</h2><p class="muted" style="margin:0 0 16px">كل نموذج ثابت: 60 جراحة عامة، و30 نسا وتوليد، و10 جراحات خاصة. ساعتين. إذا طلعت بالنص، النموذج والوقت والأجوبة بينحفظوا وبتكمّل بعدين.</p>
  <div class="tset"><b>⏱ وقت النموذج:</b><select id="dur" aria-label="وقت النموذج">${[[60,"ساعة"],[90,"ساعة ونص"],[100,"100 دقيقة (دقيقة لكل سؤال)"],[120,"ساعتين (افتراضي)"],[150,"ساعتين ونص"],[180,"3 ساعات"],[0,"بدون وقت"]].map(([v,t])=>`<option value="${v}" ${v==DUR?"selected":""}>${t}</option>`).join("")}</select><span class="muted">بينطبق على أي نموذج جديد بتبلّشه. وبتقدر تزيد أو تنقّص الوقت وإنت جوّا الامتحان من زر المؤقت.</span></div><div class="models" style="margin-top:16px">${MODELS.map((m,k)=>{const h=MH[k],s=SS["m"+k];
   const a=s?s.ans.filter(x=>x!==null).length:0;
-  return`<button class="mod ${s?"ip":h?"dn":""}" data-mod="${k}"><span class="n">${k+1}</span><b>نموذج ${k+1}</b><span>${s?`عم تحلّه · ${a}/${s.ids.length}`:h?`أحسن نتيجة ${h[0]}% · آخر مرة ${h[1]}%`:`${m.length} سؤال · ما بلّشته`}</span>${s?`<span class="x" role="button" tabindex="0" data-drop="m${k}" aria-label="احذف التقدّم بهاد النموذج">✕</span>`:""}</button>`}).join("")}</div></div>`;
+  return`<div class="modw"><button class="mod ${s?"ip":h?"dn":""}" data-mod="${k}"><span class="n">${k+1}</span><b>نموذج ${k+1}</b><span>${s?`عم تحلّه · ${a}/${s.ids.length}`:h?`أحسن نتيجة ${h[0]}% · آخر مرة ${h[1]}%`:`${m.length} سؤال · ما بلّشته`}</span>${s?`<span class="x" role="button" tabindex="0" data-drop="m${k}" aria-label="احذف التقدّم بهاد النموذج">✕</span>`:""}</button><button class="sbtn" data-study="${k}">📘 دروس النموذج (English)</button></div>`}).join("")}</div></div>`;
 }
 
 /* practice setup */
@@ -450,7 +466,7 @@ function drawResult(){
  <div class="score" style="margin-top:12px"><div class="big" style="--p:${p};--c:${pc(p)}"><b>${p}%</b></div>
  <div><div class="mini"><div><b>${sc}</b>صح</div><div><b style="color:var(--bad)">${n-sc-un}</b>غلط</div>${un?`<div><b>${un}</b>بدون جواب</div>`:""}<div><b>${n}</b>سؤال</div></div>
  <div class="mini" style="margin-top:12px">${[["surg","جراحة"],["ob","نسا"],["min","خاصة"]].filter(([g])=>gs[g][1]).map(([g,t])=>`<div><b style="color:${pc(Math.round(gs[g][0]/gs[g][1]*100))}">${gs[g][0]}/${gs[g][1]}</b>${t}</div>`).join("")}</div></div></div>
- <div class="row" style="margin-top:20px">${wr.length?`<button class="btn" id="fcr">🃏 فلاش كاردز الغلط (${wr.length})</button><button class="btn soft" id="redo">أعد الغلط كتدريب</button><a class="btn ghost" href="#lsum" style="text-decoration:none;display:inline-grid;place-items:center">📚 الدروس اللي غلطت فيها</a>`:`<span class="muted">ولا غلطة! 👏</span>`}<span class="sp"></span><button class="btn ghost" data-v="${at.model!=null?"models":"practice"}">${at.model!=null?"النماذج":"جلسة جديدة"}</button></div></div>
+ <div class="row" style="margin-top:20px">${wr.length?`<button class="btn" id="fcr">🃏 فلاش كاردز الغلط (${wr.length})</button><button class="btn soft" id="redo">أعد الغلط كتدريب</button><a class="btn ghost" href="#lsum" style="text-decoration:none;display:inline-grid;place-items:center">📚 الدروس اللي غلطت فيها</a>`:`<span class="muted">ولا غلطة! 👏</span>`}<span class="sp"></span>${at.model!=null?`<button class="btn soft" data-study="${at.model}">📘 دروس النموذج</button>`:""}<button class="btn ghost" data-v="${at.model!=null?"models":"practice"}">${at.model!=null?"النماذج":"جلسة جديدة"}</button></div></div>
  <div class="card"><h2>حسب الموضوع</h2>${Object.keys(by).sort((a,b)=>by[a].c/by[a].n-by[b].c/by[b].n).map(k=>bar(T[k],by[k].c,by[k].n)).join("")}</div>
  ${wr.length?`<div class="card" id="lsum"><h2>الدروس اللي غلطت فيها: راجعها منيح</h2><p class="muted" style="margin:0 0 14px">كل درس معه ملخّصه والأسئلة اللي غلطت فيها مع الجواب الصح وشرحه.</p>${lsum}</div>`:""}
  <div class="card"><div class="row"><h2 style="margin:0">مراجعة كل الأسئلة</h2><span class="sp"></span><button class="chip" id="onlyW" aria-pressed="false">الغلط بس</button></div>
@@ -484,6 +500,31 @@ function fitCard(){const f=$("#fci");if(!f)return;const fr=f.querySelector(".fro
 function flip(){FC.on=true;$("#fc").classList.add("on");$("#fbtn").innerHTML=`<button class="btn warn" id="fcno">🔁 لسا مش حافظها</button><button class="btn" id="fcyes">✓ حفظتها</button><span class="sp"></span><button class="chip" id="fcprev" ${FC.cur?"":"disabled"}>السابق</button>`}
 function fcNext(known){const it=FC.deck[FC.cur];if(known){FC.known++;delete WR[id(Q[it.i])];st(KW,WR);updDot()}else{FC.again++;(FC.retry||(FC.retry=[])).push(it)}FC.cur++;FC.on=false;drawCards()}
 
+/* ---------- study guide per model ---------- */
+const LSEN=window.LSEN||{};let SG={k:0,lang:"en"};
+function drawStudy(){
+ const k=SG.k,en=SG.lang==="en",list=MODELS[k];
+ const by={};list.forEach(i=>{const l=lessonFor(Q[i]),g=grpOf(Q[i].t);const key=g+"|"+(l?l.k:"_");(by[key]||(by[key]={l,g,qs:[]})).qs.push(i)});
+ const gname={surg:en?"General surgery":"جراحة عامة",ob:en?"Obstetrics & gynaecology":"نسا وتوليد",min:en?"Special surgeries":"جراحات خاصة"};
+ const grp=x=>x.g;
+ const items=Object.values(by);let html="",toc="";
+ ["surg","ob","min"].forEach(g=>{const gi=items.filter(x=>grp(x)===g).sort((a,b)=>b.qs.length-a.qs.length);if(!gi.length)return;
+  const nq=gi.reduce((n,x)=>n+x.qs.length,0);
+  html+=`<div class="ghd">${gname[g]} · ${nq} ${en?"questions":"سؤال"}</div>`;
+  gi.forEach((x,j)=>{const l=x.l,e=l&&LSEN[l.k],aid=`ls-${g}-${j}`;
+   const title=l?(en&&e?e.n:l.n):(en?"Miscellaneous":"متفرقات"),bul=l?(en&&e?e.b:l.b):[];
+   toc+=`<a href="#${aid}">${esc(title)} (${x.qs.length})</a>`;
+   html+=`<div class="les ${en?"en":""}" id="${aid}"><h3>📖 ${esc(title)} <em>${x.qs.length} ${en?(x.qs.length>1?"questions":"question"):"سؤال"}</em></h3>${bul.length?`<ul>${bul.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}
+   <details><summary>${en?"Key facts tested in this model — answers (open after studying)":"الحقائق اللي بيسأل عنها النموذج — فيها الأجوبة (افتحها بعد ما تدرس)"}</summary>${x.qs.map(i=>{const q=Q[i];return`<div class="kf">${esc(q.q)}<b>✓ ${esc(q.o[q.a])}</b></div>`}).join("")}</details></div>`})});
+ const s=SS["m"+k],h=MH[k];
+ $("#v-study").innerHTML=`<div class="card"><div class="row"><div><div class="muted">${en?"Study guide":"ملف الدراسة"}</div><h2 style="margin:2px 0 0">${en?`Model ${k+1} — lessons to study`:`نموذج ${k+1} — الدروس اللي لازم تدرسها`}</h2></div><span class="sp"></span>
+ <div class="row noprint"><button class="chip" data-lang="en" aria-pressed="${en}">English</button><button class="chip" data-lang="ar" aria-pressed="${!en}">عربي</button></div></div>
+ <p class="muted" style="margin:12px 0 0">هاد الملف مبني من أسئلة نموذج ${k+1} نفسها: كل درس هون في منه أسئلة بالنموذج، ومرتّبين حسب عدد الأسئلة (الأهم أول). ادرس الدروس، وبعدين حلّ النموذج. تحت كل درس في «الحقائق اللي بيسأل عنها النموذج» مع الأجوبة: الأفضل تفتحها بعد ما تحلّ، أو للمراجعة السريعة.</p>
+ <div class="row noprint" style="margin-top:14px"><button class="btn" data-mod="${k}">${s?"كمّل النموذج":h?"أعد حلّ النموذج":"ابدأ النموذج"}</button><button class="btn soft" id="print">🖨 اطبع أو احفظ PDF</button><button class="btn ghost" data-v="models">كل النماذج</button></div>
+ <div class="toc noprint">${toc}</div></div>${html}`;
+}
+function openStudy(k){SG.k=k;view("study");drawStudy()}
+
 /* ---------- history ---------- */
 function drawHistory(){
  const sk=sessKeys();
@@ -497,6 +538,9 @@ document.addEventListener("click",e=>{
  if(d.drop){e.stopPropagation();if(b.dataset.c){delete SS[d.drop];st(KS,SS);view(VIEW)}else{b.dataset.c=1;b.textContent="؟";b.title="اكبس كمان مرة لتحذف"}return}
  if(d.v){if(d.v==="cards")FC=null;view(d.v);return}
  if(d.res){resume(d.res);return}
+ if(d.study!==undefined){openStudy(+d.study);return}
+ if(d.lang){SG.lang=d.lang;drawStudy();return}
+ if(b.id==="print"){document.querySelectorAll(".les details").forEach(x=>x.open=false);print();return}
  if(d.mod!==undefined){const k=+d.mod;if(SS["m"+k])resume("m"+k);else begin({key:"m"+k,title:`نموذج ${k+1}`,model:k,exam:true,mins:DUR,list:MODELS[k].slice()});return}
  if(d.pm){pm=d.pm;drawPractice();return}
  if(d.s){src=d.s;drawPractice();return}
