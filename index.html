@@ -194,11 +194,12 @@ details>summary h2::after{content:"  ▾";color:var(--mute);font-size:15px}
 .ghd{font-size:15px;font-weight:800;color:var(--mute);margin:22px 4px 10px}
 @media print{.bar,.nav,footer,.noprint{display:none!important}body{background:#fff;color:#000}body::before{display:none}main{padding:0;max-width:none}.les,.card{box-shadow:none;break-inside:avoid;border-color:#ccc}.les h3{color:#0F4A47}}
 /* AI assistant */
-html.ai .aiask{display:inline-block!important}
+.aiask.hide{display:inline-block!important}
 .aifab{position:fixed;left:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 18px 10px 12px;cursor:pointer;font-weight:800;color:#fff;background:linear-gradient(135deg,#1A756B,#0F4A47);box-shadow:0 10px 30px -8px #0f4a47cc,0 0 0 1px #55c8b455}
 .aifab .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffffff22;font:900 15px Cairo}
 .aip{position:fixed;top:0;bottom:0;left:0;z-index:40;width:min(420px,100vw);background:var(--s1);border-inline-end:1px solid var(--line);box-shadow:20px 0 60px -30px #000;display:flex;flex-direction:column;transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .aip.on{transform:none}
+body:has(.aip.on) .aifab{opacity:0;pointer-events:none}
 .aih{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#082828,#0F4A47);color:#fff}
 .aih .av{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(140deg,#47AA98,#0F4A47);font:900 18px Cairo;box-shadow:0 0 0 1px #55c8b466}
 .aih b{display:block;font:700 19px/1.1 "Aref Ruqaa",Cairo,serif}.aih small{opacity:.8;font-size:12px}
@@ -270,6 +271,7 @@ footer .sign::before{display:none}
   <button data-v="cards"><span class="ic">🃏</span>غلطاتي<span class="dot hide" id="wdot"></span></button>
   <button data-v="history"><span class="ic">↺</span>سجلي</button>
  </nav>
+ <button class="theme aitop" id="aitop" aria-label="افتح محادثة د. مهند" title="اسأل د. مهند">💬</button>
  <button class="theme" id="theme" aria-label="تبديل الوضع الفاتح والغامق">◐</button>
 </div></header>
 
@@ -282,7 +284,7 @@ footer .sign::before{display:none}
 <section id="v-quiz" class="hide"></section>
 <section id="v-result" class="hide"></section>
 <section id="v-study" class="hide"></section>
-<button class="aifab hide" id="aifab" aria-label="اسأل د. مهند"><span class="av">م</span>اسأل د. مهند</button>
+<button class="aifab" id="aifab" aria-label="اسأل د. مهند"><span class="av">م</span>اسأل د. مهند</button>
 <aside class="aip" id="aip" aria-label="مساعد د. مهند" aria-hidden="true">
  <div class="aih"><span class="av">م</span><div><b>د. مهند</b><small>مساعدك بالدراسة · بيشرحلك أي شي مش فاهمه</small></div><button id="aiclose" aria-label="سكّر">✕</button></div>
  <div class="aictx" id="aictx"></div>
@@ -630,7 +632,8 @@ function aiCtxLabel(){const c=aiCurrent(),el=$("#aictx");if(!c){el.textContent="
 function aiSug(){const c=aiCurrent();const s=c?(c.exam&&!c.reveal?["اشرحلي المفاهيم بهاد السؤال","ذكّرني بالدرس المرتبط"]:["ليش هاد هو الجواب الصح؟","ليش باقي الخيارات غلط؟","اعطيني طريقة أحفظها","اشرحلي الدرس ببساطة"]):["اشرحلي الفرق بين direct و indirect hernia","شو أهم أسباب PPH؟","كيف بحفظ أنواع سرطان الغدة؟"];
  $("#aisug").innerHTML=s.map(x=>`<button type="button" data-sug="${esc(x)}">${esc(x)}</button>`).join("")}
 function aiMsg(role,text){const d=document.createElement("div");d.className="msg "+role;d.textContent=text;$("#aim").appendChild(d);$("#aim").scrollTop=1e9;return d}
-function aiOpen(){$("#aip").classList.add("on");$("#aip").setAttribute("aria-hidden","false");aiCtxLabel();aiSug();
+const CLAUDE_URL="https://claude.ai/artifact/Fb3FdmsD57kDgauLRo6HF6";
+function aiOpen(){if(!SAMPLE&&document.documentElement.classList.contains("noai")&&!$("#aim .noaimsg")){const d=document.createElement("div");d.className="msg a noaimsg";d.innerHTML='المحادثة مع د. مهند بتشتغل على نسخة Claude من الموقع، لأنها بتستعمل Claude من حسابك.<br><br><a class="btn" style="display:inline-block;margin-top:4px" href="'+CLAUDE_URL+'" target="_blank" rel="noopener">افتح نسخة Claude 💬</a><br><br><small>ملاحظة: تقدّمك محفوظ بكل نسخة لحالها.</small>';$("#aim").appendChild(d)}$("#aip").classList.add("on");$("#aip").setAttribute("aria-hidden","false");aiCtxLabel();aiSug();
  if(!$("#aim").children.length)aiMsg("a","أهلاً يا دكتور 👋 أنا د. مهند، مساعدك بالدراسة. اسألني عن أي شي مش فاهمه، أو عن السؤال اللي قدّامك، وبشرحلك بالتفصيل.");
  setTimeout(()=>$("#ait").focus(),300)}
 function aiClose(){$("#aip").classList.remove("on");$("#aip").setAttribute("aria-hidden","true");if(AICTRL)AICTRL.abort()}
@@ -643,7 +646,7 @@ const AISYS=`إنت «د. مهند»، مساعد دراسة لطالب طب ب�
 - اكتب نص عادي بدون Markdown (لا نجوم ولا #)، واستعمل • للنقاط.
 - إذا الطالب بامتحان وما سلّم، ممنوع تحكيله الجواب.`;
 async function aiSend(text){
- text=text.trim();if(!text||AIBUSY||!SAMPLE)return;
+ text=text.trim();if(!text||AIBUSY)return;if(!SAMPLE){aiMsg("e","المحادثة بتشتغل على نسخة Claude بس. اكبس «افتح نسخة Claude» فوق.");return}
  aiMsg("u",text);$("#ait").value="";AIBUSY=true;$("#aisend").disabled=true;
  const ctx=aiCtxText();
  const msgs=[...AIH.slice(-10),{role:"user",content:`${AISYS}\n\n${ctx?`السياق:\n${ctx}\n\n`:""}سؤال الطالب: ${text}`}];
@@ -653,15 +656,16 @@ async function aiSend(text){
   AIH.push({role:"user",content:text},{role:"assistant",content:r.text});
  }catch(e){out.remove();if(e&&e.name==="AbortError"){}else if(e&&e.code==="not_granted"){aiMsg("e","المساعد مش مفعّل بهاد العرض.");$("#aifab").classList.add("hide")}else if(e&&e.code==="rate_limited")aiMsg("e","كتير أسئلة ورا بعض، استنى شوي وجرّب كمان مرة.");else aiMsg("e","صار خطأ بالاتصال. جرّب كمان مرة.")}
  AIBUSY=false;$("#aisend").disabled=false;AICTRL=null}
-document.addEventListener("click",e=>{const b=e.target.closest("#aifab,#aiclose,[data-sug],[data-ask]");if(!b)return;
- if(b.id==="aifab"){$("#aip").classList.contains("on")?aiClose():(AIQ=null,aiOpen())}
+document.addEventListener("click",e=>{const b=e.target.closest("#aifab,#aitop,#aiclose,[data-sug],[data-ask]");if(!b)return;
+ if(b.id==="aifab"||b.id==="aitop"){$("#aip").classList.contains("on")?aiClose():(AIQ=null,aiOpen())}
  else if(b.id==="aiclose")aiClose();
  else if(b.dataset.sug)aiSend(b.dataset.sug);
  else if(b.dataset.ask){AIQ=+b.dataset.ask;aiOpen()}});
 $("#aif").addEventListener("submit",e=>{e.preventDefault();aiSend($("#ait").value)});
 $("#ait").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();aiSend($("#ait").value)}});
-(async()=>{try{if(!window.claude||typeof window.claude.use!=="function")return;SAMPLE=await window.claude.use("sample");if(!SAMPLE)return;
- document.documentElement.classList.add("ai");$("#aifab").classList.remove("hide")}catch(e){}})();
+(async()=>{for(let t=0;t<20&&!(window.claude&&typeof window.claude.use==="function");t++)await new Promise(r=>setTimeout(r,250));
+ try{if(window.claude&&typeof window.claude.use==="function"){SAMPLE=await window.claude.use("sample");if(SAMPLE)document.documentElement.classList.add("ai")}}catch(e){}
+ if(!SAMPLE)document.documentElement.classList.add("noai")})();
 
 /* ---------- highlighter ---------- */
 const KHL="pbank-hl-v1";let HL=ld(KHL,{}),PEN=null;
