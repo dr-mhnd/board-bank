@@ -118,7 +118,7 @@ select{font:inherit;font-size:15px;padding:8px 12px;border-radius:12px;border:1.
 .rep{background:var(--ambBg);color:var(--amb);border-radius:8px;padding:2px 10px;font-size:12px;font-weight:700}
 .wb{background:var(--badBg);color:var(--bad);border-radius:8px;padding:2px 10px;font-size:12px;font-weight:700}
 .src{font-size:12px;color:var(--mute)}
-.timer{font:700 15px "Open Sans";color:var(--ink);background:var(--s2);padding:4px 12px;border-radius:10px;direction:ltr}
+.timer{font:700 16px "Open Sans";color:var(--ink);background:var(--s2);padding:5px 14px;border-radius:10px;direction:ltr;border:0;cursor:pointer;display:inline-flex;gap:6px;align-items:center}.timer.lo{background:var(--badBg);color:var(--bad);animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.6}}.tset{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--s2);font-size:14px}.tset select{min-height:40px}
 .prog{height:6px;background:var(--s2);border-radius:6px;overflow:hidden;margin:12px 0 20px}.prog i{display:block;height:100%;background:linear-gradient(90deg,#47AA98,#55C8B4);border-radius:6px;transition:width .3s}
 .stem{direction:ltr;text-align:left;font:17.5px/1.7 "Open Sans",sans-serif;margin:0 0 18px}
 .opts{direction:ltr;display:grid;gap:10px}
@@ -223,41 +223,41 @@ footer .sign::before{display:none}
 <footer><div class="sign">د. مهند حمد</div>بنك أسئلة التصنيفي الفلسطيني · المسار الجراحي</footer>
 </main>
 
-<script src="data/p1.js"></script>
-<script src="data/p2.js"></script>
-<script src="data/p3.js"></script>
-<script src="data/n1.js"></script>
-<script src="data/n2.js"></script>
-<script src="data/n3.js"></script>
-<script src="data/n4.js"></script>
-<script src="data/n5.js"></script>
-<script src="data/n6.js"></script>
-<script src="data/n7.js"></script>
-<script src="data/n8.js"></script>
-<script src="data/n9.js"></script>
-<script src="data/n10.js"></script>
-<script src="data/n11.js"></script>
-<script src="data/n12.js"></script>
-<script src="data/s1.js"></script>
-<script src="data/s2.js"></script>
-<script src="data/s3.js"></script>
-<script src="data/s4.js"></script>
-<script src="data/s5.js"></script>
-<script src="data/s6.js"></script>
-<script src="data/s7.js"></script>
-<script src="data/s8.js"></script>
-<script src="data/s9.js"></script>
-<script src="data/s10.js"></script>
-<script src="data/s11.js"></script>
-<script src="data/s12.js"></script>
-<script src="data/s13.js"></script>
-<script src="data/o1.js"></script>
-<script src="data/o2.js"></script>
-<script src="data/o3.js"></script>
-<script src="data/o4.js"></script>
-<script src="data/o5.js"></script>
-<script src="data/lessons.js"></script>
-<script src="data/lessons2.js"></script>
+<script src="data/p1.js?v=3"></script>
+<script src="data/p2.js?v=3"></script>
+<script src="data/p3.js?v=3"></script>
+<script src="data/n1.js?v=3"></script>
+<script src="data/n2.js?v=3"></script>
+<script src="data/n3.js?v=3"></script>
+<script src="data/n4.js?v=3"></script>
+<script src="data/n5.js?v=3"></script>
+<script src="data/n6.js?v=3"></script>
+<script src="data/n7.js?v=3"></script>
+<script src="data/n8.js?v=3"></script>
+<script src="data/n9.js?v=3"></script>
+<script src="data/n10.js?v=3"></script>
+<script src="data/n11.js?v=3"></script>
+<script src="data/n12.js?v=3"></script>
+<script src="data/s1.js?v=3"></script>
+<script src="data/s2.js?v=3"></script>
+<script src="data/s3.js?v=3"></script>
+<script src="data/s4.js?v=3"></script>
+<script src="data/s5.js?v=3"></script>
+<script src="data/s6.js?v=3"></script>
+<script src="data/s7.js?v=3"></script>
+<script src="data/s8.js?v=3"></script>
+<script src="data/s9.js?v=3"></script>
+<script src="data/s10.js?v=3"></script>
+<script src="data/s11.js?v=3"></script>
+<script src="data/s12.js?v=3"></script>
+<script src="data/s13.js?v=3"></script>
+<script src="data/o1.js?v=3"></script>
+<script src="data/o2.js?v=3"></script>
+<script src="data/o3.js?v=3"></script>
+<script src="data/o4.js?v=3"></script>
+<script src="data/o5.js?v=3"></script>
+<script src="data/lessons.js?v=3"></script>
+<script src="data/lessons2.js?v=3"></script>
 <script>
 {
 const Q=window.QB||[],LS=window.LS||[];
@@ -268,8 +268,8 @@ const W={surg:60,ob:30,min:10},NM=20;
 /* ---------- storage ---------- */
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const st=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const KH="pbank-board-v2",KM="pbank-models-v1",KS="pbank-sessions-v1",KA="pbank-attempts-v1",KW="pbank-wrong-v1",KT="pbank-theme";
-let H=ld(KH,{}),MH=ld(KM,{}),SS=ld(KS,{}),AT=ld(KA,[]),WR=ld(KW,{});
+const KH="pbank-board-v2",KM="pbank-models-v1",KS="pbank-sessions-v1",KA="pbank-attempts-v1",KW="pbank-wrong-v1",KT="pbank-theme",KD="pbank-dur";
+let DUR=ld(KD,120),H=ld(KH,{}),MH=ld(KM,{}),SS=ld(KS,{}),AT=ld(KA,[]),WR=ld(KW,{});
 const id=q=>q.q.slice(0,80)+"|"+q.o.length;
 const IX={};Q.forEach((q,i)=>IX[id(q)]=i);
 
@@ -361,7 +361,7 @@ function drawHome(){
 
 function drawModels(){
  $("#v-models").innerHTML=`<div class="card"><h2>نماذج الامتحان</h2><p class="muted" style="margin:0 0 16px">كل نموذج ثابت: 60 جراحة عامة، و30 نسا وتوليد، و10 جراحات خاصة. ساعتين. إذا طلعت بالنص، النموذج والوقت والأجوبة بينحفظوا وبتكمّل بعدين.</p>
- <div class="models">${MODELS.map((m,k)=>{const h=MH[k],s=SS["m"+k];
+ <div class="tset"><b>⏱ وقت النموذج:</b><select id="dur" aria-label="وقت النموذج">${[[60,"ساعة"],[90,"ساعة ونص"],[100,"100 دقيقة (دقيقة لكل سؤال)"],[120,"ساعتين (افتراضي)"],[150,"ساعتين ونص"],[180,"3 ساعات"],[0,"بدون وقت"]].map(([v,t])=>`<option value="${v}" ${v==DUR?"selected":""}>${t}</option>`).join("")}</select><span class="muted">بينطبق على أي نموذج جديد بتبلّشه. وبتقدر تزيد أو تنقّص الوقت وإنت جوّا الامتحان من زر المؤقت.</span></div><div class="models" style="margin-top:16px">${MODELS.map((m,k)=>{const h=MH[k],s=SS["m"+k];
   const a=s?s.ans.filter(x=>x!==null).length:0;
   return`<button class="mod ${s?"ip":h?"dn":""}" data-mod="${k}"><span class="n">${k+1}</span><b>نموذج ${k+1}</b><span>${s?`عم تحلّه · ${a}/${s.ids.length}`:h?`أحسن نتيجة ${h[0]}% · آخر مرة ${h[1]}%`:`${m.length} سؤال · ما بلّشته`}</span>${s?`<span class="x" role="button" tabindex="0" data-drop="m${k}" aria-label="احذف التقدّم بهاد النموذج">✕</span>`:""}</button>`}).join("")}</div></div>`;
 }
@@ -391,20 +391,21 @@ function drawPractice(){
 
 /* ---------- quiz ---------- */
 let R=null,tick=null,tk=0;
-function persist(){if(!R||R.done)return;SS[R.key]={ids:R.list.map(i=>id(Q[i])),ord:R.ord,ans:R.ans,cur:R.cur,exam:R.exam,model:R.model,left:R.end?Math.max(0,R.end-Date.now()):0,title:R.title,d:Date.now()};st(KS,SS)}
+function persist(){if(!R||R.done)return;SS[R.key]={ids:R.list.map(i=>id(Q[i])),ord:R.ord,ans:R.ans,cur:R.cur,exam:R.exam,model:R.model,left:R.end?Math.max(0,R.end-Date.now()):0,timed:!!R.end,title:R.title,d:Date.now()};st(KS,SS)}
 function revive(s){const keep=[];s.ids.forEach((k,c)=>{const i=IX[k];if(i===undefined)return;let o=s.ord[c],a=s.ans?s.ans[c]:null;if(!o||o.length!==Q[i].o.length){o=mkOrd(i);a=null}keep.push([i,o,a])});
  return{list:keep.map(x=>x[0]),ord:keep.map(x=>x[1]),ans:keep.map(x=>x[2])}}
-function begin(o){R={...o,ord:o.list.map(mkOrd),ans:o.list.map(()=>null),cur:0,done:false,end:o.exam?Date.now()+o.list.length*72000:0,les:false,grid:false};run()}
+function begin(o){R={...o,ord:o.list.map(mkOrd),ans:o.list.map(()=>null),cur:0,done:false,end:o.mins!=null?(o.mins?Date.now()+o.mins*60000:0):(o.exam?Date.now()+o.list.length*72000:0),les:false,grid:false,tset:false};run()}
 function resume(k){const s=SS[k];if(!s)return;const v=revive(s);if(!v.list.length){delete SS[k];st(KS,SS);return view(VIEW)}
- R={key:k,title:s.title,exam:s.exam,model:s.model,...v,cur:Math.min(s.cur||0,v.list.length-1),done:false,end:s.exam?Date.now()+Math.max(1000,s.left||0):0,les:false,grid:false};run()}
+ R={key:k,title:s.title,exam:s.exam,model:s.model,...v,cur:Math.min(s.cur||0,v.list.length-1),done:false,end:(s.timed!=null?s.timed:s.exam)?Date.now()+Math.max(1000,s.left||0):0,tset:false,les:false,grid:false};run()}
 function run(){view("quiz");clearInterval(tick);tk=0;
- if(R.end)tick=setInterval(()=>{const t=$("#tm");if(t)t.textContent=fmt();if(Date.now()>=R.end)finish();else if(++tk%5===0)persist()},1000);
+ if(R.end)tick=setInterval(()=>{const t=$("#tmv");if(t){t.textContent=fmt();$("#tm").classList.toggle("lo",R.end-Date.now()<600000)}if(Date.now()>=R.end)finish();else if(++tk%5===0)persist()},1000);
  persist();drawQ()}
 function fmt(){const s=Math.max(0,Math.round((R.end-Date.now())/1000));return`${s/3600|0}:${String((s%3600)/60|0).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`}
 function drawQ(){
  const i=R.list[R.cur],q=Q[i],o=R.ord[R.cur],a=R.ans[R.cur],shown=!R.exam&&a!==null,n=R.list.length,last=R.cur===n-1,done=R.ans.filter(x=>x!==null).length;
  $("#v-quiz").innerHTML=`<div class="card">
- <div class="qtop"><b style="color:var(--ink)">${esc(R.title)}</b><span>· سؤال ${R.cur+1} من ${n}</span><span class="sp"></span>${R.end?`<span class="timer" id="tm">${fmt()}</span>`:`<span>${done} محلول</span>`}</div>
+ <div class="qtop"><b style="color:var(--ink)">${esc(R.title)}</b><span>· سؤال ${R.cur+1} من ${n}</span><span class="sp"></span>${R.end?`<button class="timer ${R.end-Date.now()<600000?"lo":""}" id="tm" aria-label="عدّل الوقت">⏱ <span id="tmv">${fmt()}</span></button>`:`<span>${done} محلول</span>`}</div>
+ ${R.end&&R.tset?`<div class="tset" style="margin-top:10px"><b>عدّل الوقت:</b>${[-15,-5,5,15,30].map(m=>`<button class="chip" data-addt="${m}">${m>0?"+":"−"}${Math.abs(m)} د</button>`).join("")}<button class="chip" data-addt="off">وقّف المؤقت</button></div>`:""}
  <div class="prog"><i style="width:${done/n*100}%"></i></div>
  <div class="qtop" style="margin-bottom:12px">${meta(q,R.exam)}</div>
  <p class="stem">${esc(q.q)}</p>
@@ -496,7 +497,7 @@ document.addEventListener("click",e=>{
  if(d.drop){e.stopPropagation();if(b.dataset.c){delete SS[d.drop];st(KS,SS);view(VIEW)}else{b.dataset.c=1;b.textContent="؟";b.title="اكبس كمان مرة لتحذف"}return}
  if(d.v){if(d.v==="cards")FC=null;view(d.v);return}
  if(d.res){resume(d.res);return}
- if(d.mod!==undefined){const k=+d.mod;if(SS["m"+k])resume("m"+k);else begin({key:"m"+k,title:`نموذج ${k+1}`,model:k,exam:true,list:MODELS[k].slice()});return}
+ if(d.mod!==undefined){const k=+d.mod;if(SS["m"+k])resume("m"+k);else begin({key:"m"+k,title:`نموذج ${k+1}`,model:k,exam:true,mins:DUR,list:MODELS[k].slice()});return}
  if(d.pm){pm=d.pm;drawPractice();return}
  if(d.s){src=d.s;drawPractice();return}
  if(d.t){sel.has(d.t)?sel.delete(d.t):sel.add(d.t);drawPractice();return}
@@ -508,6 +509,8 @@ document.addEventListener("click",e=>{
  if(b.id==="next"){go(R.cur+1);return}
  if(b.id==="prev"){go(R.cur-1);return}
  if(d.go!==undefined){go(+d.go);return}
+ if(b.id==="tm"){R.tset=!R.tset;drawQ();return}
+ if(d.addt){if(d.addt==="off"){R.end=0;clearInterval(tick)}else R.end=Math.max(Date.now()+60000,R.end+(+d.addt)*60000);R.tset=d.addt!=="off";persist();drawQ();return}
  if(b.id==="grid"){R.grid=!R.grid;drawQ();return}
  if(b.id==="les"){R.les=!R.les;drawQ();return}
  if(b.id==="fin"){finish();return}
@@ -538,6 +541,7 @@ document.addEventListener("keydown",e=>{
  if(j>=0&&k.length===1){if(j<Q[R.list[R.cur]].o.length)pick(j);return}
  if(e.key==="Enter"){e.preventDefault();R.cur<R.list.length-1?go(R.cur+1):finish()}
 });
+document.addEventListener("change",e=>{if(e.target.id==="dur"){DUR=+e.target.value;st(KD,DUR)}});
 addEventListener("pagehide",persist);
 addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")persist()});
 addEventListener("resize",()=>{if(VIEW==="cards")fitCard()});
