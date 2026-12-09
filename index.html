@@ -287,6 +287,30 @@ html[data-pen=erase] mark.hl{cursor:pointer;outline:1px dashed var(--bad)}
 .lqbtn.ok{border-style:solid;border-color:#47aa9888}
 .streak{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#ff9a3c22,#ff5e3a14);border:1px solid #ff9a3c55;color:var(--ink);border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px}
 .dallok{margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#1a756b33,#47aa9822);font-weight:700;text-align:center}
+/* lesson formatting + mind map */
+.lbody{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr);gap:26px;align-items:start;margin-top:14px}
+@media(max-width:1000px){.lbody{grid-template-columns:1fr}.mm{position:static}}
+.lbody ul.lt{margin:0}
+.les li .bh,.lesson li .bh{font-weight:800;color:var(--br2)}
+.bi{display:block;position:relative;padding-inline-start:18px;margin-top:3px;line-height:1.75}
+.bi::before{content:"";position:absolute;inset-inline-start:3px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--br2);opacity:.75}
+.bi.in{display:inline;padding:0;margin:0}.bi.in::before{content:none}
+.bk{font-weight:700;color:var(--ink)}
+.bi .sep{opacity:.35}
+.les bdi,.lesson bdi,.mm bdi{unicode-bidi:isolate}
+b.num{unicode-bidi:isolate;font-weight:800;color:light-dark(#0F4A47,#86e6d3);white-space:nowrap}
+.mm{position:sticky;top:88px;background:radial-gradient(130% 80% at 0% 0%,#1a756b1f,transparent 60%),var(--s2);border:1px solid var(--line);border-radius:18px;padding:16px 16px 6px;font-size:13.5px;line-height:1.45}
+.mmh{font:800 12px Cairo;color:var(--mute);margin-bottom:8px;direction:rtl;text-align:right}
+.mmr{display:inline-block;background:linear-gradient(135deg,#1A756B,#0F4A47);color:#fff;font-weight:800;font-size:15px;padding:8px 14px;border-radius:12px;box-shadow:0 6px 18px -8px #0f4a47}
+.mmt{position:relative;margin-inline-start:16px;padding-inline-start:20px;border-inline-start:2px solid #47aa9866;padding-top:12px}
+.mmb{position:relative;margin:0 0 12px}
+.mmb::before{content:"";position:absolute;inset-inline-start:-20px;top:14px;width:18px;border-top:2px solid #47aa9866}
+.mmb:last-child::after{content:"";position:absolute;inset-inline-start:-22px;top:16px;bottom:-14px;width:4px;background:var(--s2)}
+.mmn{display:inline-block;font-weight:800;padding:4px 11px;border-radius:9px;background:color-mix(in srgb,var(--c) 20%,transparent);border:1px solid color-mix(in srgb,var(--c) 60%,transparent)}
+.mml{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:6px 0 0 0;margin-inline-start:12px;padding-inline-start:16px;border-inline-start:2px dotted color-mix(in srgb,var(--c) 55%,transparent)}
+.mml span{position:relative;padding:3px 9px;border-radius:8px;background:var(--s1);border:1px solid var(--line);font-size:13px}
+.mml span::before{content:"";position:absolute;inset-inline-start:-17px;top:50%;width:14px;border-top:2px dotted color-mix(in srgb,var(--c) 55%,transparent)}
+@media print{.mm{position:static;break-inside:avoid}}
 footer{text-align:center;padding:10px 0 30px;color:var(--mute);font-size:13px}
 footer .sign{color:var(--br2);font-size:24px;margin:0 0 4px}
 footer .sign::before{display:none}
@@ -441,8 +465,35 @@ function fmtExp(t){t=String(t||"").trim();
  const parts=t.split(/(?<=[^0-9A-Z][.!؟])\s+(?=\S)/).map(x=>x.trim()).filter(Boolean);
  if(parts.length<2)return`<p class="ex1">${bidiRuns(t)}</p>`;
  return`<ul class="exl">${parts.map(x=>`<li>${bidiRuns(x)}</li>`).join("")}</ul>`}
+/* ---------- lesson box formatting + mind map ---------- */
+function bulletParts(b){const cuts=[0],re=/[.;](\s+)(?=[A-Z0-9؀-ۿ("'‘“])/g;let m;
+ while(m=re.exec(b)){const prev=b.slice(Math.max(0,m.index-4),m.index+1);if(/\b(e\.g\.|i\.e\.|vs\.|Dr\.|St\.)$/i.test(prev))continue;cuts.push(m.index+1+m[1].length)}
+ return cuts.map((c,i)=>{const raw=b.slice(c,i+1<cuts.length?cuts[i+1]:b.length),mm=/^([^:()]{1,48}?):\s/.exec(raw),ok=!!mm&&mm[1].trim().split(/\s+/).length<=9;return{raw,k:ok?mm[1]:null,kl:ok?mm[1].length+1:0}})}
+function emTx(t){const re=/(?<![A-Za-z0-9])\d+(?:[.,:\/–-]\d+)*(?:\s?(?:%|mmHg|mmol\/L|g\/dL|mg\/dL|g\/L|mL\/kg|mL|cm|mm|weeks?|hours?|days?|months?|years?|mg|kg|g|IU|°C|bpm|h|min(?:utes)?|سم|ساعة|ساعات|أسبوع|أسابيع|شهر|سنة|سنين|يوم|أيام|دقيقة))?(?![A-Za-z])|[→≥≤]/g;let o="",l=0,m;const ar=/[؀-ۿ]/.test(t),E=ar?bidiRuns:esc;
+ while(m=re.exec(t)){o+=E(t.slice(l,m.index))+`<b class="num" dir="ltr">${esc(m[0])}</b>`;l=m.index+m[0].length}return o+E(t.slice(l))}
+function splitTop(t){const out=[];let d=0,st=0;for(let i=0;i<t.length;i++){const ch=t[i];if(ch==="("||ch==="[")d++;else if(ch===")"||ch==="]")d=Math.max(0,d-1);else if(d===0&&(ch===","||ch==="،")&&t[i+1]===" "){out.push(t.slice(st,i+2));st=i+2;i++}}out.push(t.slice(st));return out}
+const sepTx=raw=>{const m=/([,،]\s*|[.;]\s*)$/.exec(raw);return m?emTx(raw.slice(0,m.index))+`<span class="sep">${esc(m[0])}</span>`:emTx(raw)};
+function itemHTML(raw,k,kl,inl){if(!k&&!inl)return`<span class="bi">${sepTx(raw)}</span>`;return`<span class="bi${inl?" in":""}">${k?`<b class="bk">${emTx(raw.slice(0,kl))}</b>${emTx(raw.slice(kl))}`:emTx(raw)}</span>`}
+function liHTML(b){const ps=bulletParts(b);
+ if(ps[0].k){const head=ps[0].raw.slice(0,ps[0].kl),rem=ps[0].raw.slice(ps[0].kl),items=[];
+  if(rem.trim())items.push({raw:rem,k:null,kl:0});ps.slice(1).forEach(p=>items.push(p));
+  if(items.length===1){const pt=splitTop(items[0].raw);if(pt.length>=3&&pt.every(x=>x.length<=90)){return`<span class="bh">${emTx(head)}</span>${pt.map(x=>`<span class="bi">${sepTx(x)}</span>`).join("")}`}}
+  const inl=items.length<=1;return`<span class="bh">${emTx(head)}</span>${items.map(x=>itemHTML(x.raw,x.k,x.kl,inl)).join("")}`}
+ if(ps.length<2)return emTx(b);
+ return ps.map(x=>itemHTML(x.raw,x.k,x.kl,false)).join("")}
+const MMC=["#47AA98","#f2b33d","#ef6fa5","#5aa8f5","#a78bfa","#3fd27f","#ff8a4c","#2dd4bf"];
+function shortTx(t,n){t=t.trim().replace(/[.;،,]+$/,"");const pi=t.indexOf(" (");if(pi>5)t=t.slice(0,pi);if(t.length>(n||64)){t=t.slice(0,n||64);t=t.slice(0,Math.max(t.lastIndexOf(" "),20))+"…"}return t}
+function mmHTML(title,bul){
+ const br=bul.map(b=>{const ps=bulletParts(b);let lab,lv=[];
+  if(ps[0].k){lab=ps[0].k;const f=ps[0].raw.slice(ps[0].kl);if(f.trim()){const pt=ps.length===1?splitTop(f):[f];(pt.length>=3?pt:[f]).forEach(x=>lv.push(shortTx(x,48)))}ps.slice(1).forEach(p=>lv.push(p.k?p.k+" → "+shortTx(p.raw.slice(p.kl),46):shortTx(p.raw)))}
+  else if(ps.length===1&&b.indexOf(": ")>0){const ci=b.indexOf(": ");lab=shortTx(b.slice(0,ci),44);const pt=splitTop(b.slice(ci+2));(pt.length>=3?pt:[b.slice(ci+2)]).forEach(x=>lv.push(shortTx(x,48)))}
+  else{const cl=ps.length>1?ps.map(p=>p.raw):b.split(/(?<=[,،])\s+|\s+(?:and|و)\s+(?=\S)/);lab=shortTx(cl[0],40);cl.slice(1).forEach(c=>{if(c.trim())lv.push(shortTx(c))})}
+  lv=lv.filter(Boolean);if(!lv.length)lab=shortTx(b,96);
+  return{lab,lv:lv.slice(0,6)}});
+ return`<div class="mm" aria-label="مخطط الصندوق"><div class="mmh">🌳 المخطط</div><div class="mmr">${esc(title)}</div><div class="mmt">${br.map((x,i)=>`<div class="mmb" style="--c:${MMC[i%MMC.length]}"><div class="mmn">${emTx(x.lab)}</div>${x.lv.length?`<div class="mml">${x.lv.map(l=>`<span>${emTx(l)}</span>`).join("")}</div>`:""}</div>`).join("")}</div></div>`}
+
 function lessonHTML(q){const l=lessonFor(q);if(!l)return`<div class="lesson">ما في درس لهاد السؤال لسا.</div>`;
- return`<div class="lesson"><h3>📖 ${esc(l.n)}</h3><ul>${l.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`}
+ return`<div class="lesson"><h3>📖 ${esc(l.n)}</h3><ul>${l.b.map(x=>`<li>${liHTML(x)}</li>`).join("")}</ul></div>`}
 
 /* ---------- wrong marks ---------- */
 const wrongN=()=>Object.keys(WR).filter(k=>IX[k]!==undefined).length;
@@ -637,7 +688,7 @@ function drawStudy(){
    const title=l?(en&&e?e.n:l.n):(en?"Miscellaneous":"متفرقات"),bul=l?(en&&e?e.b:l.b):[];
    toc+=`<a href="#${aid}">${done?"✓ ":""}${esc(title)} (${x.qs.length})</a>`;
    const np=l?Math.min(12,lessonPool(l.k,g,list).length):0;
-   html+=`<div class="les ${en?"en":""} ${done?"done":""}" id="${aid}" data-bk="${x.key}"><h3>📖 ${esc(title)} <em>${x.qs.length} ${en?(x.qs.length>1?"questions":"question"):"سؤال"}</em></h3>${bul.length?`<ul>${bul.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}
+   html+=`<div class="les ${en?"en":""} ${done?"done":""}" id="${aid}" data-bk="${x.key}"><h3>📖 ${esc(title)} <em>${x.qs.length} ${en?(x.qs.length>1?"questions":"question"):"سؤال"}</em></h3>${bul.length?`<div class="lbody"><ul class="lt">${bul.map(b=>`<li>${liHTML(b)}</li>`).join("")}</ul>${mmHTML(title,bul)}</div>`:""}
    ${l?`<button class="studybtn noprint ${done?"ok":""}" data-sb="${x.key}">${done?"✓ درسته":"☐ خلّصت دراسة هاد الصندوق"}</button>`:""}
    ${np?`<button class="lqbtn noprint ${tested?"ok":""}" data-lq="${l.k}" data-lg="${g}">${tested?"✓":"🎯"} ${en?`Test yourself on this lesson · ${np} new questions`:`امتحن حالك بهاد الدرس · ${np} سؤال جديد`}<small>${tested?"امتحنت حالك فيه اليوم":(en?"not from this model":"مش من هاد النموذج")}</small></button>`:""}
    <details><summary>${en?"Key facts tested in this model — answers (open after studying)":"الحقائق اللي بيسأل عنها النموذج — فيها الأجوبة (افتحها بعد ما تدرس)"}</summary>${x.qs.map(i=>{const q=Q[i];return`<div class="kf">${esc(q.q)}<b>✓ ${esc(q.o[q.a])}</b></div>`}).join("")}</details></div>`})});
