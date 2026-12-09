@@ -336,6 +336,7 @@ footer .sign::before{display:none}
 <script src="data/o3.js?v=3"></script>
 <script src="data/o4.js?v=3"></script>
 <script src="data/o5.js?v=3"></script>
+<script src="data/x1.js?v=3"></script>
 <script src="data/lessons.js?v=3"></script>
 <script src="data/lessons2.js?v=3"></script>
 <script src="data/lessons_en1.js?v=3"></script>
@@ -369,7 +370,7 @@ const mkOrd=i=>{const k=Q[i].o.map((_,j)=>j);return fixed(Q[i])?k:shuf(k)};
 const grpOf=t=>G.surg.includes(t)?"surg":G.ob.includes(t)?"ob":"min";
 const MODELS=(()=>{const M=Array.from({length:NM},()=>[]);let seed=7;
  for(const g in G){const piles=Array.from({length:NM},()=>[]);let k=0;
-  for(const t of G[g]){const ids=sshuf(Q.map((q,i)=>i).filter(i=>Q[i].t===t),seed++);
+  for(const t of G[g]){const ids=sshuf(Q.map((q,i)=>i).filter(i=>Q[i].t===t&&!Q[i].x),seed++);
    const past=ids.filter(i=>isPast(Q[i])),nw=ids.filter(i=>!isPast(Q[i]));
    for(const i of past.concat(nw)){piles[k%NM].push(i);k++}}
   piles.forEach((p,m)=>M[m].push(...sshuf(p.slice(0,W[g]),seed+m)));}
@@ -595,8 +596,8 @@ let LIX=null;
 function lessonPool(lk,g,excl){
  if(!LIX){LIX={};Q.forEach((q,i)=>{const l=lessonFor(q);if(l)(LIX[l.k]||(LIX[l.k]=[])).push(i)})}
  const ex=new Set(excl),L0=LS.find(l=>l.k===lk);
- let p=(LIX[lk]||[]).filter(i=>!ex.has(i)&&grpOf(Q[i].t)===g);
- if(p.length<8&&L0){const have=new Set(p);Q.forEach((q,i)=>{if(!ex.has(i)&&!have.has(i)&&q.t===L0.t&&grpOf(q.t)===g){const l=lessonFor(q);if(!l||l.k===lk||l.t===L0.t)p.push(i)}})}
+ let p=(LIX[lk]||[]).filter(i=>!ex.has(i));
+ if(p.length<8&&L0){const have=new Set(p);Q.forEach((q,i)=>{if(!ex.has(i)&&!have.has(i)&&q.t===L0.t){const l=lessonFor(q);if(!l||l.k===lk||l.t===L0.t)p.push(i)}})}
  return p}
 function lessonQuiz(lk,g){const l=LS.find(x=>x.k===lk),e=LSEN[lk];
  const p=shuf(lessonPool(lk,g,MODELS[SG.k]));if(!p.length){alert("ما في أسئلة إضافية لهاد الدرس.");return}
