@@ -241,6 +241,12 @@ html[data-pen=erase] mark.hl{cursor:pointer;outline:1px dashed var(--bad)}
 .lqbtn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;margin-top:18px;padding:14px 18px;border-radius:14px;border:1.5px dashed var(--br2);background:linear-gradient(135deg,#1a756b22,#47aa9814);color:var(--ink);font:800 15.5px Cairo;cursor:pointer;text-align:start;transition:.2s}
 .lqbtn:hover{background:linear-gradient(135deg,#1a756b44,#47aa9826);border-style:solid;transform:translateY(-1px)}
 .lqbtn small{font-weight:600;color:var(--mute);font-size:12.5px;margin-inline-start:auto}
+.exp .ans{display:block;direction:ltr;text-align:left;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.exp .ex1{margin:0}.exp .exl{margin:0;padding-inline-start:22px}.exp .exl li{margin:0 0 8px}.exp .exl li:last-child{margin:0}
+.exp .exl li::marker{color:var(--br2)}
+.exp bdi{unicode-bidi:isolate;font-family:"Open Sans",Cairo,sans-serif}
+.les.flash{box-shadow:0 0 0 3px var(--glow);transition:box-shadow .3s}
+.backbtn{background:linear-gradient(135deg,#1A756B,#0F4A47)!important;color:#fff!important}
 footer{text-align:center;padding:10px 0 30px;color:var(--mute);font-size:13px}
 footer .sign{color:var(--br2);font-size:24px;margin:0 0 4px}
 footer .sign::before{display:none}
@@ -389,6 +395,12 @@ function lessonFor(q){
  for(const l of LS){if(!l.kw||!l.kw.length)continue;const v=score(l)*(l.t===q.t?1.5:1);if(v>bs){bs=v;best=l}}
  return bs>=2?best:(LS.find(l=>l.k===q.t)||best);
 }
+function bidiRuns(t){const re=/[A-Za-z0-9α-ωΑ-Ω][A-Za-z0-9α-ωΑ-Ω .,:;\/+\-–'’≥≤<>=%×·°]*[A-Za-z0-9α-ωΑ-Ω%°]|[A-Za-z0-9]/g;let o="",last=0,m;
+ while(m=re.exec(t)){o+=esc(t.slice(last,m.index))+'<bdi dir="ltr">'+esc(m[0])+"</bdi>";last=m.index+m[0].length}return o+esc(t.slice(last))}
+function fmtExp(t){t=String(t||"").trim();
+ const parts=t.split(/(?<=[^0-9A-Z][.!؟])\s+(?=\S)/).map(x=>x.trim()).filter(Boolean);
+ if(parts.length<2)return`<p class="ex1">${bidiRuns(t)}</p>`;
+ return`<ul class="exl">${parts.map(x=>`<li>${bidiRuns(x)}</li>`).join("")}</ul>`}
 function lessonHTML(q){const l=lessonFor(q);if(!l)return`<div class="lesson">ما في درس لهاد السؤال لسا.</div>`;
  return`<div class="lesson"><h3>📖 ${esc(l.n)}</h3><ul>${l.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`}
 
@@ -476,12 +488,12 @@ function drawPractice(){
 
 /* ---------- quiz ---------- */
 let R=null,tick=null,tk=0;
-function persist(){if(!R||R.done)return;SS[R.key]={ids:R.list.map(i=>id(Q[i])),ord:R.ord,ans:R.ans,cur:R.cur,exam:R.exam,model:R.model,left:R.end?Math.max(0,R.end-Date.now()):0,timed:!!R.end,title:R.title,d:Date.now()};st(KS,SS)}
+function persist(){if(!R||R.done)return;SS[R.key]={ids:R.list.map(i=>id(Q[i])),ord:R.ord,ans:R.ans,cur:R.cur,exam:R.exam,model:R.model,left:R.end?Math.max(0,R.end-Date.now()):0,timed:!!R.end,title:R.title,back:R.back,d:Date.now()};st(KS,SS)}
 function revive(s){const keep=[];s.ids.forEach((k,c)=>{const i=IX[k];if(i===undefined)return;let o=s.ord[c],a=s.ans?s.ans[c]:null;if(!o||o.length!==Q[i].o.length){o=mkOrd(i);a=null}keep.push([i,o,a])});
  return{list:keep.map(x=>x[0]),ord:keep.map(x=>x[1]),ans:keep.map(x=>x[2])}}
 function begin(o){R={...o,ord:o.list.map(mkOrd),ans:o.list.map(()=>null),cur:0,done:false,end:o.mins!=null?(o.mins?Date.now()+o.mins*60000:0):(o.exam?Date.now()+o.list.length*72000:0),les:false,grid:false,tset:false};run()}
 function resume(k){const s=SS[k];if(!s)return;const v=revive(s);if(!v.list.length){delete SS[k];st(KS,SS);return view(VIEW)}
- R={key:k,title:s.title,exam:s.exam,model:s.model,...v,cur:Math.min(s.cur||0,v.list.length-1),done:false,end:(s.timed!=null?s.timed:s.exam)?Date.now()+Math.max(1000,s.left||0):0,tset:false,les:false,grid:false};run()}
+ R={key:k,title:s.title,exam:s.exam,model:s.model,back:s.back,...v,cur:Math.min(s.cur||0,v.list.length-1),done:false,end:(s.timed!=null?s.timed:s.exam)?Date.now()+Math.max(1000,s.left||0):0,tset:false,les:false,grid:false};run()}
 function run(){view("quiz");clearInterval(tick);tk=0;
  if(R.end)tick=setInterval(()=>{const t=$("#tmv");if(t){t.textContent=fmt();$("#tm").classList.toggle("lo",R.end-Date.now()<600000)}if(Date.now()>=R.end)finish();else if(++tk%5===0)persist()},1000);
  persist();drawQ()}
@@ -495,11 +507,11 @@ function drawQ(){if($("#aip").classList.contains("on")){AIQ=null;setTimeout(()=>
  <div class="qtop" style="margin-bottom:12px">${meta(q,R.exam)}</div>
  <p class="stem">${esc(q.q)}</p>
  <div class="opts">${o.map((k,j)=>{let c="";if(shown){if(k===q.a)c="ok";else if(j===a)c="bad"}else if(j===a)c="sel";return`<button class="opt ${c}" data-j="${j}" ${shown?"disabled":""}><b>${L[j]}</b><span>${esc(q.o[k])}</span></button>`}).join("")}</div>
- ${shown?`<div class="exp"><span class="ans ${o[a]===q.a?"g":"r"}">${o[a]===q.a?"✓ Correct":"✗ Incorrect · answer "+L[o.indexOf(q.a)]+": "+esc(q.o[q.a])}</span>${esc(q.e)}</div>`:""}
+ ${shown?`<div class="exp"><span class="ans ${o[a]===q.a?"g":"r"}">${o[a]===q.a?"✓ Correct":"✗ Incorrect · answer "+L[o.indexOf(q.a)]+": "+esc(q.o[q.a])}</span>${fmtExp(q.e)}</div>`:""}
  ${R.exam?"":`<div class="row" style="margin-top:14px"><button class="chip" id="les" aria-pressed="${!!R.les}">📖 راجع الدرس</button></div>${R.les?lessonHTML(q):""}`}
  <div class="row qnav"><button class="btn ghost" id="prev" ${R.cur?"":"disabled"}>السابق</button>
  ${last?`<button class="btn" id="fin">${R.exam?"سلّم الامتحان":"شوف النتيجة"}</button>`:`<button class="btn" id="next">التالي</button>`}
- <span class="sp"></span><button class="chip" id="grid" aria-pressed="${R.grid}">كل الأسئلة</button><button class="chip" id="later">احفظ وكمّل بعدين</button><button class="chip" id="quit">إنهاء وتصحيح</button></div>
+ <span class="sp"></span><button class="chip" id="grid" aria-pressed="${R.grid}">كل الأسئلة</button>${R.back?`<button class="chip backbtn" id="qback">📘 ارجع للدراسة</button>`:""}<button class="chip" id="later">احفظ وكمّل بعدين</button><button class="chip" id="quit">إنهاء وتصحيح</button></div>
  ${R.grid?`<div class="grid">${R.list.map((ii,c)=>{let cl=R.ans[c]!==null?"a":"";if(!R.exam&&R.ans[c]!==null)cl=R.ord[c][R.ans[c]]===Q[ii].a?"g":"r";return`<button class="${cl} ${c===R.cur?"c":""}" data-go="${c}">${c+1}</button>`}).join("")}</div>`:""}
  <p class="kbd">كل جواب بينحفظ لحاله. اختصارات: A–E أو 1–5 للاختيار، و Enter للتالي.</p></div>`;
 }
@@ -513,7 +525,7 @@ function finish(){
  const cnt=R.exam?R.list.length:R.ans.filter(x=>x!==null).length,sc=ok.filter(Boolean).length,p=cnt?Math.round(sc/cnt*100):0;
  if(R.model!=null){const h=MH[R.model];MH[R.model]=[Math.max(h?h[0]:0,p),p];st(KM,MH)}
  const keep=R.exam?R.list.map((_,c)=>c):R.list.map((_,c)=>c).filter(c=>R.ans[c]!==null);
- AT.unshift({k:R.key,title:R.title,d:Date.now(),exam:R.exam,model:R.model,p,ids:keep.map(c=>id(Q[R.list[c]])),ord:keep.map(c=>R.ord[c]),ans:keep.map(c=>R.ans[c])});
+ AT.unshift({k:R.key,title:R.title,back:R.back,d:Date.now(),exam:R.exam,model:R.model,p,ids:keep.map(c=>id(Q[R.list[c]])),ord:keep.map(c=>R.ord[c]),ans:keep.map(c=>R.ans[c])});
  AT=AT.slice(0,80);st(KA,AT);delete SS[R.key];st(KS,SS);R=null;
  showResult(0);
 }
@@ -530,12 +542,12 @@ function drawResult(){
  const wr=list.map((i,c)=>c).filter(c=>!ok[c]&&ans[c]!==null);
  const lg={};wr.forEach(c=>{const l=lessonFor(Q[list[c]]);const k=l?l.k:"_";(lg[k]||(lg[k]={l,cs:[]})).cs.push(c)});
  const lsum=Object.values(lg).sort((a,b)=>b.cs.length-a.cs.length).map(({l,cs})=>`<div class="lsum"><h3>📖 ${l?esc(l.n):"مواضيع متفرقة"} <em>${cs.length} غلط</em></h3>${l?`<ul>${l.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
-  ${cs.map(c=>{const q=Q[list[c]];return`<div class="lq">${esc(q.q)}<br><b>✓ ${esc(q.o[q.a])}</b><div class="exp" style="margin-top:8px;padding:10px 12px">${esc(q.e)}</div></div>`}).join("")}</div>`).join("");
+  ${cs.map(c=>{const q=Q[list[c]];return`<div class="lq">${esc(q.q)}<br><b>✓ ${esc(q.o[q.a])}</b><div class="exp" style="margin-top:8px;padding:10px 12px">${fmtExp(q.e)}</div></div>`}).join("")}</div>`).join("");
  $("#v-result").innerHTML=`<div class="card"><div class="muted">${esc(at.title)} · ${fmtD(at.d)}</div>
  <div class="score" style="margin-top:12px"><div class="big" style="--p:${p};--c:${pc(p)}"><b>${p}%</b></div>
  <div><div class="mini"><div><b>${sc}</b>صح</div><div><b style="color:var(--bad)">${n-sc-un}</b>غلط</div>${un?`<div><b>${un}</b>بدون جواب</div>`:""}<div><b>${n}</b>سؤال</div></div>
  <div class="mini" style="margin-top:12px">${[["surg","جراحة"],["ob","نسا"],["min","خاصة"]].filter(([g])=>gs[g][1]).map(([g,t])=>`<div><b style="color:${pc(Math.round(gs[g][0]/gs[g][1]*100))}">${gs[g][0]}/${gs[g][1]}</b>${t}</div>`).join("")}</div></div></div>
- <div class="row" style="margin-top:20px">${wr.length?`<button class="btn" id="fcr">🃏 فلاش كاردز الغلط (${wr.length})</button><button class="btn soft" id="redo">أعد الغلط كتدريب</button><a class="btn ghost" href="#lsum" style="text-decoration:none;display:inline-grid;place-items:center">📚 الدروس اللي غلطت فيها</a>`:`<span class="muted">ولا غلطة! 👏</span>`}<span class="sp"></span>${at.model!=null?`<button class="btn soft" data-study="${at.model}">📘 دروس النموذج</button>`:""}<button class="btn ghost" data-v="${at.model!=null?"models":"practice"}">${at.model!=null?"النماذج":"جلسة جديدة"}</button></div></div>
+ <div class="row" style="margin-top:20px">${at.back?`<button class="btn backbtn" id="backstudy">📘 ارجع كمّل دراسة من وين وقفت</button>`:""}${wr.length?`<button class="btn" id="fcr">🃏 فلاش كاردز الغلط (${wr.length})</button><button class="btn soft" id="redo">أعد الغلط كتدريب</button><a class="btn ghost" href="#lsum" style="text-decoration:none;display:inline-grid;place-items:center">📚 الدروس اللي غلطت فيها</a>`:`<span class="muted">ولا غلطة! 👏</span>`}<span class="sp"></span>${at.model!=null?`<button class="btn soft" data-study="${at.model}">📘 دروس النموذج</button>`:""}<button class="btn ghost" data-v="${at.model!=null?"models":"practice"}">${at.model!=null?"النماذج":"جلسة جديدة"}</button></div></div>
  <div class="card"><h2>حسب الموضوع</h2>${Object.keys(by).sort((a,b)=>by[a].c/by[a].n-by[b].c/by[b].n).map(k=>bar(T[k],by[k].c,by[k].n)).join("")}</div>
  ${wr.length?`<div class="card" id="lsum"><h2>الدروس اللي غلطت فيها: راجعها منيح</h2><p class="muted" style="margin:0 0 14px">كل درس معه ملخّصه والأسئلة اللي غلطت فيها مع الجواب الصح وشرحه.</p>${lsum}</div>`:""}
  <div class="card"><div class="row"><h2 style="margin:0">مراجعة كل الأسئلة</h2><span class="sp"></span><button class="chip" id="onlyW" aria-pressed="false">الغلط بس</button></div>
@@ -559,7 +571,7 @@ function drawCards(){
  <div class="prog" style="margin-top:0"><i style="width:${cur/deck.length*100}%"></i></div>
  <div class="fc ${FC.on?"on":""}" id="fc"><div class="fci" id="fci">
   <div class="face front"><div class="qtop" style="margin-bottom:12px">${meta(q,true)}</div><p class="stem">${esc(q.q)}</p><ol class="fopts" type="A">${q.o.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><div class="hint">اكبس عالكرت أو Space لتقلبه</div></div>
-  <div class="face back"><span class="ans g" style="font-size:17px">✓ ${esc(q.o[q.a])}</span>${ch!=null?`<span class="ans r">✗ إنت اخترت: ${esc(q.o[ch])}</span>`:""}<div class="exp" style="background:var(--s1)">${esc(q.e)}</div>${lessonHTML(q)}<button class="chip aiask hide" data-ask="${i}" style="margin-top:12px">💬 اسأل د. مهند عن هاد السؤال</button></div>
+  <div class="face back"><span class="ans g" style="font-size:17px">✓ ${esc(q.o[q.a])}</span>${ch!=null?`<span class="ans r">✗ إنت اخترت: ${esc(q.o[ch])}</span>`:""}<div class="exp" style="background:var(--s1)">${fmtExp(q.e)}</div>${lessonHTML(q)}<button class="chip aiask hide" data-ask="${i}" style="margin-top:12px">💬 اسأل د. مهند عن هاد السؤال</button></div>
  </div></div>
  <div class="fbar" id="fbtn">${FC.on?`<button class="btn warn" id="fcno">🔁 لسا مش حافظها</button><button class="btn" id="fcyes">✓ حفظتها</button>`:`<button class="btn" id="flip">اقلب الكرت</button>`}<span class="sp"></span><button class="chip" id="fcprev" ${cur?"":"disabled"}>السابق</button></div>`;
  fitCard();
@@ -603,7 +615,10 @@ function lessonPool(lk,g,excl){
  return p}
 function lessonQuiz(lk,g){const l=LS.find(x=>x.k===lk),e=LSEN[lk];
  const p=shuf(lessonPool(lk,g,MODELS[SG.k]));if(!p.length){alert("ما في أسئلة إضافية لهاد الدرس.");return}
- begin({key:"ls:"+lk,title:`امتحن حالك · ${l?(SG.lang==="en"&&e?e.n:l.n):""}`,exam:false,list:p.slice(0,12)})}
+ begin({key:"ls:"+lk,title:`امتحن حالك · ${l?(SG.lang==="en"&&e?e.n:l.n):""}`,exam:false,list:p.slice(0,12),back:{k:SG.k,lk,lang:SG.lang}})}
+function backToStudy(b){if(!b)return;SG.k=b.k;if(b.lang)SG.lang=b.lang;view("study");drawStudy();
+ const t=document.querySelector(`[data-lq="${b.lk}"]`);const box=t&&t.closest(".les");
+ if(box)setTimeout(()=>{scrollTo({top:box.getBoundingClientRect().top+scrollY-84,behavior:"instant"});box.classList.add("flash");setTimeout(()=>box.classList.remove("flash"),1600)},80)}
 function openStudy(k){SG.k=k;view("study");drawStudy()}
 
 /* ---------- history ---------- */
@@ -732,7 +747,9 @@ document.addEventListener("click",e=>{
  if(b.id==="grid"){R.grid=!R.grid;drawQ();return}
  if(b.id==="les"){R.les=!R.les;drawQ();return}
  if(b.id==="fin"){finish();return}
- if(b.id==="later"){persist();view(R.model!=null?"models":"home");return}
+ if(b.id==="later"){persist();if(R.back)return backToStudy(R.back);view(R.model!=null?"models":"home");return}
+ if(b.id==="qback"){persist();backToStudy(R.back);return}
+ if(b.id==="backstudy"){backToStudy(RES.at.back);return}
  if(b.id==="quit"){if(d.c)finish();else{d.c=1;b.textContent="متأكد؟ اكبس كمان مرة"}return}
  if(d.at!==undefined){showResult(+d.at);return}
  if(b.id==="fcr"){startCards(RES.list.map((i,c)=>({i,ch:RES.ans[c]==null?null:RES.ord[c][RES.ans[c]]})).filter((x,c)=>!RES.ok[c]&&x.ch!==null),`غلط ${RES.at.title}`);return}
