@@ -217,17 +217,19 @@ html.ai .aiask{display:inline-block!important}
 @media(max-width:760px){.aifab{bottom:84px;left:12px;padding:9px 14px 9px 10px}}
 @media print{.aifab,.aip{display:none!important}}
 /* highlighter */
-mark.hl{color:inherit;border-radius:3px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-mark.hy{background:light-dark(#ffe76b,#c9a8003d);box-shadow:inset 0 -0.5em light-dark(#ffe76b,#e8c3005e)}
-mark.hg{background:light-dark(#a8f0c4,#2fbf6e3a);box-shadow:inset 0 -0.5em light-dark(#a8f0c4,#2fbf6e55)}
-mark.hp{background:light-dark(#ffc2dc,#e0558f3a);box-shadow:inset 0 -0.5em light-dark(#ffc2dc,#e0558f55)}
-mark.hb{background:light-dark(#b9dcff,#4a9cf03a);box-shadow:inset 0 -0.5em light-dark(#b9dcff,#4a9cf055)}
+mark.hl{color:#111!important;border-radius:4px;padding:.08em .12em;margin:0 -.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+mark.hl *{color:#111!important}
+mark.hy{background:#ffe600;box-shadow:0 0 0 1px #e6c800}
+mark.hg{background:#4dff88;box-shadow:0 0 0 1px #2fd86a}
+mark.hp{background:#ff6eb4;box-shadow:0 0 0 1px #f0489c}
+mark.hb{background:#5ec8ff;box-shadow:0 0 0 1px #34b2f5}
+mark.ho{background:#ffa53d;box-shadow:0 0 0 1px #f08a10}
 html[data-pen] [data-hk]{cursor:text}
 html[data-pen=erase] mark.hl{cursor:pointer;outline:1px dashed var(--bad)}
 .hlbar{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:6px;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 10px 30px -10px #000a}
 .hlbar button{width:36px;height:36px;border-radius:50%;border:2px solid transparent;cursor:pointer;display:grid;place-items:center;font-size:16px;background:var(--s2)}
 .hlbar .pen{position:relative}
-.hlbar .pen i{width:20px;height:20px;border-radius:50%;display:block}
+.hlbar .pen i{width:22px;height:22px;border-radius:50%;display:block;box-shadow:0 0 0 2px #0003 inset}
 .hlbar button[aria-pressed=true]{border-color:var(--glow);box-shadow:0 0 0 3px #55c8b433}
 .hlbar .x{display:none}.hlbar.open .x{display:grid}
 .hltip{position:fixed;right:18px;bottom:72px;z-index:30;font-size:12.5px;background:var(--ink);color:var(--bg);padding:6px 12px;border-radius:10px;max-width:260px}
@@ -285,10 +287,11 @@ footer .sign::before{display:none}
 </aside>
 <div class="hlbar" id="hlbar" role="toolbar" aria-label="أقلام التظليل">
  <button id="hltog" aria-label="أقلام التظليل" title="أقلام التظليل">🖍</button>
- <button class="x pen" data-pen="hy" aria-label="أصفر" aria-pressed="false"><i style="background:#ffd83d"></i></button>
- <button class="x pen" data-pen="hg" aria-label="أخضر" aria-pressed="false"><i style="background:#3fd27f"></i></button>
- <button class="x pen" data-pen="hp" aria-label="زهري" aria-pressed="false"><i style="background:#f06ba3"></i></button>
- <button class="x pen" data-pen="hb" aria-label="أزرق" aria-pressed="false"><i style="background:#5aa8f5"></i></button>
+ <button class="x pen" data-pen="hy" aria-label="أصفر" aria-pressed="false"><i style="background:#ffe600"></i></button>
+ <button class="x pen" data-pen="hg" aria-label="أخضر" aria-pressed="false"><i style="background:#4dff88"></i></button>
+ <button class="x pen" data-pen="hp" aria-label="زهري" aria-pressed="false"><i style="background:#ff6eb4"></i></button>
+ <button class="x pen" data-pen="hb" aria-label="أزرق" aria-pressed="false"><i style="background:#5ec8ff"></i></button>
+ <button class="x pen" data-pen="ho" aria-label="برتقالي" aria-pressed="false"><i style="background:#ffa53d"></i></button>
  <button class="x" data-pen="erase" aria-label="ممحاة" title="ممحاة: اكبس على أي تظليل لتشيله" aria-pressed="false">⌫</button>
 </div>
 <div class="hltip hide" id="hltip"></div>
@@ -660,8 +663,11 @@ function hlSelection(){if(!PEN||PEN==="erase")return false;const sel=getSelectio
  document.querySelectorAll("[data-hk]").forEach(el=>{if(!rg.intersectsNode(el))return;
   const a=el.contains(rg.startContainer)?offsetIn(el,rg.startContainer,rg.startOffset):0;
   const b=el.contains(rg.endContainer)?offsetIn(el,rg.endContainer,rg.endOffset):el.textContent.length;
-  if(b-a<1)return;const k=el.dataset.hk;
-  let L2=(HL[k]||[]).filter(([x,y])=>y<=a||x>=b);L2.push([a,b,PEN]);HL[k]=L2;paint(el);done=true});
+  const tx=el.textContent,isw=ch=>/[\p{L}\p{N}ً-ْـ'’%-]/u.test(ch||"");
+  let A=a,B=b;while(A<B&&/\s/.test(tx[A]))A++;while(B>A&&/\s/.test(tx[B-1]))B--;
+  while(A>0&&isw(tx[A-1])&&isw(tx[A]))A--;while(B<tx.length&&isw(tx[B])&&isw(tx[B-1]))B++;
+  if(B-A<1)return;const k=el.dataset.hk;
+  let L2=(HL[k]||[]).filter(([x,y])=>y<=A||x>=B);L2.push([A,B,PEN]);HL[k]=L2;paint(el);done=true});
  if(done){st(KHL,HL);sel.removeAllRanges()}return done}
 function hlErase(m){const el=m.closest("[data-hk]");if(!el)return;const r=document.createRange();r.selectNodeContents(el);r.setEndBefore(m);const a=r.toString().length,b=a+m.textContent.length;
  const k=el.dataset.hk;HL[k]=(HL[k]||[]).filter(([x,y])=>y<=a||x>=b);if(!HL[k].length)delete HL[k];st(KHL,HL);paint(el)}
