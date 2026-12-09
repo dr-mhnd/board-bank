@@ -2,118 +2,227 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بنك أسئلة جراحة</title>
-<meta name="claude:search" content="A study question bank for the Palestinian Board classification exam, surgical track: about 2000 multiple-choice questions, organised into 20 fixed 100-question model exams (60 surgery, 30 obstetrics and gynaecology, 10 special surgeries), with clinical case scenarios and a review lesson for every question, recalled from past papers (2013 to 2022) plus similar new questions, covering general surgery, obstetrics and gynaecology, orthopaedics, urology, ophthalmology, ENT and perioperative care. English stems with Arabic explanations of why each answer is right; practice, timed and full 100-question simulation modes, topic and source filters, progress per topic. Looks like a scrub-green exam booklet.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بنك أسئلة البورد · د. مهند حمد</title>
+<meta name="theme-color" content="#082828">
+<meta name="claude:search" content="Dr. Mohanad Hamad's study question bank for the Palestinian Board classification exam, surgical track: about 2000 multiple-choice questions in 20 fixed 100-question model exams (60 surgery, 30 obstetrics and gynaecology, 10 special surgeries), with clinical cases, Arabic explanations and a review lesson per question. Saves exams in progress and past attempts, marks wrong questions, and builds flashcards plus a lesson summary of mistakes after every exam. Dark teal modern study app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Open+Sans:wght@400;600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: clinical, calm, focused — a study tool, not a poster
-   IDEA: an exam booklet handed out in a hospital teaching room, scrub-green cover
-   PICTURE: the working question card itself, large, at the top
-   COLOUR and TYPE: scrub teal dominant, white paper, coral for wrong, green for right; IBM Plex Sans Arabic + Plex Sans for English stems
-   LAYOUT: one centred column ≤ 820px, cover band, setup → question → results */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1716);--ink:light-dark(#12201f,#e6efed);--mute:light-dark(#5b6b69,#93a6a3);--line:light-dark(#dbe4e2,#22312f);--card:light-dark(#ffffff,#122120);--scrub:light-dark(#0f5e5a,#0f5e5a);--scrubSoft:light-dark(#e3f0ee,#163330);--ok:light-dark(#1d7f47,#4cc483);--okBg:light-dark(#e5f5eb,#123222);--bad:light-dark(#c8432b,#ff7a62);--badBg:light-dark(#fdebe7,#3a1a14);--sel:light-dark(#0f5e5a,#5fd0c6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: calm, confident study companion — signed by د. مهند حمد
+   IDEA: the @dr.mhn.d teal identity turned into a quiet night-study app
+   COLOUR and TYPE: brand teal on near-black, glow #55C8B4 for focus only; Cairo (Arabic), Open Sans (English stems), Aref Ruqaa for the signature
+   LAYOUT: sticky glass top bar (bottom tab bar on phones), one column ≤ 860px, views: home · models · practice · cards · history · quiz · result */
+:root{color-scheme:dark;--bg:light-dark(#f2f7f6,#060a0a);--s1:light-dark(#ffffff,#0b1514);--s2:light-dark(#e8f2f0,#10201e);--line:light-dark(#d5e3e0,#1b322f);--ink:light-dark(#0c1d1b,#e9f4f2);--mute:light-dark(#57706c,#8ba5a1);--br:light-dark(#0F4A47,#1A756B);--br2:light-dark(#1A756B,#47AA98);--glow:#55C8B4;--ok:light-dark(#17804a,#52cc8a);--okBg:light-dark(#e2f5e9,#0e281c);--bad:light-dark(#c2412b,#EF9175);--badBg:light-dark(#fcebe6,#2b1311);--amb:light-dark(#9a6400,#f0c050);--ambBg:light-dark(#fff4dc,#2a2110);--sh:0 1px 0 light-dark(#fff,#ffffff08) inset,0 18px 40px -26px light-dark(#0f4a4766,#000)}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-.cover{background:var(--scrub);color:#fff;padding:clamp(22px,4vw,40px) max(5vw,16px) clamp(54px,7vw,80px)}
-.cover .in,.wrap{max-width:820px;margin:0 auto}
-h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
-.cover p{margin:0;opacity:.88;max-width:60ch}
-.wrap{padding:0 max(4vw,14px) 60px;margin-top:-40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);box-shadow:0 10px 30px -18px #0005;margin-bottom:18px}
-h2{font-size:20px;margin:0 0 12px}
-.lbl{font-size:14px;color:var(--mute);margin:16px 0 8px;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;font-size:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--scrub);border-color:var(--scrub);color:#fff}
-.chip small{opacity:.7;margin-inline-start:4px}
-.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 22px;min-height:46px;cursor:pointer;background:var(--scrub);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn:disabled{opacity:.45;cursor:default}
-button:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Cairo,"Open Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60vw 40vh at 85% -5%,light-dark(#55c8b422,#55c8b41a),transparent 70%),radial-gradient(50vw 40vh at 0% 100%,light-dark(#1a756b14,#1a756b18),transparent 70%)}
+button{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible{outline:2.5px solid var(--glow);outline-offset:2px}
+.hide{display:none!important}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);background:light-dark(#f2f7f6cc,#060a0acc);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px max(4vw,14px)}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;background:none;border:0;padding:0}
+.mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,#47AA98,#0F4A47);color:#fff;font:900 18px Cairo;box-shadow:0 0 0 1px #55c8b455,0 6px 18px -6px #55c8b4aa}
+.logo b{display:block;font-weight:800;font-size:16px;line-height:1.2}
+.logo small{display:block;font:700 14px/1.2 "Aref Ruqaa",Cairo,serif;color:var(--br2)}
+.nav{display:flex;gap:4px;margin-inline-start:auto}
+.nav button{border:0;background:transparent;padding:8px 14px;border-radius:10px;cursor:pointer;color:var(--mute);font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px;position:relative}
+.nav button[aria-current=true]{color:var(--ink);background:var(--s2)}
+.nav .ic{font-size:17px}
+.dot{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font:700 11px/18px "Open Sans";text-align:center}
+.theme{border:1px solid var(--line);background:var(--s1);width:38px;height:38px;border-radius:11px;cursor:pointer;flex:none}
+
+main{max-width:860px;margin:0 auto;padding:22px max(4vw,14px) 90px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:var(--sh);margin-bottom:16px}
+h1,h2,h3{line-height:1.3;margin:0}
+h2{font-size:21px;font-weight:800;margin-bottom:12px}
+.muted{color:var(--mute);font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .sp{flex:1}
-.top{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute);flex-wrap:wrap}
-.tag{background:var(--scrubSoft);color:var(--ink);border-radius:6px;padding:2px 10px;font-size:13px}
-.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:10px 0 18px}.bar i{display:block;height:100%;background:var(--scrub);transition:width .3s}
-.timer{font:600 15px "IBM Plex Sans",sans-serif;color:var(--ink);white-space:nowrap}
-.stem{direction:ltr;text-align:left;font-family:"IBM Plex Sans",sans-serif;font-size:17px;line-height:1.65;margin:0 0 18px}
+.btn{border:0;border-radius:14px;padding:11px 22px;min-height:46px;cursor:pointer;font-weight:700;background:linear-gradient(135deg,#1A756B,#0F4A47);color:#fff;box-shadow:0 8px 20px -10px #1a756baa;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 24px -10px #1a756bcc}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.soft{background:var(--s2);color:var(--ink);box-shadow:none}
+.btn.warn{background:var(--badBg);color:var(--bad);box-shadow:none}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.chip{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--br);border-color:var(--br);color:#fff}
+.chip small{opacity:.7;margin-inline-start:5px;font-family:"Open Sans"}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.lbl{font-size:14px;color:var(--mute);margin:18px 0 8px;font-weight:700}
+select{font:inherit;font-size:15px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--s1);color:var(--ink);min-height:44px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:clamp(24px,5vw,44px);color:#fff;background:radial-gradient(420px 260px at 90% 0%,#55c8b455,transparent 70%),linear-gradient(135deg,#082828 0%,#0F4A47 60%,#1A756B 100%);box-shadow:0 30px 60px -36px #0F4A47;margin-bottom:16px}
+.hero::after{content:"";position:absolute;inset:auto -60px -90px auto;width:260px;height:260px;border-radius:50%;border:1px solid #55c8b444;box-shadow:0 0 0 30px #55c8b40d,0 0 0 60px #55c8b408}
+.hero .k{font-size:14px;opacity:.8;font-weight:600}
+.hero h1{font-size:clamp(26px,5vw,40px);font-weight:900;margin:6px 0 10px;text-wrap:balance}
+.hero p{margin:0;opacity:.85;max-width:56ch}
+.sign{font:700 clamp(22px,3.4vw,28px)/1 "Aref Ruqaa",serif;color:#bff0e6;margin-top:18px;display:inline-flex;align-items:center;gap:10px}
+.sign::before{content:"";width:34px;height:1.5px;background:#bff0e6aa}
+.hero .row{margin-top:20px;position:relative;z-index:1}
+.hero .btn{background:#fff;color:#0F4A47}
+.hero .btn.ghost{background:#ffffff14;color:#fff;border-color:#ffffff40}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--sh)}
+.stat b{display:block;font:800 26px/1.2 "Open Sans",sans-serif}
+.stat span{font-size:13px;color:var(--mute);font-weight:600}
+.stat.r b{color:var(--bad)}.stat.g b{color:var(--br2)}
+
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.act{text-align:start;border:1px solid var(--line);background:var(--s1);border-radius:18px;padding:16px;cursor:pointer;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+.act:hover{transform:translateY(-2px);border-color:var(--br2)}
+.act i{font-style:normal;font-size:24px;display:block;margin-bottom:6px}
+.act b{display:block;font-size:16px}
+.act span{font-size:13px;color:var(--mute)}
+
+.cont{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--ambBg);border:1px solid light-dark(#f0d79a,#4a3a14);margin-bottom:10px}
+.cont .ring{--p:0;width:46px;height:46px;flex:none;border-radius:50%;background:conic-gradient(var(--amb) calc(var(--p)*1%),light-dark(#f2e3bd,#3a2f15) 0);display:grid;place-items:center}
+.cont .ring::after{content:"";width:34px;height:34px;border-radius:50%;background:var(--ambBg)}
+.cont b{display:block}.cont span{font-size:13px;color:var(--mute)}
+
+.tb{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 5em;gap:12px;align-items:center;font-size:14px;margin:9px 0}
+.tb .m{height:9px;background:var(--s2);border-radius:9px;overflow:hidden}.tb .m i{display:block;height:100%;border-radius:9px}
+.tb span:last-child{text-align:left;direction:ltr;white-space:nowrap;font-family:"Open Sans";font-size:13px}
+
+/* models */
+.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mod{position:relative;text-align:start;border:1px solid var(--line);background:var(--s1);border-radius:18px;padding:16px;cursor:pointer;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+.mod:hover{transform:translateY(-2px);border-color:var(--br2)}
+.mod .n{font:800 30px/1 "Open Sans";color:var(--br2)}
+.mod b{display:block;margin-top:6px}
+.mod span{font-size:13px;color:var(--mute)}
+.mod.dn{border-color:light-dark(#9fd8b8,#1f5a3b);background:linear-gradient(180deg,var(--okBg),var(--s1))}
+.mod.dn .n{color:var(--ok)}
+.mod.ip{border-color:light-dark(#f0d79a,#4a3a14);background:linear-gradient(180deg,var(--ambBg),var(--s1))}
+.mod.ip .n{color:var(--amb)}
+.mod .x{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:8px;border:0;background:transparent;color:var(--mute);cursor:pointer}
+.mod .x:hover{background:var(--s2);color:var(--bad)}
+
+.mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode button{text-align:start;border:1.5px solid var(--line);background:transparent;border-radius:14px;padding:12px 14px;cursor:pointer}
+.mode button[aria-pressed=true]{border-color:var(--br2);background:var(--s2)}
+.mode span{display:block;font-size:13px;color:var(--mute)}
+
+/* quiz */
+.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.tag{background:var(--s2);color:var(--ink);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:600}
+.case{background:light-dark(#efe8ff,#251c40);color:light-dark(#5b3db0,#b9a4ff);border-radius:8px;padding:2px 10px;font-size:12px;font-weight:700}
+.rep{background:var(--ambBg);color:var(--amb);border-radius:8px;padding:2px 10px;font-size:12px;font-weight:700}
+.wb{background:var(--badBg);color:var(--bad);border-radius:8px;padding:2px 10px;font-size:12px;font-weight:700}
+.src{font-size:12px;color:var(--mute)}
+.timer{font:700 15px "Open Sans";color:var(--ink);background:var(--s2);padding:4px 12px;border-radius:10px;direction:ltr}
+.prog{height:6px;background:var(--s2);border-radius:6px;overflow:hidden;margin:12px 0 20px}.prog i{display:block;height:100%;background:linear-gradient(90deg,#47AA98,#55C8B4);border-radius:6px;transition:width .3s}
+.stem{direction:ltr;text-align:left;font:17.5px/1.7 "Open Sans",sans-serif;margin:0 0 18px}
 .opts{direction:ltr;display:grid;gap:10px}
-.opt{font:16px/1.45 "IBM Plex Sans",sans-serif;text-align:left;display:flex;gap:12px;align-items:flex-start;width:100%;padding:12px 14px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}
-.opt b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--scrubSoft);font-size:13px}
-.opt.sel{border-color:var(--sel);box-shadow:inset 0 0 0 1px var(--sel)}
+.opt{font:16px/1.5 "Open Sans",sans-serif;text-align:left;display:flex;gap:12px;align-items:flex-start;width:100%;padding:13px 14px;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:var(--s1);cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--br2)}
+.opt b{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--s2);font-size:13px}
+.opt.sel{border-color:var(--glow);background:var(--s2)}.opt.sel b{background:var(--br2);color:#fff}
 .opt.ok{border-color:var(--ok);background:var(--okBg)}.opt.ok b{background:var(--ok);color:#fff}
 .opt.bad{border-color:var(--bad);background:var(--badBg)}.opt.bad b{background:var(--bad);color:#fff}
 .opt:disabled{cursor:default}
-.exp{direction:rtl;text-align:right;line-height:1.85;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--scrubSoft);font-size:15px}
-.exp strong{display:block;margin-bottom:4px}
-.nav{margin-top:20px}
-.score{font:700 clamp(48px,10vw,76px)/1 "IBM Plex Sans",sans-serif;color:var(--scrub)}
-:root[data-theme=dark] .score{color:#5fd0c6}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .score{color:#5fd0c6}}
-.tb{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
-.tb .m{height:10px;background:var(--line);border-radius:6px;overflow:hidden}.tb .m i{display:block;height:100%}
-.tb span:last-child{text-align:left;direction:ltr;white-space:nowrap}
-.rv{border-top:1px solid var(--line);padding:14px 0}
-.rv .stem{font-size:15px;margin-bottom:8px}
-.rv .exp{margin-top:6px}
-.muted{color:var(--mute);font-size:14px}
-.hide{display:none}
-.mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.mode button{font:inherit;text-align:start;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:12px 14px;cursor:pointer}
-.mode button[aria-pressed=true]{border-color:var(--scrub);box-shadow:inset 0 0 0 1px var(--scrub)}
-.mode span{display:block;font-size:13px;color:var(--mute)}
-select{font:inherit;font-size:16px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
-.rep{background:#d79a1e;color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600}.src{font-size:12px;color:var(--mute)}.ans{direction:ltr;text-align:left;font-family:"IBM Plex Sans",sans-serif;display:block;margin-bottom:6px}
-details.card summary{cursor:pointer;list-style:none}details.card summary::-webkit-details-marker{display:none}details.card summary h2::after{content:" ▾";color:var(--mute)}.rq{font:14px/1.5 "IBM Plex Sans",sans-serif;direction:ltr;text-align:left;margin:6px 0;padding:6px 10px;border-inline-start:3px solid #d79a1e;background:var(--scrubSoft);border-radius:6px}
-.models{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:14px}.models button{font:inherit;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:12px;cursor:pointer;text-align:start}.models button strong{display:block}.models button span{font-size:13px;color:var(--mute)}.models button.dn{border-color:var(--ok);background:var(--okBg)}.lesson{direction:rtl;text-align:right;margin-top:14px;padding:14px 18px;border-radius:12px;border:1.5px dashed var(--scrub);line-height:1.85;font-size:15px}.lesson h3{margin:0 0 6px;font-size:17px;color:var(--sel)}.lesson ul{margin:0;padding-inline-start:18px}.lesson li{margin:3px 0}.case{font-size:12px;background:#6b4fbb;color:#fff;border-radius:6px;padding:2px 8px}
-@media(max-width:600px){.mode{grid-template-columns:1fr}.tb{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4em}}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.exp{direction:rtl;text-align:right;line-height:1.9;margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--s2);font-size:15px}
+.ans{direction:ltr;text-align:left;font:600 15px "Open Sans",sans-serif;display:block;margin-bottom:6px}
+.ans.g{color:var(--ok)}.ans.r{color:var(--bad)}
+.lesson{direction:rtl;text-align:right;margin-top:14px;padding:16px 18px;border-radius:14px;border:1px solid light-dark(#b6dcd5,#1f4a44);background:linear-gradient(180deg,light-dark(#eef8f6,#0d1f1d),transparent);line-height:1.9;font-size:15px}
+.lesson h3{margin:0 0 8px;font-size:17px;color:var(--br2)}
+.lesson ul{margin:0;padding-inline-start:18px}.lesson li{margin:4px 0}
+.qnav{margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:12px}
+.grid button{height:36px;border-radius:9px;border:1px solid var(--line);background:transparent;font:600 13px "Open Sans";cursor:pointer}
+.grid button.a{background:var(--s2);border-color:var(--br2)}
+.grid button.c{outline:2px solid var(--glow)}
+.grid button.g{background:var(--okBg);border-color:var(--ok)}.grid button.r{background:var(--badBg);border-color:var(--bad)}
+.kbd{font-size:13px;color:var(--mute);margin:12px 0 0}
+
+/* result */
+.score{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.big{--p:0;width:132px;height:132px;flex:none;border-radius:50%;background:conic-gradient(var(--c,var(--br2)) calc(var(--p)*1%),var(--s2) 0);display:grid;place-items:center;position:relative}
+.big::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--s1)}
+.big b{position:relative;z-index:1;font:800 34px "Open Sans"}
+.mini{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}
+.mini div{font-size:14px;color:var(--mute)}.mini b{display:block;font:800 22px "Open Sans";color:var(--ink)}
+.rv{border-top:1px solid var(--line);padding:16px 0}
+.rv .stem{font-size:15.5px;margin-bottom:8px}
+.lsum{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;background:var(--s1)}
+.lsum h3{font-size:17px;color:var(--br2);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.lsum h3 em{font-style:normal;font-size:12px;background:var(--badBg);color:var(--bad);padding:1px 8px;border-radius:7px}
+.lsum ul{margin:0 0 10px;padding-inline-start:18px;line-height:1.9;font-size:15px}
+.lq{direction:ltr;text-align:left;font:14px/1.6 "Open Sans";padding:10px 12px;border-radius:12px;background:var(--s2);margin-top:8px}
+.lq b{color:var(--ok)}
+details summary{cursor:pointer;list-style:none}details summary::-webkit-details-marker{display:none}
+details>summary h2::after{content:"  ▾";color:var(--mute);font-size:15px}
+
+/* flashcards */
+.fc{perspective:1600px;margin:4px 0 16px}
+.fci{position:relative;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;min-height:360px}
+.fc.on .fci{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,30px);box-shadow:var(--sh);overflow:auto}
+.face.back{transform:rotateY(180deg);background:linear-gradient(180deg,var(--s2),var(--s1) 40%)}
+.face .hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+.fopts{direction:ltr;margin:0;padding-left:20px;font:15px/1.8 "Open Sans"}
+.fbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.done{text-align:center;padding:40px 10px}
+.done i{font-style:normal;font-size:48px;display:block}
+
+.hist{display:flex;align-items:center;gap:14px;padding:14px 4px;border-top:1px solid var(--line);cursor:pointer;background:none;border-inline:0;border-bottom:0;width:100%;text-align:start}
+.hist:first-of-type{border-top:0}
+.hist .pc{font:800 20px "Open Sans";width:64px;text-align:center;flex:none}
+.hist b{display:block}.hist span{font-size:13px;color:var(--mute)}
+.rq{font:14px/1.5 "Open Sans";direction:ltr;text-align:left;margin:6px 0;padding:8px 12px;border-inline-start:3px solid var(--amb);background:var(--s2);border-radius:8px}
+
+footer{text-align:center;padding:10px 0 30px;color:var(--mute);font-size:13px}
+footer .sign{color:var(--br2);font-size:24px;margin:0 0 4px}
+footer .sign::before{display:none}
+
+@media(max-width:760px){
+ .bar{backdrop-filter:none;-webkit-backdrop-filter:none;background:light-dark(#f2f7f6f2,#060a0af2)}
+ .nav{position:fixed;bottom:0;left:0;right:0;margin:0;justify-content:space-around;background:light-dark(#ffffffee,#0a1312ee);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .nav button{flex-direction:column;gap:0;font-size:11px;padding:6px 8px}
+ .nav .ic{font-size:20px}
+ .nav .dot{position:absolute;top:2px;left:50%;margin-left:6px}
+ .theme{margin-inline-start:auto}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .acts{grid-template-columns:1fr}
+ .mode{grid-template-columns:1fr}
+ .tb{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.5em}
+ main{padding-bottom:110px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="cover"><div class="in">
-<h1>بنك أسئلة التصنيفي · المسار الجراحي</h1>
-<p>أسئلة امتحانات سابقة (2013 لـ 2022) بأجوبة مصحّحة، ومعها أسئلة مشابهة وحالات سريرية، مقسّمة على 20 نموذج امتحان (60 جراحة، 30 نسا وتوليد، 10 جراحات خاصة). كل سؤال إله شرح، وزر بيراجعلك الدرس اللي بيخصّه.</p>
+<header class="bar"><div class="in">
+ <button class="logo" data-v="home" aria-label="الرئيسية"><span class="mark">م</span><span><b>بنك البورد</b><small>د. مهند حمد</small></span></button>
+ <nav class="nav" id="nav">
+  <button data-v="home"><span class="ic">⌂</span>الرئيسية</button>
+  <button data-v="models"><span class="ic">▦</span>النماذج</button>
+  <button data-v="practice"><span class="ic">✎</span>تدريب</button>
+  <button data-v="cards"><span class="ic">🃏</span>غلطاتي<span class="dot hide" id="wdot"></span></button>
+  <button data-v="history"><span class="ic">↺</span>سجلي</button>
+ </nav>
+ <button class="theme" id="theme" aria-label="تبديل الوضع الفاتح والغامق">◐</button>
 </div></header>
 
-<main class="wrap">
-<section id="setup" class="card">
-<h2>جهّز الجلسة</h2>
-<div class="lbl">الوضع</div>
-<div class="mode" id="mode">
-<button data-m="practice" aria-pressed="true"><strong>تدريب</strong><span>الجواب والشرح بيطلعوا فوراً</span></button>
-<button data-m="exam" aria-pressed="false"><strong>امتحان</strong><span>72 ثانية للسؤال، والنتيجة بالآخر</span></button>
-<button data-m="models" aria-pressed="false"><strong>نماذج الامتحان (20)</strong><span>كل نموذج 100 سؤال: 60 جراحة، 30 نسا، 10 جراحات خاصة. ساعتين</span></button>
-</div>
-<div id="opts">
-<div class="lbl">المصدر</div>
-<div class="chips" id="srcs">
-<button class="chip" data-s="all" aria-pressed="true">الكل</button>
-<button class="chip" data-s="past" aria-pressed="false">أسئلة سنوات سابقة</button>
-<button class="chip" data-s="rep" aria-pressed="false">المتكررة بأكتر من سنة</button>
-<button class="chip" data-s="sim" aria-pressed="false">أسئلة مشابهة</button>
-</div>
-<div class="lbl">المواضيع</div>
-<div class="chips" id="topics"></div>
-<div class="row" style="margin-top:8px"><button class="chip" id="allT">الكل</button><button class="chip" id="surgT">جراحة عامة</button><button class="chip" id="obT">نسائية وتوليد</button><button class="chip" id="minT">جراحات خاصة</button></div>
-<div class="lbl">عدد الأسئلة والترتيب</div>
-<div class="row">
-<select id="n" aria-label="عدد الأسئلة"><option>10</option><option selected>20</option><option>50</option><option>100</option><option value="9999">كل المتاح</option></select>
-<select id="ord" aria-label="الترتيب"><option value="rand">عشوائي</option><option value="weak">نقاط ضعفي أولاً</option><option value="new">اللي ما حليتها أولاً</option></select>
-</div>
-</div>
-<div id="mgrid" class="models hide"></div>
-<div class="row" style="margin-top:16px"><p class="muted" id="avail" style="margin:0"></p><span class="sp"></span><button class="btn" id="go">ابدأ</button></div>
-</section>
-
-<section id="hist" class="card"></section>
-<details id="map" class="card"><summary><h2 style="display:inline">خريطة الامتحان: شو بيجي وقديش</h2></summary><div id="mapb"></div></details>
-<section id="quiz" class="card hide"></section>
-<section id="result" class="hide"></section>
+<main>
+<section id="v-home"></section>
+<section id="v-models" class="hide"></section>
+<section id="v-practice" class="hide"></section>
+<section id="v-cards" class="hide"></section>
+<section id="v-history" class="hide"></section>
+<section id="v-quiz" class="hide"></section>
+<section id="v-result" class="hide"></section>
+<footer><div class="sign">د. مهند حمد</div>بنك أسئلة التصنيفي الفلسطيني · المسار الجراحي</footer>
 </main>
+
 <script src="data/p1.js"></script>
 <script src="data/p2.js"></script>
 <script src="data/p3.js"></script>
@@ -140,7 +249,8 @@ details.card summary{cursor:pointer;list-style:none}details.card summary::-webki
 <script src="data/s9.js"></script>
 <script src="data/s10.js"></script>
 <script src="data/s11.js"></script>
-<script src="data/s12.js"></script><script src="data/s13.js"></script>
+<script src="data/s12.js"></script>
+<script src="data/s13.js"></script>
 <script src="data/o1.js"></script>
 <script src="data/o2.js"></script>
 <script src="data/o3.js"></script>
@@ -150,16 +260,19 @@ details.card summary{cursor:pointer;list-style:none}details.card summary::-webki
 <script src="data/lessons2.js"></script>
 <script>
 {
-const Q=window.QB||[];
+const Q=window.QB||[],LS=window.LS||[];
 const T={gi:"هضمي وفتوق",hpb:"كبد ومرارة وبنكرياس",endo:"ثدي وغدد",trauma:"صدمات وحروق",vasc:"أوعية",psurg:"جراحة أطفال",periop:"تخدير وعمليات وما حولها",obs:"توليد",gyn:"نسائية",ortho:"عظام",uro:"مسالك",ophth:"عيون",ent:"أنف وأذن وحنجرة",anat:"تشريح وأجنة",gen:"عام (باطني، أشعة، أخلاقيات)"};
 const G={surg:["gi","hpb","endo","trauma","vasc","psurg","periop","anat","gen"],ob:["obs","gyn"],min:["ortho","uro","ophth","ent"]};
-const W={surg:60,ob:30,min:10},NM=20,MK="pbank-models-v1";
-const LS=window.LS||[];
-let MH={};try{MH=JSON.parse(localStorage.getItem(MK)||"{}")}catch(e){}
-const K="pbank-board-v2";
-let H={};try{H=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(H))}catch(e){}};
+const W={surg:60,ob:30,min:10},NM=20;
+
+/* ---------- storage ---------- */
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const st=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const KH="pbank-board-v2",KM="pbank-models-v1",KS="pbank-sessions-v1",KA="pbank-attempts-v1",KW="pbank-wrong-v1",KT="pbank-theme";
+let H=ld(KH,{}),MH=ld(KM,{}),SS=ld(KS,{}),AT=ld(KA,[]),WR=ld(KW,{});
 const id=q=>q.q.slice(0,80)+"|"+q.o.length;
+const IX={};Q.forEach((q,i)=>IX[id(q)]=i);
+
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -168,6 +281,10 @@ const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.i
 const sshuf=(a,seed)=>{const r=rng(seed);a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const isCase=q=>/^(A|An)\s+\d+[- ]?(year|day|week|month)|-year-old|-day-old|-week-old|-month-old/i.test(q.q);
 const isPast=q=>q.s!=="مشابه";
+const reps=q=>isPast(q)?q.s.split("·").length:0;
+const fixed=q=>q.o.some(x=>/\b(both|neither|all of the above|none of the above)\b/i.test(x));
+const mkOrd=i=>{const k=Q[i].o.map((_,j)=>j);return fixed(Q[i])?k:shuf(k)};
+const grpOf=t=>G.surg.includes(t)?"surg":G.ob.includes(t)?"ob":"min";
 const MODELS=(()=>{const M=Array.from({length:NM},()=>[]);let seed=7;
  for(const g in G){const piles=Array.from({length:NM},()=>[]);let k=0;
   for(const t of G[g]){const ids=sshuf(Q.map((q,i)=>i).filter(i=>Q[i].t===t),seed++);
@@ -175,130 +292,257 @@ const MODELS=(()=>{const M=Array.from({length:NM},()=>[]);let seed=7;
    for(const i of past.concat(nw)){piles[k%NM].push(i);k++}}
   piles.forEach((p,m)=>M[m].push(...sshuf(p.slice(0,W[g]),seed+m)));}
  return M})();
-const reps=q=>isPast(q)?q.s.split("·").length:0;
-const fixed=q=>q.o.some(x=>/\b(both|neither|all of the above|none of the above)\b/i.test(x));
-let mode="practice",src="all",sel=new Set(Object.keys(T)),R=null,tick=null;
+const fmtD=t=>new Date(t).toLocaleDateString("ar",{day:"numeric",month:"long"})+" · "+new Date(t).toLocaleTimeString("ar",{hour:"numeric",minute:"2-digit"});
+const pc=p=>p>=75?"var(--ok)":p>=55?"var(--amb)":"var(--bad)";
 
-const okSrc=q=>src==="all"||(src==="past"&&isPast(q))||(src==="rep"&&reps(q)>1)||(src==="sim"&&!isPast(q));
-const pool=()=>Q.map((q,i)=>i).filter(i=>sel.has(Q[i].t)&&okSrc(Q[i]));
-const acc=i=>{const h=H[id(Q[i])];return h?h[1]/h[0]:.5};
-const seen=i=>!!H[id(Q[i])];
+/* ---------- lessons ---------- */
 function lessonFor(q){
  if(q.l){const x=LS.find(l=>l.k===q.l);if(x)return x}
- const st=q.q.toLowerCase(),an=q.o[q.a].toLowerCase(),ot=q.o.join(" ").toLowerCase();
- const score=l=>l.kw.reduce((s,w)=>s+(st.includes(w)?2:0)+(an.includes(w)?2:0)+(ot.includes(w)?.3:0),0);
+ const s=q.q.toLowerCase(),an=q.o[q.a].toLowerCase(),ot=q.o.join(" ").toLowerCase();
+ const score=l=>l.kw.reduce((n,w)=>n+(s.includes(w)?2:0)+(an.includes(w)?2:0)+(ot.includes(w)?.3:0),0);
  let best=null,bs=0;
- for(const l of LS){if(!l.kw||!l.kw.length)continue;const s=score(l)*(l.t===q.t?1.5:1);if(s>bs){bs=s;best=l}}
+ for(const l of LS){if(!l.kw||!l.kw.length)continue;const v=score(l)*(l.t===q.t?1.5:1);if(v>bs){bs=v;best=l}}
  return bs>=2?best:(LS.find(l=>l.k===q.t)||best);
 }
 function lessonHTML(q){const l=lessonFor(q);if(!l)return`<div class="lesson">ما في درس لهاد السؤال لسا.</div>`;
  return`<div class="lesson"><h3>📖 ${esc(l.n)}</h3><ul>${l.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`}
-function drawModels(){
- $("#mgrid").innerHTML=MODELS.map((m,k)=>{const h=MH[k];return`<button data-mod="${k}" class="${h?"dn":""}"><strong>نموذج ${k+1}</strong><span>${h?`أحسن نتيجة ${h[0]}%`:`${m.length} سؤال`}</span></button>`}).join("");
-}
-function drawSetup(){
- $("#topics").innerHTML=Object.keys(T).map(k=>`<button class="chip" data-t="${k}" aria-pressed="${sel.has(k)}">${T[k]}<small>${Q.filter(q=>q.t===k&&okSrc(q)).length}</small></button>`).join("");
- document.querySelectorAll("#srcs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===src));
- document.querySelectorAll("#mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mode));
- $("#opts").classList.toggle("hide",mode==="models");$("#mgrid").classList.toggle("hide",mode!=="models");$("#go").classList.toggle("hide",mode==="models");if(mode==="models")drawModels();
- const n=pool().length,np=Q.filter(isPast).length;
- $("#avail").textContent=mode==="models"?`اختار نموذج. كل نموذج ثابت: 60 جراحة عامة، و30 نسا وتوليد، و10 جراحات خاصة (عظام، مسالك، عيون، أنف وأذن). البنك فيه ${Q.length} سؤال (${np} من السنوات السابقة، و${Q.filter(isCase).length} حالة سريرية).`:`متاح ${n} سؤال من أصل ${Q.length}.`;
- $("#go").disabled=!n;
- drawHist();
-}
-function drawHist(){
- const el=$("#hist");const by={};let tc=0,tn=0,cnt=0;
+
+/* ---------- wrong marks ---------- */
+const wrongN=()=>Object.keys(WR).filter(k=>IX[k]!==undefined).length;
+function markWrong(i){const k=id(Q[i]);const w=WR[k]||{c:0};WR[k]={c:w.c+1,t:Date.now()};st(KW,WR)}
+function wb(q){const w=WR[id(q)];return w?`<span class="wb">⚑ غلطت فيه${w.c>1?` ×${w.c}`:""}</span>`:""}
+function updDot(){const n=wrongN(),d=$("#wdot");d.textContent=n>99?"99+":n;d.classList.toggle("hide",!n)}
+
+/* ---------- views ---------- */
+let VIEW="home";
+function view(v){VIEW=v;document.querySelectorAll("main>section").forEach(s=>s.classList.toggle("hide",s.id!=="v-"+v));
+ document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v||(v==="result"&&b.dataset.v==="history")));
+ if(v!=="quiz"){clearInterval(tick);if(R&&!R.done)persist();if(v!=="result")R=null}
+ ({home:drawHome,models:drawModels,practice:drawPractice,cards:drawCards,history:drawHistory}[v]||(()=>{}))();
+ updDot();window.scrollTo({top:0});}
+
+function meta(q,exam){const r=reps(q);return`<span class="tag">${T[q.t]}</span>${isCase(q)?`<span class="case">حالة سريرية</span>`:""}${wb(q)}${exam?"":`${r>1?`<span class="rep">تكرر ${r} مرات</span>`:""}<span class="src">${isPast(q)?"امتحان "+esc(q.s):"سؤال مشابه"}</span>`}`}
+function bar(name,c,n){const p=Math.round(c/n*100);return`<div class="tb"><span>${name}</span><span class="m"><i style="width:${p}%;background:${pc(p)}"></i></span><span>${p}% (${c}/${n})</span></div>`}
+function sessKeys(){return Object.keys(SS).filter(k=>SS[k]&&SS[k].ids&&SS[k].ids.length)}
+function contHTML(k){const s=SS[k],n=s.ids.length,a=s.ans.filter(x=>x!==null).length,p=Math.round(a/n*100);
+ return`<div class="cont"><span class="ring" style="--p:${p}"></span><div><b>${esc(s.title)}</b><span>حليت ${a} من ${n}${s.exam&&s.left?` · باقي ${Math.round(s.left/60000)} دقيقة`:""} · ${fmtD(s.d)}</span></div><span class="sp"></span><button class="btn" data-res="${k}">كمّل</button></div>`}
+
+function drawHome(){
+ let tc=0,tn=0,cnt=0;const by={};
  Q.forEach(q=>{const h=H[id(q)];if(!h)return;cnt++;const s=by[q.t]||(by[q.t]={c:0,n:0});s.c+=h[1];s.n+=h[0];tc+=h[1];tn+=h[0]});
- if(!cnt){el.innerHTML=`<h2>تقدّمك</h2><p class="muted">لسا ما حليت ولا سؤال. بعد أول جلسة رح تبيّن هون نقاط قوتك وضعفك، وبتنحفظ على هاد الجهاز.</p>`;return}
- el.innerHTML=`<div class="row"><h2 style="margin:0">تقدّمك</h2><span class="sp"></span><span class="muted">حليت ${cnt} من ${Q.length} سؤال · الدقة ${Math.round(tc/tn*100)}%</span></div>`+
- Object.keys(T).filter(k=>by[k]).sort((a,b)=>by[a].c/by[a].n-by[b].c/by[b].n).map(k=>bar(T[k],by[k].c,by[k].n)).join("")+
- `<div class="row" style="margin-top:10px"><button class="btn ghost" id="reset">امسح التقدّم</button></div>`;
+ const md=Object.keys(MH).length,wn=wrongN(),sk=sessKeys();
+ const past=Q.filter(isPast),pb={};past.forEach(q=>pb[q.t]=(pb[q.t]||0)+1);const mx=Math.max(1,...Object.values(pb));
+ $("#v-home").innerHTML=`
+ <div class="hero"><div class="k">امتحان التصنيفي الفلسطيني · المسار الجراحي</div>
+  <h1>${cnt||sk.length||AT.length?"أهلاً من جديد، كمّل من وين وقفت":"جاهز تبلّش؟ 20 نموذج بيستنّوك"}</h1>
+  <p>${Q.length} سؤال من امتحانات 2013–2022 وأسئلة مشابهة وحالات سريرية، كل نموذج 100 سؤال (60 جراحة، 30 نسا، 10 جراحات خاصة). كل شي بتحلّه بينحفظ، والغلط بيتحوّل لفلاش كاردز.</p>
+  <div class="sign">د. مهند حمد</div>
+  <div class="row"><button class="btn" data-v="models">افتح النماذج</button><button class="btn ghost" data-v="practice">تدريب حر</button></div></div>
+ ${sk.length?`<div class="card"><h2>كمّل من وين وقفت</h2>${sk.map(contHTML).join("")}</div>`:""}
+ <div class="stats">
+  <div class="stat g"><b>${cnt}</b><span>سؤال حليته من ${Q.length}</span></div>
+  <div class="stat"><b>${tn?Math.round(tc/tn*100)+"%":"—"}</b><span>دقتك</span></div>
+  <div class="stat r"><b>${wn}</b><span>سؤال غلطت فيه</span></div>
+  <div class="stat"><b>${md}/20</b><span>نموذج خلّصته</span></div>
+ </div>
+ <div class="acts">
+  <button class="act" data-v="models"><i>▦</i><b>نماذج الامتحان</b><span>20 نموذج × 100 سؤال، ساعتين لكل نموذج</span></button>
+  <button class="act" data-v="cards"><i>🃏</i><b>فلاش كاردز الغلط</b><span>${wn?`${wn} كرت مستنّيك تراجعه`:"لسا ما في غلط، ممتاز"}</span></button>
+  <button class="act" data-v="practice"><i>✎</i><b>تدريب حسب الموضوع</b><span>الشرح والدرس بيطلعوا فوراً</span></button>
+ </div>
+ <div class="card"><h2>تقدّمك حسب الموضوع</h2>${cnt?Object.keys(T).filter(k=>by[k]).sort((a,b)=>by[a].c/by[a].n-by[b].c/by[b].n).map(k=>bar(T[k],by[k].c,by[k].n)).join(""):`<p class="muted" style="margin:0">بعد أول جلسة رح تبيّن هون نقاط قوتك وضعفك.</p>`}</div>
+ <details class="card"><summary><h2 style="display:inline">خريطة الامتحان: شو بيجي وقديش</h2></summary>
+  <p class="muted">حسب ${past.length} سؤال من الامتحانات السابقة.</p>
+  ${Object.keys(pb).sort((a,b)=>pb[b]-pb[a]).map(k=>`<div class="tb"><span>${T[k]}</span><span class="m"><i style="width:${pb[k]/mx*100}%;background:var(--br2)"></i></span><span>${Math.round(pb[k]/past.length*100)}% (${pb[k]})</span></div>`).join("")}
+  <div class="lbl">الأسئلة اللي تكررت 3 مرات أو أكتر</div>
+  ${past.filter(q=>reps(q)>=3).sort((a,b)=>reps(b)-reps(a)).map(q=>`<div class="rq"><b>×${reps(q)}</b> ${esc(q.q)}</div>`).join("")}
+ </details>`;
 }
-function bar(name,c,n){const p=Math.round(c/n*100);const col=p>=75?"var(--ok)":p>=55?"#d79a1e":"var(--bad)";return`<div class="tb"><span>${name}</span><span class="m"><i style="width:${p}%;background:${col}"></i></span><span>${p}% (${c}/${n})</span></div>`}
-function start(list){
- const exam=mode!=="practice";
- if(!list){
-  {let p=pool();const o=$("#ord").value;
-   if(o==="rand")p=shuf(p);else if(o==="new")p=shuf(p).sort((a,b)=>seen(a)-seen(b));else p=shuf(p).sort((a,b)=>acc(a)-acc(b));
-   list=p.slice(0,+$("#n").value);}
- }
- R={list,exam,model:start.model,ord:list.map(i=>{const k=Q[i].o.map((_,j)=>j);return fixed(Q[i])?k:shuf(k)}),ans:list.map(()=>null),cur:0,done:false,end:exam?Date.now()+list.length*72000:0};
- ["#setup","#hist","#result"].forEach(s=>$(s).classList.add("hide"));$("#quiz").classList.remove("hide");
- clearInterval(tick);if(R.end)tick=setInterval(()=>{const t=$("#tm");if(t)t.textContent=fmt();if(Date.now()>=R.end)finish()},1000);
- drawQ();window.scrollTo({top:0});
+
+function drawModels(){
+ $("#v-models").innerHTML=`<div class="card"><h2>نماذج الامتحان</h2><p class="muted" style="margin:0 0 16px">كل نموذج ثابت: 60 جراحة عامة، و30 نسا وتوليد، و10 جراحات خاصة. ساعتين. إذا طلعت بالنص، النموذج والوقت والأجوبة بينحفظوا وبتكمّل بعدين.</p>
+ <div class="models">${MODELS.map((m,k)=>{const h=MH[k],s=SS["m"+k];
+  const a=s?s.ans.filter(x=>x!==null).length:0;
+  return`<button class="mod ${s?"ip":h?"dn":""}" data-mod="${k}"><span class="n">${k+1}</span><b>نموذج ${k+1}</b><span>${s?`عم تحلّه · ${a}/${s.ids.length}`:h?`أحسن نتيجة ${h[0]}% · آخر مرة ${h[1]}%`:`${m.length} سؤال · ما بلّشته`}</span>${s?`<span class="x" role="button" tabindex="0" data-drop="m${k}" aria-label="احذف التقدّم بهاد النموذج">✕</span>`:""}</button>`}).join("")}</div></div>`;
 }
-function startModel(k){mode="models";start.model=k;start(MODELS[k].slice());start.model=undefined}
+
+/* practice setup */
+let pm="practice",src="all",sel=new Set(Object.keys(T));
+const okSrc=q=>src==="all"||(src==="past"&&isPast(q))||(src==="rep"&&reps(q)>1)||(src==="sim"&&!isPast(q))||(src==="wrong"&&!!WR[id(q)]);
+const pool=()=>Q.map((q,i)=>i).filter(i=>sel.has(Q[i].t)&&okSrc(Q[i]));
+const acc=i=>{const h=H[id(Q[i])];return h?h[1]/h[0]:.5};
+const seen=i=>!!H[id(Q[i])];
+function drawPractice(){
+ const n=pool().length,f=SS.free;
+ $("#v-practice").innerHTML=`<div class="card"><h2>تدريب حر</h2>
+ ${f?contHTML("free")+`<p class="muted" style="margin:0 0 6px">إذا بلّشت جلسة جديدة، هاي الجلسة بتنحذف.</p>`:""}
+ <div class="lbl">الوضع</div>
+ <div class="mode"><button data-pm="practice" aria-pressed="${pm==="practice"}"><strong>تدريب</strong><span>الجواب والشرح والدرس بيطلعوا فوراً</span></button><button data-pm="exam" aria-pressed="${pm==="exam"}"><strong>امتحان</strong><span>72 ثانية للسؤال، والنتيجة بالآخر</span></button></div>
+ <div class="lbl">المصدر</div>
+ <div class="chips">${[["all","الكل"],["past","سنوات سابقة"],["rep","المتكررة"],["sim","أسئلة مشابهة"],["wrong",`أسئلتي الغلط (${wrongN()})`]].map(([k,t])=>`<button class="chip" data-s="${k}" aria-pressed="${src===k}">${t}</button>`).join("")}</div>
+ <div class="lbl">المواضيع</div>
+ <div class="chips">${Object.keys(T).map(k=>`<button class="chip" data-t="${k}" aria-pressed="${sel.has(k)}">${T[k]}<small>${Q.filter(q=>q.t===k&&okSrc(q)).length}</small></button>`).join("")}</div>
+ <div class="row" style="margin-top:10px"><button class="chip" data-grp="all">الكل</button><button class="chip" data-grp="surg">جراحة عامة</button><button class="chip" data-grp="ob">نسا وتوليد</button><button class="chip" data-grp="min">جراحات خاصة</button></div>
+ <div class="lbl">العدد والترتيب</div>
+ <div class="row"><select id="n" aria-label="عدد الأسئلة"><option>10</option><option selected>20</option><option>50</option><option>100</option><option value="9999">كل المتاح</option></select>
+ <select id="ord" aria-label="الترتيب"><option value="rand">عشوائي</option><option value="weak">نقاط ضعفي أولاً</option><option value="new">اللي ما حليتها أولاً</option></select>
+ <span class="sp"></span><span class="muted">متاح ${n} سؤال</span><button class="btn" id="go" ${n?"":"disabled"}>ابدأ</button></div></div>`;
+}
+
+/* ---------- quiz ---------- */
+let R=null,tick=null,tk=0;
+function persist(){if(!R||R.done)return;SS[R.key]={ids:R.list.map(i=>id(Q[i])),ord:R.ord,ans:R.ans,cur:R.cur,exam:R.exam,model:R.model,left:R.end?Math.max(0,R.end-Date.now()):0,title:R.title,d:Date.now()};st(KS,SS)}
+function revive(s){const keep=[];s.ids.forEach((k,c)=>{const i=IX[k];if(i===undefined)return;let o=s.ord[c],a=s.ans?s.ans[c]:null;if(!o||o.length!==Q[i].o.length){o=mkOrd(i);a=null}keep.push([i,o,a])});
+ return{list:keep.map(x=>x[0]),ord:keep.map(x=>x[1]),ans:keep.map(x=>x[2])}}
+function begin(o){R={...o,ord:o.list.map(mkOrd),ans:o.list.map(()=>null),cur:0,done:false,end:o.exam?Date.now()+o.list.length*72000:0,les:false,grid:false};run()}
+function resume(k){const s=SS[k];if(!s)return;const v=revive(s);if(!v.list.length){delete SS[k];st(KS,SS);return view(VIEW)}
+ R={key:k,title:s.title,exam:s.exam,model:s.model,...v,cur:Math.min(s.cur||0,v.list.length-1),done:false,end:s.exam?Date.now()+Math.max(1000,s.left||0):0,les:false,grid:false};run()}
+function run(){view("quiz");clearInterval(tick);tk=0;
+ if(R.end)tick=setInterval(()=>{const t=$("#tm");if(t)t.textContent=fmt();if(Date.now()>=R.end)finish();else if(++tk%5===0)persist()},1000);
+ persist();drawQ()}
 function fmt(){const s=Math.max(0,Math.round((R.end-Date.now())/1000));return`${s/3600|0}:${String((s%3600)/60|0).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`}
-function meta(q){const r=reps(q);return`<span class="tag">${T[q.t]}</span>${isCase(q)?`<span class="case">حالة</span>`:""}${r>1?`<span class="rep">تكرر ${r} مرات</span>`:""}<span class="src">${isPast(q)?"امتحان "+esc(q.s):"سؤال مشابه"}</span>`}
 function drawQ(){
- const i=R.list[R.cur],q=Q[i],o=R.ord[R.cur],a=R.ans[R.cur],shown=!R.exam&&a!==null,n=R.list.length,last=R.cur===n-1;
- $("#quiz").innerHTML=`<div class="top"><span>${R.model!==undefined?`نموذج ${R.model+1} · `:""}سؤال ${R.cur+1} من ${n}</span>${R.exam?`<span class="tag">${T[q.t]}</span>`:meta(q)}<span class="sp"></span>${R.end?`<span class="timer" id="tm">${fmt()}</span>`:`<span>${R.ans.filter(x=>x!==null).length} محلول</span>`}</div>
- <div class="bar"><i style="width:${(R.cur+1)/n*100}%"></i></div>
+ const i=R.list[R.cur],q=Q[i],o=R.ord[R.cur],a=R.ans[R.cur],shown=!R.exam&&a!==null,n=R.list.length,last=R.cur===n-1,done=R.ans.filter(x=>x!==null).length;
+ $("#v-quiz").innerHTML=`<div class="card">
+ <div class="qtop"><b style="color:var(--ink)">${esc(R.title)}</b><span>· سؤال ${R.cur+1} من ${n}</span><span class="sp"></span>${R.end?`<span class="timer" id="tm">${fmt()}</span>`:`<span>${done} محلول</span>`}</div>
+ <div class="prog"><i style="width:${done/n*100}%"></i></div>
+ <div class="qtop" style="margin-bottom:12px">${meta(q,R.exam)}</div>
  <p class="stem">${esc(q.q)}</p>
  <div class="opts">${o.map((k,j)=>{let c="";if(shown){if(k===q.a)c="ok";else if(j===a)c="bad"}else if(j===a)c="sel";return`<button class="opt ${c}" data-j="${j}" ${shown?"disabled":""}><b>${L[j]}</b><span>${esc(q.o[k])}</span></button>`}).join("")}</div>
- ${shown?`<div class="exp"><strong class="ans">${o[a]===q.a?"✓ Correct":"✗ Incorrect · answer "+L[o.indexOf(q.a)]+": "+esc(q.o[q.a])}</strong>${esc(q.e)}</div>`:""}
+ ${shown?`<div class="exp"><span class="ans ${o[a]===q.a?"g":"r"}">${o[a]===q.a?"✓ Correct":"✗ Incorrect · answer "+L[o.indexOf(q.a)]+": "+esc(q.o[q.a])}</span>${esc(q.e)}</div>`:""}
  ${R.exam?"":`<div class="row" style="margin-top:14px"><button class="chip" id="les" aria-pressed="${!!R.les}">📖 راجع الدرس</button></div>${R.les?lessonHTML(q):""}`}
- <div class="row nav"><button class="btn ghost" id="prev" ${R.cur?"":"disabled"}>السابق</button><button class="btn ghost" id="quit">إنهاء</button><span class="sp"></span>
- ${last?`<button class="btn" id="fin">${R.exam?"سلّم الامتحان":"شوف النتيجة"}</button>`:`<button class="btn" id="next">التالي</button>`}</div>
- <p class="muted" style="margin:12px 0 0">اختصارات: A–E أو 1–5 للاختيار، و Enter للتالي.</p>`;
+ <div class="row qnav"><button class="btn ghost" id="prev" ${R.cur?"":"disabled"}>السابق</button>
+ ${last?`<button class="btn" id="fin">${R.exam?"سلّم الامتحان":"شوف النتيجة"}</button>`:`<button class="btn" id="next">التالي</button>`}
+ <span class="sp"></span><button class="chip" id="grid" aria-pressed="${R.grid}">كل الأسئلة</button><button class="chip" id="later">احفظ وكمّل بعدين</button><button class="chip" id="quit">إنهاء وتصحيح</button></div>
+ ${R.grid?`<div class="grid">${R.list.map((ii,c)=>{let cl=R.ans[c]!==null?"a":"";if(!R.exam&&R.ans[c]!==null)cl=R.ord[c][R.ans[c]]===Q[ii].a?"g":"r";return`<button class="${cl} ${c===R.cur?"c":""}" data-go="${c}">${c+1}</button>`}).join("")}</div>`:""}
+ <p class="kbd">كل جواب بينحفظ لحاله. اختصارات: A–E أو 1–5 للاختيار، و Enter للتالي.</p></div>`;
 }
-function pick(j){if(!R||R.done)return;if(!R.exam&&R.ans[R.cur]!==null)return;R.ans[R.cur]=j;if(!R.exam)rec(R.cur);drawQ()}
-function rec(c){const q=Q[R.list[c]],ok=R.ord[c][R.ans[c]]===q.a,k=id(q);const h=H[k]||[0,0];H[k]=[h[0]+1,h[1]+(ok?1:0)];save()}
+function rec(c){const i=R.list[c],q=Q[i],ok=R.ord[c][R.ans[c]]===q.a,k=id(q);const h=H[k]||[0,0];H[k]=[h[0]+1,h[1]+(ok?1:0)];st(KH,H);if(!ok)markWrong(i)}
+function pick(j){if(!R||R.done)return;if(!R.exam&&R.ans[R.cur]!==null)return;R.ans[R.cur]=j;if(!R.exam)rec(R.cur);persist();drawQ()}
+function go(c){R.cur=c;R.les=false;persist();drawQ();window.scrollTo({top:0})}
 function finish(){
  if(!R||R.done)return;R.done=true;clearInterval(tick);
  if(R.exam)R.ans.forEach((a,c)=>{if(a!==null)rec(c)});
- const res=R.list.map((i,c)=>({i,c,ok:R.ans[c]!==null&&R.ord[c][R.ans[c]]===Q[i].a}));
- const sc=res.filter(r=>r.ok).length,n=res.length,p=Math.round(sc/n*100),un=R.ans.filter(x=>x===null).length;
- const by={};res.forEach(r=>{const s=by[Q[r.i].t]||(by[Q[r.i].t]={c:0,n:0});s.n++;if(r.ok)s.c++});
- const wrong=res.filter(r=>!r.ok);
- if(R.model!==undefined){const h=MH[R.model];MH[R.model]=[Math.max(h?h[0]:0,p),p];try{localStorage.setItem(MK,JSON.stringify(MH))}catch(e){}}
- $("#quiz").classList.add("hide");const el=$("#result");el.classList.remove("hide");
- el.innerHTML=`<section class="card"><div class="row" style="align-items:flex-end"><div>${R.model!==undefined?`<div class="muted">نموذج ${R.model+1}</div>`:""}<div class="score">${p}%</div><div class="muted">${sc} صح من ${n}${un?` · ${un} بدون جواب`:""}</div></div><span class="sp"></span>
- <button class="btn" id="again">جلسة جديدة</button>${wrong.length?`<button class="btn ghost" id="redo">أعد الغلط (${wrong.length})</button>`:""}</div>
- <div class="lbl">حسب الموضوع</div>${Object.keys(by).sort((a,b)=>by[a].c/by[a].n-by[b].c/by[b].n).map(k=>bar(T[k],by[k].c,by[k].n)).join("")}</section>
- <section class="card"><div class="row"><h2 style="margin:0">المراجعة</h2><span class="sp"></span><button class="chip" id="onlyW" aria-pressed="false">الغلط بس</button></div><div id="rvl">${res.map(r=>{const q=Q[r.i],o=R.ord[r.c],a=R.ans[r.c];return`<div class="rv" data-ok="${r.ok}"><div class="top"><span>${r.c+1}.</span>${meta(q)}<span style="color:${r.ok?"var(--ok)":"var(--bad)"};font-weight:600">${r.ok?"صح":"غلط"}</span></div><p class="stem">${esc(q.q)}</p><div class="exp"><strong class="ans">Answer: ${esc(q.o[q.a])}${a!==null&&!r.ok?` · You chose: ${esc(q.o[o[a]])}`:a===null?" · Not answered":""}</strong>${esc(q.e)}</div><button class="chip" data-l="${r.i}" style="margin-top:8px">📖 راجع الدرس</button><div class="lb"></div></div>`}).join("")}</div></section>`;
- R.wrong=wrong.map(r=>r.i);window.scrollTo({top:0});
+ const ok=R.list.map((i,c)=>R.ans[c]!==null&&R.ord[c][R.ans[c]]===Q[i].a);
+ const cnt=R.exam?R.list.length:R.ans.filter(x=>x!==null).length,sc=ok.filter(Boolean).length,p=cnt?Math.round(sc/cnt*100):0;
+ if(R.model!=null){const h=MH[R.model];MH[R.model]=[Math.max(h?h[0]:0,p),p];st(KM,MH)}
+ const keep=R.exam?R.list.map((_,c)=>c):R.list.map((_,c)=>c).filter(c=>R.ans[c]!==null);
+ AT.unshift({k:R.key,title:R.title,d:Date.now(),exam:R.exam,model:R.model,p,ids:keep.map(c=>id(Q[R.list[c]])),ord:keep.map(c=>R.ord[c]),ans:keep.map(c=>R.ans[c])});
+ AT=AT.slice(0,80);st(KA,AT);delete SS[R.key];st(KS,SS);R=null;
+ showResult(0);
 }
-function home(){clearInterval(tick);R=null;["#quiz","#result"].forEach(s=>$(s).classList.add("hide"));$("#setup").classList.remove("hide");$("#hist").classList.remove("hide");drawSetup()}
 
+/* ---------- result ---------- */
+let RES=null;
+function showResult(ai){const at=AT[ai];if(!at)return view("history");const v=revive(at);
+ RES={at,...v,ok:v.list.map((i,c)=>v.ans[c]!==null&&v.ord[c][v.ans[c]]===Q[i].a)};
+ view("result");drawResult()}
+function drawResult(){
+ const {at,list,ord,ans,ok}=RES,n=list.length,sc=ok.filter(Boolean).length,un=ans.filter(x=>x===null).length,p=at.p;
+ const by={};list.forEach((i,c)=>{const s=by[Q[i].t]||(by[Q[i].t]={c:0,n:0});s.n++;if(ok[c])s.c++});
+ const gs={surg:[0,0],ob:[0,0],min:[0,0]};list.forEach((i,c)=>{const g=gs[grpOf(Q[i].t)];g[1]++;if(ok[c])g[0]++});
+ const wr=list.map((i,c)=>c).filter(c=>!ok[c]&&ans[c]!==null);
+ const lg={};wr.forEach(c=>{const l=lessonFor(Q[list[c]]);const k=l?l.k:"_";(lg[k]||(lg[k]={l,cs:[]})).cs.push(c)});
+ const lsum=Object.values(lg).sort((a,b)=>b.cs.length-a.cs.length).map(({l,cs})=>`<div class="lsum"><h3>📖 ${l?esc(l.n):"مواضيع متفرقة"} <em>${cs.length} غلط</em></h3>${l?`<ul>${l.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+  ${cs.map(c=>{const q=Q[list[c]];return`<div class="lq">${esc(q.q)}<br><b>✓ ${esc(q.o[q.a])}</b><div class="exp" style="margin-top:8px;padding:10px 12px">${esc(q.e)}</div></div>`}).join("")}</div>`).join("");
+ $("#v-result").innerHTML=`<div class="card"><div class="muted">${esc(at.title)} · ${fmtD(at.d)}</div>
+ <div class="score" style="margin-top:12px"><div class="big" style="--p:${p};--c:${pc(p)}"><b>${p}%</b></div>
+ <div><div class="mini"><div><b>${sc}</b>صح</div><div><b style="color:var(--bad)">${n-sc-un}</b>غلط</div>${un?`<div><b>${un}</b>بدون جواب</div>`:""}<div><b>${n}</b>سؤال</div></div>
+ <div class="mini" style="margin-top:12px">${[["surg","جراحة"],["ob","نسا"],["min","خاصة"]].filter(([g])=>gs[g][1]).map(([g,t])=>`<div><b style="color:${pc(Math.round(gs[g][0]/gs[g][1]*100))}">${gs[g][0]}/${gs[g][1]}</b>${t}</div>`).join("")}</div></div></div>
+ <div class="row" style="margin-top:20px">${wr.length?`<button class="btn" id="fcr">🃏 فلاش كاردز الغلط (${wr.length})</button><button class="btn soft" id="redo">أعد الغلط كتدريب</button><a class="btn ghost" href="#lsum" style="text-decoration:none;display:inline-grid;place-items:center">📚 الدروس اللي غلطت فيها</a>`:`<span class="muted">ولا غلطة! 👏</span>`}<span class="sp"></span><button class="btn ghost" data-v="${at.model!=null?"models":"practice"}">${at.model!=null?"النماذج":"جلسة جديدة"}</button></div></div>
+ <div class="card"><h2>حسب الموضوع</h2>${Object.keys(by).sort((a,b)=>by[a].c/by[a].n-by[b].c/by[b].n).map(k=>bar(T[k],by[k].c,by[k].n)).join("")}</div>
+ ${wr.length?`<div class="card" id="lsum"><h2>الدروس اللي غلطت فيها: راجعها منيح</h2><p class="muted" style="margin:0 0 14px">كل درس معه ملخّصه والأسئلة اللي غلطت فيها مع الجواب الصح وشرحه.</p>${lsum}</div>`:""}
+ <div class="card"><div class="row"><h2 style="margin:0">مراجعة كل الأسئلة</h2><span class="sp"></span><button class="chip" id="onlyW" aria-pressed="false">الغلط بس</button></div>
+ ${list.map((i,c)=>{const q=Q[i],o=ord[c],a=ans[c];return`<div class="rv" data-ok="${ok[c]}"><div class="qtop"><b>${c+1}.</b>${meta(q)}<span class="sp"></span><span style="color:${ok[c]?"var(--ok)":"var(--bad)"};font-weight:700">${ok[c]?"✓ صح":a===null?"— بدون جواب":"✗ غلط"}</span></div><p class="stem" style="margin-top:8px">${esc(q.q)}</p><div class="exp"><span class="ans g">✓ ${esc(q.o[q.a])}</span>${a!==null&&!ok[c]?`<span class="ans r">✗ You chose: ${esc(q.o[o[a]])}</span>`:""}${esc(q.e)}</div><button class="chip" data-l="${i}" style="margin-top:10px">📖 راجع الدرس</button><div></div></div>`}).join("")}</div>`;
+}
+
+/* ---------- flashcards ---------- */
+let FC=null;
+function startCards(deck,title){FC={deck,cur:0,on:false,title,known:0,again:0};view("cards")}
+function drawCards(){
+ const el=$("#v-cards");
+ if(!FC){const ks=Object.keys(WR).filter(k=>IX[k]!==undefined).sort((a,b)=>WR[b].c-WR[a].c||WR[b].t-WR[a].t);
+  const bt={};ks.forEach(k=>{const t=Q[IX[k]].t;bt[t]=(bt[t]||0)+1});
+  el.innerHTML=`<div class="card"><h2>🃏 غلطاتي · فلاش كاردز</h2>${ks.length?`<p class="muted" style="margin:0 0 14px">كل سؤال غلطت فيه (بالتدريب أو بالامتحان) بيتعلّم وبينضاف هون. اقلب الكرت، شوف الجواب والشرح والدرس، وإذا حفظته اكبس «حفظتها» فبيطلع من القائمة.</p>
+   <div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat r"><b>${ks.length}</b><span>كرت للمراجعة</span></div><div class="stat"><b>${ks.filter(k=>WR[k].c>1).length}</b><span>غلطت فيها أكتر من مرة</span></div></div>
+   <div class="row"><button class="btn" data-deck="all">ابدأ كل الكروت</button>${Object.keys(bt).length>1?Object.keys(bt).sort((a,b)=>bt[b]-bt[a]).map(t=>`<button class="chip" data-deck="${t}">${T[t]}<small>${bt[t]}</small></button>`).join(""):""}</div>`:`<div class="done"><i>🎯</i><p>لسا ما في أسئلة غلط. حلّ نموذج أو تدريب، وأي سؤال بتغلط فيه رح يطلع هون ككرت.</p><button class="btn" data-v="models">افتح النماذج</button></div>`}</div>`;return}
+ const {deck,cur}=FC;
+ if(cur>=deck.length){el.innerHTML=`<div class="card done"><i>🎉</i><h2>خلّصت الكروت</h2><p class="muted">${FC.known} حفظتها · ${FC.again} لسا بدها مراجعة</p><div class="row" style="justify-content:center">${FC.again?`<button class="btn" id="fcagain">راجع اللي لسا (${FC.again})</button>`:""}<button class="btn ghost" id="fcexit">رجوع</button></div></div>`;return}
+ const i=deck[cur].i,q=Q[i],ch=deck[cur].ch;
+ el.innerHTML=`<div class="fbar" style="margin-bottom:12px"><b>${esc(FC.title)}</b><span class="muted">كرت ${cur+1} من ${deck.length}</span><span class="sp"></span><button class="chip" id="fcexit">خروج</button></div>
+ <div class="prog" style="margin-top:0"><i style="width:${cur/deck.length*100}%"></i></div>
+ <div class="fc ${FC.on?"on":""}" id="fc"><div class="fci" id="fci">
+  <div class="face front"><div class="qtop" style="margin-bottom:12px">${meta(q,true)}</div><p class="stem">${esc(q.q)}</p><ol class="fopts" type="A">${q.o.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><div class="hint">اكبس عالكرت أو Space لتقلبه</div></div>
+  <div class="face back"><span class="ans g" style="font-size:17px">✓ ${esc(q.o[q.a])}</span>${ch!=null?`<span class="ans r">✗ إنت اخترت: ${esc(q.o[ch])}</span>`:""}<div class="exp" style="background:var(--s1)">${esc(q.e)}</div>${lessonHTML(q)}</div>
+ </div></div>
+ <div class="fbar" id="fbtn">${FC.on?`<button class="btn warn" id="fcno">🔁 لسا مش حافظها</button><button class="btn" id="fcyes">✓ حفظتها</button>`:`<button class="btn" id="flip">اقلب الكرت</button>`}<span class="sp"></span><button class="chip" id="fcprev" ${cur?"":"disabled"}>السابق</button></div>`;
+ fitCard();
+}
+function fitCard(){const f=$("#fci");if(!f)return;const fr=f.querySelector(".front"),bk=f.querySelector(".back");
+ [fr,bk].forEach(x=>x.style.position="relative");const h=Math.max(fr.scrollHeight,bk.scrollHeight,360);[fr,bk].forEach(x=>x.style.position="");f.style.minHeight=h+"px"}
+function flip(){FC.on=true;$("#fc").classList.add("on");$("#fbtn").innerHTML=`<button class="btn warn" id="fcno">🔁 لسا مش حافظها</button><button class="btn" id="fcyes">✓ حفظتها</button><span class="sp"></span><button class="chip" id="fcprev" ${FC.cur?"":"disabled"}>السابق</button>`}
+function fcNext(known){const it=FC.deck[FC.cur];if(known){FC.known++;delete WR[id(Q[it.i])];st(KW,WR);updDot()}else{FC.again++;(FC.retry||(FC.retry=[])).push(it)}FC.cur++;FC.on=false;drawCards()}
+
+/* ---------- history ---------- */
+function drawHistory(){
+ const sk=sessKeys();
+ $("#v-history").innerHTML=`${sk.length?`<div class="card"><h2>مش مكمّلة</h2>${sk.map(contHTML).join("")}</div>`:""}
+ <div class="card"><h2>امتحاناتي وجلساتي</h2>${AT.length?AT.map((a,k)=>{return`<button class="hist" data-at="${k}"><span class="pc" style="color:${pc(a.p)}">${a.p}%</span><span><b>${esc(a.title)}</b><span>${fmtD(a.d)} · ${a.ids.length} سؤال${a.exam?"":" · تدريب"}</span></span><span class="sp"></span><span class="muted">افتح ←</span></button>`}).join(""):`<p class="muted" style="margin:0">لسا ما خلّصت ولا امتحان. كل امتحان بتسلّمه رح يتسجّل هون مع أجوبتك، وبتقدر ترجعله وتعمل منه فلاش كاردز.</p>`}</div>`;
+}
+
+/* ---------- events ---------- */
 document.addEventListener("click",e=>{
- const b=e.target.closest("button");if(!b)return;
- if(b.dataset.m){mode=b.dataset.m;drawSetup()}
- else if(b.dataset.s){src=b.dataset.s;drawSetup()}
- else if(b.dataset.t){sel.has(b.dataset.t)?sel.delete(b.dataset.t):sel.add(b.dataset.t);drawSetup()}
- else if(b.id==="allT"){sel=new Set(Object.keys(T));drawSetup()}
- else if(b.id==="surgT"){sel=new Set(G.surg);drawSetup()}
- else if(b.id==="obT"){sel=new Set(G.ob);drawSetup()}
- else if(b.id==="minT"){sel=new Set(G.min);drawSetup()}
- else if(b.id==="go")start();
- else if(b.dataset.j!==undefined)pick(+b.dataset.j);
- else if(b.id==="next"){R.cur++;R.les=false;drawQ()}
- else if(b.id==="prev"){R.cur--;R.les=false;drawQ()}
- else if(b.id==="les"){R.les=!R.les;drawQ()}
- else if(b.dataset.mod!==undefined)startModel(+b.dataset.mod);
- else if(b.dataset.l!==undefined){const box=b.nextElementSibling;box.innerHTML=box.innerHTML?"":lessonHTML(Q[+b.dataset.l])}
- else if(b.id==="fin")finish();
- else if(b.id==="quit"){if(b.dataset.c)finish();else{b.dataset.c=1;b.textContent="متأكد؟"}}
- else if(b.id==="again"){if(R&&R.model!==undefined)mode="models";home()}
- else if(b.id==="redo"){mode="practice";start(shuf(R.wrong))}
- else if(b.id==="reset"){if(b.dataset.c){H={};save();drawSetup()}else{b.dataset.c=1;b.textContent="متأكد؟ اكبس كمان مرة"}}
- else if(b.id==="onlyW"){const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);document.querySelectorAll(".rv").forEach(r=>r.classList.toggle("hide",on&&r.dataset.ok==="true"))}
+ const b=e.target.closest("button,[data-drop]");if(!b)return;const d=b.dataset;
+ if(d.drop){e.stopPropagation();if(b.dataset.c){delete SS[d.drop];st(KS,SS);view(VIEW)}else{b.dataset.c=1;b.textContent="؟";b.title="اكبس كمان مرة لتحذف"}return}
+ if(d.v){if(d.v==="cards")FC=null;view(d.v);return}
+ if(d.res){resume(d.res);return}
+ if(d.mod!==undefined){const k=+d.mod;if(SS["m"+k])resume("m"+k);else begin({key:"m"+k,title:`نموذج ${k+1}`,model:k,exam:true,list:MODELS[k].slice()});return}
+ if(d.pm){pm=d.pm;drawPractice();return}
+ if(d.s){src=d.s;drawPractice();return}
+ if(d.t){sel.has(d.t)?sel.delete(d.t):sel.add(d.t);drawPractice();return}
+ if(d.grp){sel=new Set(d.grp==="all"?Object.keys(T):G[d.grp]);drawPractice();return}
+ if(b.id==="go"){let p=pool();const o=$("#ord").value;
+  if(o==="rand")p=shuf(p);else if(o==="new")p=shuf(p).sort((a,b)=>seen(a)-seen(b));else p=shuf(p).sort((a,b)=>acc(a)-acc(b));
+  begin({key:"free",title:pm==="exam"?"امتحان حر":"تدريب حر",exam:pm==="exam",list:p.slice(0,+$("#n").value)});return}
+ if(d.j!==undefined){pick(+d.j);return}
+ if(b.id==="next"){go(R.cur+1);return}
+ if(b.id==="prev"){go(R.cur-1);return}
+ if(d.go!==undefined){go(+d.go);return}
+ if(b.id==="grid"){R.grid=!R.grid;drawQ();return}
+ if(b.id==="les"){R.les=!R.les;drawQ();return}
+ if(b.id==="fin"){finish();return}
+ if(b.id==="later"){persist();view(R.model!=null?"models":"home");return}
+ if(b.id==="quit"){if(d.c)finish();else{d.c=1;b.textContent="متأكد؟ اكبس كمان مرة"}return}
+ if(d.at!==undefined){showResult(+d.at);return}
+ if(b.id==="fcr"){startCards(RES.list.map((i,c)=>({i,ch:RES.ans[c]==null?null:RES.ord[c][RES.ans[c]]})).filter((x,c)=>!RES.ok[c]&&x.ch!==null),`غلط ${RES.at.title}`);return}
+ if(b.id==="redo"){begin({key:"free",title:"إعادة الغلط",exam:false,list:shuf(RES.list.filter((_,c)=>!RES.ok[c]&&RES.ans[c]!==null))});return}
+ if(b.id==="onlyW"){const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);document.querySelectorAll(".rv").forEach(r=>r.classList.toggle("hide",on&&r.dataset.ok==="true"));return}
+ if(d.l!==undefined){const box=b.nextElementSibling;box.innerHTML=box.innerHTML?"":lessonHTML(Q[+d.l]);return}
+ if(d.deck){const ks=Object.keys(WR).filter(k=>IX[k]!==undefined&&(d.deck==="all"||Q[IX[k]].t===d.deck)).sort((a,b)=>WR[b].c-WR[a].c);startCards(shuf(ks).sort((a,b)=>WR[b].c-WR[a].c).map(k=>({i:IX[k],ch:null})),d.deck==="all"?"كل غلطاتي":"غلطاتي: "+T[d.deck]);return}
+ if(b.id==="flip"){flip();return}
+ if(b.id==="fcyes"){fcNext(true);return}
+ if(b.id==="fcno"){fcNext(false);return}
+ if(b.id==="fcprev"){FC.cur--;FC.on=false;drawCards();return}
+ if(b.id==="fcagain"){FC={deck:FC.retry,cur:0,on:false,title:FC.title,known:0,again:0};drawCards();return}
+ if(b.id==="fcexit"){FC=null;drawCards();return}
+ if(b.id==="theme"){const cur=document.documentElement.dataset.theme==="light"?"dark":"light";document.documentElement.dataset.theme=cur;st(KT,cur);return}
 });
+document.addEventListener("click",e=>{if(e.target.closest(".face")&&FC&&!FC.on&&!e.target.closest("button"))flip()});
 document.addEventListener("keydown",e=>{
- if(!R||R.done||$("#quiz").classList.contains("hide")||e.target.tagName==="SELECT")return;
+ if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;
+ if(VIEW==="cards"&&FC&&FC.cur<FC.deck.length){
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!FC.on)flip();else fcNext(true)}
+  else if(e.key==="ArrowLeft"&&FC.on)fcNext(true);else if(e.key==="ArrowRight"&&FC.on)fcNext(false);return}
+ if(VIEW!=="quiz"||!R||R.done)return;
  const k=e.key.toUpperCase();let j=L.indexOf(k);if(j<0&&/^[1-5]$/.test(k))j=+k-1;
  if(j>=0&&k.length===1){if(j<Q[R.list[R.cur]].o.length)pick(j);return}
- if(e.key==="Enter"){e.preventDefault();R.cur<R.list.length-1?(R.cur++,R.les=false,drawQ()):finish()}
+ if(e.key==="Enter"){e.preventDefault();R.cur<R.list.length-1?go(R.cur+1):finish()}
 });
-function drawMap(){
- const past=Q.filter(isPast),by={};past.forEach(q=>by[q.t]=(by[q.t]||0)+1);
- const mx=Math.max(...Object.values(by));
- const rows=Object.keys(by).sort((a,b)=>by[b]-by[a]).map(k=>{const p=Math.round(by[k]/past.length*100);return`<div class="tb"><span>${T[k]}</span><span class="m"><i style="width:${by[k]/mx*100}%;background:var(--scrub)"></i></span><span>${p}% (${by[k]})</span></div>`}).join("");
- const top=past.filter(q=>reps(q)>=3).sort((a,b)=>reps(b)-reps(a)).map(q=>`<div class="rq"><b>×${reps(q)}</b> ${esc(q.q)}</div>`).join("");
- $("#mapb").innerHTML=`<p class="muted">حسب ${past.length} سؤال من الامتحانات السابقة: نسبة كل فرع من الامتحان.</p>${rows}<div class="lbl">الأسئلة اللي تكررت 3 مرات أو أكتر (احفظها منيح)</div>${top}`;
-}
-drawMap();
-drawSetup();
+addEventListener("pagehide",persist);
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")persist()});
+addEventListener("resize",()=>{if(VIEW==="cards")fitCard()});
+const th=ld(KT,null);if(th)document.documentElement.dataset.theme=th;
+view("home");
 }
 </script>
 </body>
