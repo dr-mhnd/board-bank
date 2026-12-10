@@ -325,6 +325,15 @@ b.num{unicode-bidi:isolate;font-weight:800;color:light-dark(#0F4A47,#86e6d3);whi
 .mmfull .mmn{font-size:15.5px;padding:6px 13px}
 .mmfull .mml span{font-size:14.5px;line-height:1.55;padding:5px 11px}
 @media print{.mm.mmfull,.mmbtn{display:none!important}}
+#aikeybtn{display:none}html.noai #aikeybtn{display:inline-block}.aih #aikeybtn+#aiclose{margin-inline-start:6px}
+.aikey{padding:14px 16px;border-bottom:1px solid var(--line);background:var(--s2);font-size:13.5px;line-height:1.7;display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto}
+.aikey[hidden]{display:none}
+.aikey p{margin:0;color:var(--mute)}
+.aikey label{display:flex;flex-direction:column;gap:3px;font-weight:700;font-size:12.5px}
+.aikey select,.aikey input{font:500 14px "Open Sans",Cairo,sans-serif;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--s1);color:var(--ink)}
+.aikey .akget{font-size:12.5px;color:var(--br2)}
+.akrow{display:flex;gap:8px;flex-wrap:wrap}.akrow .btn{padding:7px 14px;font-size:13px}
+.akst{color:var(--mute)}
 footer{text-align:center;padding:10px 0 30px;color:var(--mute);font-size:13px}
 footer .sign{color:var(--br2);font-size:24px;margin:0 0 4px}
 footer .sign::before{display:none}
@@ -370,7 +379,8 @@ footer .sign::before{display:none}
 <section id="v-study" class="hide"></section>
 <button class="aifab" id="aifab" aria-label="اسأل د. مهند"><span class="av">م</span>اسأل د. مهند</button>
 <aside class="aip" id="aip" aria-label="مساعد د. مهند" aria-hidden="true">
- <div class="aih"><span class="av">م</span><div><b>د. مهند</b><small>مساعدك بالدراسة · بيشرحلك أي شي مش فاهمه</small></div><button id="aiclose" aria-label="سكّر">✕</button></div>
+ <div class="aih"><span class="av">م</span><div><b>د. مهند</b><small>مساعدك بالدراسة · بيشرحلك أي شي مش فاهمه</small></div><button id="aikeybtn" type="button" aria-label="ربط مفتاح ذكاء اصطناعي" title="ربط مفتاحك">🔑</button><button id="aiclose" aria-label="سكّر">✕</button></div>
+ <div class="aikey" id="aikey" hidden></div>
  <div class="aictx" id="aictx"></div>
  <div class="aim" id="aim"></div>
  <div class="aisug" id="aisug"></div>
@@ -764,8 +774,65 @@ function aiCtxLabel(){const c=aiCurrent(),el=$("#aictx");if(!c){el.textContent="
 function aiSug(){const c=aiCurrent();const s=c?(c.exam&&!c.reveal?["اشرحلي المفاهيم بهاد السؤال","ذكّرني بالدرس المرتبط"]:["ليش هاد هو الجواب الصح؟","ليش باقي الخيارات غلط؟","اعطيني طريقة أحفظها","اشرحلي الدرس ببساطة"]):["اشرحلي الفرق بين direct و indirect hernia","شو أهم أسباب PPH؟","كيف بحفظ أنواع سرطان الغدة؟"];
  $("#aisug").innerHTML=s.map(x=>`<button type="button" data-sug="${esc(x)}">${esc(x)}</button>`).join("")}
 function aiMsg(role,text){const d=document.createElement("div");d.className="msg "+role;d.textContent=text;$("#aim").appendChild(d);$("#aim").scrollTop=1e9;return d}
+/* ---------- BYOK: user's own AI key (for the GitHub version) ---------- */
+const KAK="pbank-aikey-v1";
+const AIPROV={
+ anthropic:{n:"Claude (Anthropic)",m:"claude-opus-5-5",ms:["claude-opus-5-5","claude-sonnet-5-5","claude-haiku-5-5"],get:"https://console.anthropic.com/settings/keys",ph:"sk-ant-…"},
+ openai:{n:"OpenRouter (ChatGPT وغيره)",m:"openai/gpt-5-mini",ms:["openai/gpt-5-mini","openai/gpt-5","google/gemini-2.5-flash"],get:"https://openrouter.ai/settings/keys",ph:"sk-or-…"},
+ gemini:{n:"Gemini (Google) · فيه استعمال مجاني",m:"gemini-2.5-flash",ms:["gemini-2.5-flash","gemini-2.5-pro"],get:"https://aistudio.google.com/apikey",ph:"AIza…"}};
+let AIK=null;try{AIK=JSON.parse(localStorage.getItem(KAK)||"null")}catch(e){}
+async function sseRead(res,onEv){const rd=res.body.getReader(),dec=new TextDecoder();let buf="";
+ for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+  while((i=buf.indexOf("\n"))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);
+   if(line.startsWith("data:")){const d=line.slice(5).trim();if(d&&d!=="[DONE]"){let j;try{j=JSON.parse(d)}catch(e){continue}onEv(j)}}}}}
+async function keySample(msgs,o){const k=AIK;if(!k)throw Object.assign(new Error("no key"),{code:"no_key"});
+ let text="",trunc=false,refused=false,res;const add=t=>{if(!t)return;text+=t;o.onText&&o.onText({text})};
+ const j=b=>JSON.stringify(b);
+ if(k.p==="anthropic"){const h={"content-type":"application/json","x-api-key":k.k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"};
+  const body={model:k.m,max_tokens:8000,stream:true,messages:msgs};
+  if(/^claude-(opus-5-5|sonnet-5-5|fable)/.test(k.m)){h["anthropic-beta"]="server-side-fallback-2026-07-01";body.fallbacks="default"}
+  res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",signal:o.signal,headers:h,body:j(body)})}
+ else if(k.p==="openai"){res=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",signal:o.signal,headers:{"content-type":"application/json",authorization:"Bearer "+k.k},body:j({model:k.m,stream:true,messages:msgs})})}
+ else{res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(k.m)}:streamGenerateContent?alt=sse`,{method:"POST",signal:o.signal,headers:{"content-type":"application/json","x-goog-api-key":k.k},body:j({contents:msgs.map(m=>({role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]}))})})}
+ if(!res.ok){let m="";try{const e=await res.json();const x=Array.isArray(e)?e[0]:e;m=(x.error&&(x.error.message||x.error))||""}catch(e){}throw Object.assign(new Error(String(m)),{code:"key_http",status:res.status})}
+ await sseRead(res,ev=>{
+  if(k.p==="anthropic"){if(ev.type==="content_block_delta"&&ev.delta&&ev.delta.type==="text_delta")add(ev.delta.text);
+   else if(ev.type==="message_delta"&&ev.delta){if(ev.delta.stop_reason==="max_tokens")trunc=true;if(ev.delta.stop_reason==="refusal")refused=true}
+   else if(ev.type==="error")throw Object.assign(new Error(ev.error&&ev.error.message||""),{code:"key_http",status:529})}
+  else if(k.p==="openai"){const c=ev.choices&&ev.choices[0];if(c){add(c.delta&&c.delta.content);if(c.finish_reason==="length")trunc=true}}
+  else{const c=ev.candidates&&ev.candidates[0];if(c){(c.content&&c.content.parts||[]).forEach(p=>add(p.text));if(c.finishReason==="MAX_TOKENS")trunc=true;if(c.finishReason==="SAFETY")refused=true}}});
+ return{text,truncated:trunc,refused}}
+function keyErrText(e){const s=e.status,m=(e.message||"").slice(0,160);
+ if(s===401||s===403||/api.?key/i.test(m))return"المفتاح مش شغّال (مرفوض من الشركة). تأكد إنك نسخته كامل، أو اعمل مفتاح جديد. 🔑";
+ if(s===429)return"وصلت الحد المسموح على مفتاحك (كتير طلبات، أو خلص الرصيد). استنى شوي أو اشحن رصيد.";
+ if(s===400||s===404)return"الشركة رفضت الطلب"+(m?": "+m:"")+" — جرّب تختار موديل تاني من 🔑.";
+ if(s>=500)return"سيرفر الشركة مضغوط هلأ، جرّب كمان شوي.";
+ return"صار خطأ"+(m?": "+m:"")}
+function keyPanel(){const el=$("#aikey"),k=AIK||{p:"gemini"},P=AIPROV[k.p]||AIPROV.gemini;
+ el.innerHTML=`<b>🔑 اربط مفتاح ذكاء اصطناعي خاص فيك</b>
+ <p>هيك بتقدر تسأل د. مهند من هاد الموقع. المفتاح بينحفظ <u>على جهازك بس</u> (بهاد المتصفح)، وبيروح مباشرة للشركة اللي اخترتها، ما بيمرّ علينا.</p>
+ <label>الشركة<select id="akp">${Object.entries(AIPROV).map(([id,x])=>`<option value="${id}" ${id===k.p?"selected":""}>${esc(x.n)}</option>`).join("")}</select></label>
+ <label>المفتاح (API key)<input id="akk" type="password" autocomplete="off" spellcheck="false" dir="ltr" placeholder="${esc(P.ph)}" value="${AIK&&AIK.p===k.p?esc(AIK.k):""}"></label>
+ <label>الموديل<input id="akm" list="akml" dir="ltr" value="${esc(AIK&&AIK.p===k.p?AIK.m:P.m)}"><datalist id="akml">${P.ms.map(m=>`<option value="${esc(m)}">`).join("")}</datalist></label>
+ <a class="akget" href="${P.get}" target="_blank" rel="noopener">من وين بجيب مفتاح ${esc(P.n.split(" ")[0])}؟ ↗</a>
+ <div class="akrow"><button type="button" class="btn" id="aksave">احفظ وجرّب</button>${AIK?`<button type="button" class="btn ghost" id="akdel">احذف المفتاح</button>`:""}<button type="button" class="btn ghost" id="akx">سكّر</button></div>
+ <small class="akst" id="akst">${AIK?`✓ مربوط: ${esc(AIPROV[AIK.p].n.split(" ·")[0])} · ${esc(AIK.m)}`:"ما في مفتاح مربوط."}</small>`;
+ el.hidden=false}
+function keySet(k){AIK=k;if(k){localStorage.setItem(KAK,JSON.stringify(k));SAMPLE=keySample;document.documentElement.classList.add("ai")}else{localStorage.removeItem(KAK);SAMPLE=null;document.documentElement.classList.remove("ai")}
+ const n=$("#aim .noaimsg");if(n&&k)n.remove()}
+document.addEventListener("click",async e=>{const b=e.target.closest("#aikeybtn,#aksave,#akdel,#akx,[data-akopen]");if(!b)return;
+ if(b.id==="aikeybtn"||b.dataset.akopen!==undefined){$("#aikey").hidden?keyPanel():($("#aikey").hidden=true);return}
+ if(b.id==="akx"){$("#aikey").hidden=true;return}
+ if(b.id==="akdel"){keySet(null);keyPanel();return}
+ if(b.id==="aksave"){const p=$("#akp").value,k=$("#akk").value.trim(),m=$("#akm").value.trim()||AIPROV[p].m,st=$("#akst");
+  if(!k){st.textContent="حط المفتاح أول.";return}
+  const old=AIK;AIK={p,k,m};st.textContent="عم جرّب المفتاح…";b.disabled=true;
+  try{const r=await keySample([{role:"user",content:"Reply with the single word: OK"}],{signal:AbortSignal.timeout(30000)});keySet({p,k,m});st.textContent="✓ المفتاح شغّال ومحفوظ. هلأ اسأل د. مهند اللي بدك ياه.";setTimeout(()=>{$("#aikey").hidden=true;$("#ait").focus()},1200)}
+  catch(err){AIK=old;st.textContent="✗ "+(err.code==="key_http"?keyErrText(err):"ما قدرت أتصل بالشركة. تأكد من النت وجرّب كمان مرة.")}
+  b.disabled=false}});
+document.addEventListener("change",e=>{if(e.target.id==="akp"){const P=AIPROV[e.target.value];$("#akm").value=P.m;$("#akml").innerHTML=P.ms.map(m=>`<option value="${esc(m)}">`).join("");$("#akk").placeholder=P.ph;$("#akk").value="";const a=$("#aikey .akget");a.href=P.get;a.textContent=`من وين بجيب مفتاح ${P.n.split(" ")[0]}؟ ↗`}});
 const CLAUDE_URL="https://claude.ai/artifact/Fb3FdmsD57kDgauLRo6HF6";
-function aiOpen(){if(!SAMPLE&&document.documentElement.classList.contains("noai")&&!$("#aim .noaimsg")){const d=document.createElement("div");d.className="msg a noaimsg";d.innerHTML='المحادثة مع د. مهند بتشتغل على نسخة Claude من الموقع، لأنها بتستعمل Claude من حسابك.<br><br><a class="btn" style="display:inline-block;margin-top:4px" href="'+CLAUDE_URL+'" target="_blank" rel="noopener">افتح نسخة Claude 💬</a><br><br><small>ملاحظة: تقدّمك محفوظ بكل نسخة لحالها.</small>';$("#aim").appendChild(d)}$("#aip").classList.add("on");$("#aip").setAttribute("aria-hidden","false");aiCtxLabel();aiSug();
+function aiOpen(){if(!SAMPLE&&document.documentElement.classList.contains("noai")&&!$("#aim .noaimsg")){const d=document.createElement("div");d.className="msg a noaimsg";d.innerHTML='لتسأل د. مهند من هون، اربط مفتاح ذكاء اصطناعي خاص فيك (Claude أو Gemini أو ChatGPT عن طريق OpenRouter، وGemini فيه استعمال مجاني).<br><br><button type="button" class="btn" data-akopen>🔑 اربط مفتاحك</button><br><br><small>المفتاح بيضل على جهازك بس.</small>';$("#aim").appendChild(d)}$("#aip").classList.add("on");$("#aip").setAttribute("aria-hidden","false");aiCtxLabel();aiSug();
  if(!$("#aim").children.length)aiMsg("a","أهلاً يا دكتور 👋 أنا د. مهند، مساعدك بالدراسة. اسألني عن أي شي مش فاهمه، أو عن السؤال اللي قدّامك، وبشرحلك بالتفصيل.");
  setTimeout(()=>$("#ait").focus(),300)}
 function aiClose(){$("#aip").classList.remove("on");$("#aip").setAttribute("aria-hidden","true");if(AICTRL)AICTRL.abort()}
@@ -778,15 +845,15 @@ const AISYS=`إنت «د. مهند»، مساعد دراسة لطالب طب ب�
 - اكتب نص عادي بدون Markdown (لا نجوم ولا #)، واستعمل • للنقاط.
 - إذا الطالب بامتحان وما سلّم، ممنوع تحكيله الجواب.`;
 async function aiSend(text){
- text=text.trim();if(!text||AIBUSY)return;if(!SAMPLE){aiMsg("e","المحادثة بتشتغل على نسخة Claude بس. اكبس «افتح نسخة Claude» فوق.");return}
+ text=text.trim();if(!text||AIBUSY)return;if(!SAMPLE){aiMsg("e","لازم تربط مفتاحك أول: اكبس 🔑 فوق.");keyPanel();return}
  aiMsg("u",text);$("#ait").value="";AIBUSY=true;$("#aisend").disabled=true;
  const ctx=aiCtxText();
  const msgs=[...AIH.slice(-10),{role:"user",content:`${AISYS}\n\n${ctx?`السياق:\n${ctx}\n\n`:""}سؤال الطالب: ${text}`}];
  const out=aiMsg("a","…");AICTRL=new AbortController();
  try{const r=await SAMPLE(msgs,{modelTier:"complex",cache:false,signal:AICTRL.signal,onText:({text:t})=>{out.textContent=t;$("#aim").scrollTop=1e9}});
-  out.textContent=r.text+(r.truncated?"\n…(الجواب انقطع، اطلب يكمّل)":"");
+  out.textContent=(r.text||"")+(r.truncated?"\n…(الجواب انقطع، اطلب يكمّل)":"")+(r.refused?"\n(الموديل رفض يكمّل هاد الجواب، جرّب تصيغ السؤال بطريقة تانية)":"");
   AIH.push({role:"user",content:text},{role:"assistant",content:r.text});
- }catch(e){out.remove();if(e&&e.name==="AbortError"){}else if(e&&e.code==="not_granted"){aiMsg("e","المساعد مش مفعّل بهاد العرض.");$("#aifab").classList.add("hide")}else if(e&&e.code==="rate_limited")aiMsg("e","كتير أسئلة ورا بعض، استنى شوي وجرّب كمان مرة.");else aiMsg("e","صار خطأ بالاتصال. جرّب كمان مرة.")}
+ }catch(e){out.remove();if(e&&e.name==="AbortError"){}else if(e&&e.code==="not_granted"){aiMsg("e","المساعد مش مفعّل بهاد العرض.");$("#aifab").classList.add("hide")}else if(e&&e.code==="rate_limited")aiMsg("e","كتير أسئلة ورا بعض، استنى شوي وجرّب كمان مرة.");else if(e&&e.code==="key_http")aiMsg("e",keyErrText(e));else aiMsg("e","صار خطأ بالاتصال. جرّب كمان مرة.")}
  AIBUSY=false;$("#aisend").disabled=false;AICTRL=null}
 document.addEventListener("click",e=>{const b=e.target.closest("#aifab,#aitop,#aiclose,[data-sug],[data-ask]");if(!b)return;
  if(b.id==="aifab"||b.id==="aitop"){AIC=null;$("#aip").classList.contains("on")?aiClose():(AIQ=null,aiOpen())}
@@ -799,7 +866,7 @@ $("#aif").addEventListener("submit",e=>{e.preventDefault();aiSend($("#ait").valu
 $("#ait").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();aiSend($("#ait").value)}});
 (async()=>{for(let t=0;t<20&&!(window.claude&&typeof window.claude.use==="function");t++)await new Promise(r=>setTimeout(r,250));
  try{if(window.claude&&typeof window.claude.use==="function"){SAMPLE=await window.claude.use("sample");if(SAMPLE)document.documentElement.classList.add("ai")}}catch(e){}
- if(!SAMPLE)document.documentElement.classList.add("noai")})();
+ if(!SAMPLE){document.documentElement.classList.add("noai");if(AIK){SAMPLE=keySample;document.documentElement.classList.add("ai")}}})();
 
 /* ---------- highlighter ---------- */
 const KHL="pbank-hl-v1";let HL=ld(KHL,{}),PEN=null;
