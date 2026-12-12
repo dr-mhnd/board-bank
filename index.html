@@ -280,7 +280,7 @@ html[data-pen=erase] mark.hl{cursor:pointer;outline:1px dashed var(--bad)}
 .week div.td span{color:var(--br2);font-weight:800}
 .tops{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .tp{border:1px solid var(--line);background:var(--s2);color:var(--ink);border-radius:999px;padding:4px 11px;font:600 12.5px "Open Sans",Cairo;cursor:pointer;direction:ltr}
-.blc{font-weight:700;font-size:13px;color:var(--br2);margin-inline-start:12px}
+.daily .gauges{align-self:start}#backlog>summary{list-style:none}#backlog>summary::-webkit-details-marker{display:none}.blv{flex:none;color:var(--mute);transition:.2s}#backlog[open] .blv{transform:rotate(180deg)}.blw{padding:0 6px 4px}
 .bld{margin-top:12px}.bld summary{cursor:pointer;font-weight:700;color:var(--mute);font-size:14px}.bld summary em{font-style:normal;background:var(--s2);color:var(--ink);border-radius:7px;padding:1px 8px;margin-inline-start:6px}
 .blr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);background:var(--s2);border-radius:14px;padding:10px 14px;margin-top:8px}
 .bln{flex:1 1 190px;min-width:0}.bln b{display:block;font-size:15px;direction:ltr;text-align:right}.bln small{color:var(--mute);font-size:12.5px}.blr .btn{padding:8px 14px;font-size:13.5px}.blr .btn.soft{border:1px solid var(--br2)}
@@ -941,11 +941,12 @@ function backlog(){const pl=getPlan(),cur=new Set(pl.boxes),curL=new Set(planLes
   let te=!(last[x.lk]>=x.day)&&!curL.has(x.lk);if(te){if(seen.has(x.lk))te=false;else seen.add(x.lk)}
   return{...x,st,te}}).filter(x=>x.st||x.te)}
 const agoTx=day=>{const[y,m,d]=day.split("-").map(Number),n=new Date(),k=Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(y,m-1,d))/864e5);return k===1?"امبارح":k===2?"أول امبارح":`قبل ${k} ${k<=10?"أيام":"يوم"}`};
+let BLO=false;document.addEventListener("toggle",e=>{if(e.target.id==="backlog"&&e.target.isConnected)BLO=e.target.open},true);
 function backlogHTML(){const bl=backlog(),ns=bl.filter(x=>x.st).length,nt=bl.filter(x=>x.te).length,by={};bl.forEach(x=>(by[x.day]||(by[x.day]=[])).push(x));
- return`<div class="card" id="backlog"><div class="dhead"><h2>باقي عليك من الأيام السابقة</h2><span class="sp"></span>${bl.length?`<span class="blc">📘 دراسة: ${ns}</span><span class="blc">🎯 امتحان: ${nt}</span>`:""}</div>
+ return`<details id="backlog" ${BLO?"open":""}><summary class="task"><span class="ck">${bl.length?"⏳":"✓"}</span><span class="tx"><b>باقي عليك من الأيام السابقة</b><small>${bl.length?`📘 دراسة: ${ns} · 🎯 امتحان: ${nt}`:"ما عليك شي من قبل 👌"}</small></span><span class="tn">${bl.length||"—"}</span><span class="blv">▾</span></summary><div class="blw">
  ${bl.length?Object.keys(by).sort().map((day,i)=>`<details class="bld" ${i<2?"open":""}><summary>${agoTx(day)} · ${new Date(day+"T12:00").toLocaleDateString("ar",{day:"numeric",month:"long"})} <em>${by[day].length}</em></summary>${by[day].map(x=>{const l=LS.find(o=>o.k===x.lk),e=LSEN[x.lk];
   return`<div class="blr"><span class="bln"><b>${esc(e?e.n:l?l.n:x.lk)}</b><small>نموذج ${x.k+1}${!x.st&&isStudied(x.k,x.b)?" · ✓ درسته":!x.te&&x.st?" · ✓ امتحنت حالك أو امتحانه بمهام اليوم":""}</small></span>${x.st?`<button class="btn soft" data-blk="${x.k}" data-blb="${x.b}">📘 ادرس</button>`:""}${x.te?`<button class="btn" data-blk="${x.k}" data-blt="${x.lk}">🎯 امتحن حالك</button>`:""}</div>`}).join("")}</details>`).join("")
- :`<p class="muted" style="margin:8px 0 0">ما عليك شي من قبل 👌 أي صندوق أو امتحان ما بتخلّصه بيومه بتلاقيه هون.</p>`}</div>`}
+ :`<p class="muted" style="margin:8px 0 0">أي صندوق أو امتحان ما بتخلّصه بيومه بتلاقيه هون.</p>`}</div></details>`}
 function getPlan(){const d=today(),L=LVS[LV]||LVS[1];
  if(!d.plan||d.plan.lv!==LV){const keep=d.plan?d.plan.boxes.filter(b=>(d.sb||[]).includes(b)):[];const pk=pickBoxes(L.b-keep.length,keep);
   d.plan={lv:LV,k:d.plan&&keep.length?d.plan.k:pk.k,boxes:keep.concat(pk.boxes).slice(0,L.b),dq:null};st(KDL,DL)}
@@ -994,12 +995,13 @@ function dailyHTML(cnt,md){const d=today(),pl=getPlan(),t=tasksFor(d,1),sc=daySc
  <div class="lvl" role="group" aria-label="مستوى المهام">${LVS.map((l,i)=>`<button data-lvl="${i}" aria-pressed="${i===LV}">${l.n}</button>`).join("")}</div></div>
  <div class="tops">${tops.map(x=>`<button class="tp ${x.ok?"ok":""}" data-dgo="today" data-box="${x.b}">${x.ok?"✓ ":""}${esc(x.n)}</button>`).join("")}</div>
  <div class="daily"><div>${t.map(x=>`<button class="task ${x.ok?"ok":""}" data-dgo="${x.go}"><span class="ck">${x.ok?"✓":x.ic}</span><span class="tx"><b>${x.b}</b><small>${x.s}</small><span class="tbar"><i style="width:${Math.round(x.p*100)}%"></i></span></span><span class="tn">${x.none?(x.ok?"✓":"—"):`${Math.min(x.v,x.g)}/${x.g}`}</span></button>`).join("")}
- ${sc>=100?`<div class="dallok">🎉 خلّصت كل مهام اليوم! كمّل إذا بدك، أو ارتاح، بكرا في مهام جديدة.</div>`:""}</div>
+ ${sc>=100?`<div class="dallok">🎉 خلّصت كل مهام اليوم! كمّل إذا بدك، أو ارتاح، بكرا في مهام جديدة.</div>`:""}
+ ${backlogHTML()}</div>
  <div class="gauges"><div class="gauge gbig">${gaugeSVG(sc,{id:"d",aria:"إنجاز اليوم"})}<div class="lbl">إنجاز اليوم</div><div class="sub">${t.filter(x=>x.ok).length} من ${t.length} مهام</div>
   <div class="week">${days.map(x=>`<div class="${x.td?"td":""}" title="${x.v}%"><i class="${x.v?"":"z"}" style="height:${Math.max(4,x.v*.46)}px"></i><span>${x.n}</span></div>`).join("")}</div></div>
   <div class="gauge">${gaugeSVG(allP,{id:"t",small:1,aria:"إنجازك الكلي"})}<div class="lbl">إنجازك الكلي</div><div class="sub">أسئلة ونماذج</div></div>
   <div class="gauge">${gaugeSVG(Math.round(cnt/Q.length*100),{id:"b",small:1,aria:"تغطية البنك"})}<div class="lbl">تغطية البنك</div><div class="sub">${cnt} من ${Q.length}</div></div>
- </div></div></div>${backlogHTML()}`}
+ </div></div></div>`}
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
