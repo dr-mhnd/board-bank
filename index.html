@@ -280,6 +280,10 @@ html[data-pen=erase] mark.hl{cursor:pointer;outline:1px dashed var(--bad)}
 .week div.td span{color:var(--br2);font-weight:800}
 .tops{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .tp{border:1px solid var(--line);background:var(--s2);color:var(--ink);border-radius:999px;padding:4px 11px;font:600 12.5px "Open Sans",Cairo;cursor:pointer;direction:ltr}
+.blc{font-weight:700;font-size:13px;color:var(--br2);margin-inline-start:12px}
+.bld{margin-top:12px}.bld summary{cursor:pointer;font-weight:700;color:var(--mute);font-size:14px}.bld summary em{font-style:normal;background:var(--s2);color:var(--ink);border-radius:7px;padding:1px 8px;margin-inline-start:6px}
+.blr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);background:var(--s2);border-radius:14px;padding:10px 14px;margin-top:8px}
+.bln{flex:1 1 190px;min-width:0}.bln b{display:block;font-size:15px;direction:ltr;text-align:right}.bln small{color:var(--mute);font-size:12.5px}.blr .btn{padding:8px 14px;font-size:13.5px}.blr .btn.soft{border:1px solid var(--br2)}
 .tp.ok{border-color:#47aa9888;color:var(--br2)}
 .studybtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 14.5px Cairo;cursor:pointer}
 .studybtn.ok{background:linear-gradient(135deg,#47AA98,#1A756B);border-color:transparent;color:#fff}
@@ -711,18 +715,18 @@ function drawStudy(){
   gi.forEach((x,j)=>{const l=x.l,e=l&&LSEN[l.k],aid=`ls-${g}-${j}`,done=isStudied(k,x.key),tested=l&&(d.lsk||[]).includes(l.k);
    const title=l?(en&&e?e.n:l.n):(en?"Miscellaneous":"متفرقات"),bul=l?(en&&e?e.b:l.b):[];
    toc+=`<a href="#${aid}">${done?"✓ ":""}${esc(title)} (${x.qs.length})</a>`;
-   const np=l?Math.min(12,lessonPool(l.k,g,list).length):0;
+   const np=l?Math.min(12,modelPool(l.k,k).length):0;
    html+=`<div class="les ${en?"en":""} ${done?"done":""}" id="${aid}" data-bk="${x.key}"><h3>📖 ${esc(title)} <em>${x.qs.length} ${en?(x.qs.length>1?"questions":"question"):"سؤال"}</em>${bul.length&&l?`<button class="mmbtn noprint" data-mmv="1" title="اعرض المخطط مكان الصندوق">🌳 <span class="a">المخطط كامل</span><span class="b">ارجع للصندوق</span></button>`:""}</h3>${bul.length?`<div class="lbody"><ul class="lt">${bul.map(b=>`<li>${liHTML(b)}</li>`).join("")}</ul>${l?mmHTML(e?e.n:l.n,e?e.b:l.b):""}</div>${l?mmHTML(e?e.n:l.n,e?e.b:l.b,1):""}`:""}
    ${l?`<button class="studybtn noprint ${done?"ok":""}" data-sb="${x.key}">${done?"✓ درسته":"☐ خلّصت دراسة هاد الصندوق"}</button>`:""}
-   ${np?`<button class="lqbtn noprint ${tested?"ok":""}" data-lq="${l.k}" data-lg="${g}">${tested?"✓":"🎯"} ${en?`Test yourself on this lesson · ${np} new questions`:`امتحن حالك بهاد الدرس · ${np} سؤال جديد`}<small>${tested?"امتحنت حالك فيه اليوم":(en?"not from this model":"مش من هاد النموذج")}</small></button>`:""}
+   ${np?`<button class="lqbtn noprint ${tested?"ok":""}" data-lq="${l.k}" data-lg="${g}">${tested?"✓":"🎯"} ${en?`Test yourself on this lesson · ${np} past-paper questions`:`امتحن حالك بهاد الدرس · ${np} سؤال من النماذج`}<small>${tested?"امتحنت حالك فيه اليوم":(en?"real questions from the models on this topic":"أسئلة حقيقية من النماذج عن نفس الموضوع")}</small></button>`:""}
    <details><summary>${en?"Key facts tested in this model — answers (open after studying)":"الحقائق اللي بيسأل عنها النموذج — فيها الأجوبة (افتحها بعد ما تدرس)"}</summary>${x.qs.map(i=>{const q=Q[i];return`<div class="kf">${esc(q.q)}<b>✓ ${esc(q.o[q.a])}</b></div>`}).join("")}</details></div>`})});
  const s=SS["m"+k],h=MH[k],L=LVS[LV]||LVS[1];
  const nd=items.filter(x=>isStudied(k,x.key)).length;
  const head=TD?`<div><div class="muted">دراسة اليوم</div><h2 style="margin:2px 0 0">صناديق اليوم · نموذج ${k+1}</h2></div>`
   :`<div><div class="muted">${en?"Study guide":"ملف الدراسة"}</div><h2 style="margin:2px 0 0">${en?`Model ${k+1} — lessons to study`:`نموذج ${k+1} — الدروس اللي لازم تدرسها`}</h2></div>`;
- const intro=TD?`<p class="muted" style="margin:12px 0 0">درست ${nd} من ${items.length} صناديق. ادرس كل صندوق وأشّر «خلّصت دراسته»، وامتحن حالك عليه. بعدين حلّ أسئلة اليوم (${L.q} سؤال) من نفس المواضيع، وراجع غلطك.</p>`
+ const intro=TD?`<p class="muted" style="margin:12px 0 0">درست ${nd} من ${items.length} صناديق. ادرس كل صندوق وأشّر «خلّصت دراسته»، وامتحن حالك عليه بأسئلة من النماذج، وبعدين راجع غلطك.</p>`
   :`<p class="muted" style="margin:12px 0 0">هاد الملف مبني من أسئلة نموذج ${k+1} نفسها: كل درس هون في منه أسئلة بالنموذج، ومرتّبين حسب عدد الأسئلة (الأهم أول). ادرس الدروس، وبعدين حلّ النموذج. تحت كل درس في «الحقائق اللي بيسأل عنها النموذج» مع الأجوبة: الأفضل تفتحها بعد ما تحلّ، أو للمراجعة السريعة.</p>`;
- const btns=TD?`<button class="btn" data-dgo="day">✍️ حلّ أسئلة اليوم (${L.q})</button><button class="btn soft" data-study="${k}">كل دروس نموذج ${k+1}</button><button class="btn ghost" data-v="home">مهام اليوم</button>`
+ const btns=TD?`<button class="btn soft" data-study="${k}">كل دروس نموذج ${k+1}</button><button class="btn ghost" data-v="home">مهام اليوم</button>`
   :`<button class="btn" data-mod="${k}">${s?"كمّل النموذج":h?"أعد حلّ النموذج":"ابدأ النموذج"}</button><button class="btn soft" id="print">🖨 اطبع أو احفظ PDF</button><button class="btn ghost" data-v="models">كل النماذج</button>`;
  $("#v-study").innerHTML=`<div class="card"><div class="row">${head}<span class="sp"></span>
  <div class="row noprint"><button class="chip" data-lang="en" aria-pressed="${en}">English</button><button class="chip" data-lang="ar" aria-pressed="${!en}">عربي</button></div></div>
@@ -736,8 +740,12 @@ function lessonPool(lk,g,excl){
  let p=(LIX[lk]||[]).filter(i=>!ex.has(i));
  if(p.length<8&&L0){const have=new Set(p);Q.forEach((q,i)=>{if(!ex.has(i)&&!have.has(i)&&q.t===L0.t){const l=lessonFor(q);if(!l||l.k===lk||l.t===L0.t)p.push(i)}})}
  return p}
+let MIN=null;
+function modelPool(lk,k){if(!LIX)lessonPool(lk,"",[]);if(!MIN){MIN={};MODELS.forEach((m,mi)=>m.forEach(i=>{MIN[i]=mi}))}
+ const all=(LIX[lk]||[]).filter(i=>!Q[i].x&&MIN[i]!==undefined);
+ return[...shuf(all.filter(i=>MIN[i]!==k)),...shuf(all.filter(i=>MIN[i]===k))]}
 function lessonQuiz(lk,g){const l=LS.find(x=>x.k===lk),e=LSEN[lk];
- let p=shuf(lessonPool(lk,g,MODELS[SG.k]));{const dp=(today().plan&&today().plan.dq)||[],ds=new Set(dp);const p2=p.filter(i=>!ds.has(id(Q[i])));if(p2.length>=8)p=p2}if(!p.length){alert("ما في أسئلة إضافية لهاد الدرس.");return}
+ const p=modelPool(lk,SG.k);if(!p.length){alert("ما في أسئلة من النماذج على هاد الصندوق.");return}
  begin({key:"ls:"+lk,title:`امتحن حالك · ${l?(SG.lang==="en"&&e?e.n:l.n):""}`,exam:false,list:p.slice(0,12),back:{k:SG.k,lk,lang:SG.lang,today:!!SG.today}})}
 function backToStudy(b){if(!b)return;if(b.daily){view("home");return}SG.today=!!b.today;SG.k=b.k;if(b.lang)SG.lang=b.lang;view("study");drawStudy();
  const t=document.querySelector(`[data-lq="${b.lk}"]`);const box=t&&t.closest(".les");
@@ -917,12 +925,27 @@ function curModel(){for(let k=0;k<NM;k++)if(SS["m"+k])return k;for(let k=0;k<NM;
 function studyBoxes(k){const list=MODELS[k],by={};list.forEach(i=>{const l=lessonFor(Q[i]),g=grpOf(Q[i].t);const key=g+"|"+(l?l.k:"_");(by[key]||(by[key]={key,l,g,qs:[]})).qs.push(i)});
  const items=Object.values(by),out=[];["surg","ob","min"].forEach(g=>out.push(...items.filter(x=>x.g===g).sort((a,b)=>b.qs.length-a.qs.length)));return out}
 const isStudied=(k,key)=>(SB[k]||[]).includes(key);
-function pickBoxes(n,skip){for(let t=0;t<NM;t++){const k=(curModel()+t)%NM;const left=studyBoxes(k).filter(x=>x.l&&!isStudied(k,x.key)&&!(skip||[]).includes(x.key));if(!left.length)continue;
+function pickBoxes(n,skip,all){const bl=new Set(all?[]:pastBoxes().map(x=>x.k+"#"+x.b));for(let t=0;t<NM;t++){const k=(curModel()+t)%NM;const left=studyBoxes(k).filter(x=>x.l&&!isStudied(k,x.key)&&!(skip||[]).includes(x.key)&&!bl.has(k+"#"+x.key));if(!left.length)continue;
   const want={surg:Math.round(n*.6),ob:Math.round(n*.3)};want.min=n-want.surg-want.ob;const pick=[];
   ["surg","ob","min"].forEach(g=>pick.push(...left.filter(x=>x.g===g).slice(0,want[g])));
   for(const x of left){if(pick.length>=n)break;if(!pick.includes(x))pick.push(x)}
   return{k,boxes:pick.slice(0,n).map(x=>x.key)}}
- return{k:curModel(),boxes:[]}}
+ return all?{k:curModel(),boxes:[]}:pickBoxes(n,skip,1)}
+/* boxes and tests from earlier days' plans that were not finished on their day */
+function pastBoxes(){const t0=dkey(),m=new Map();
+ Object.keys(DL).sort().forEach(day=>{const pl=DL[day].plan;if(day>=t0||!pl)return;pl.boxes.forEach(b=>{const id=pl.k+"#"+b;if(!m.has(id))m.set(id,{k:pl.k,b,lk:b.split("|")[1],day})})});
+ return[...m.values()]}
+function backlog(){const pl=getPlan(),cur=new Set(pl.boxes),curL=new Set(planLessons(pl)),last={},seen=new Set();
+ Object.keys(DL).sort().forEach(day=>(DL[day].lsk||[]).forEach(lk=>{last[lk]=day}));
+ return pastBoxes().map(x=>{const st=!isStudied(x.k,x.b)&&!(x.k===pl.k&&cur.has(x.b));
+  let te=!(last[x.lk]>=x.day)&&!curL.has(x.lk);if(te){if(seen.has(x.lk))te=false;else seen.add(x.lk)}
+  return{...x,st,te}}).filter(x=>x.st||x.te)}
+const agoTx=day=>{const[y,m,d]=day.split("-").map(Number),n=new Date(),k=Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(y,m-1,d))/864e5);return k===1?"امبارح":k===2?"أول امبارح":`قبل ${k} ${k<=10?"أيام":"يوم"}`};
+function backlogHTML(){const bl=backlog(),ns=bl.filter(x=>x.st).length,nt=bl.filter(x=>x.te).length,by={};bl.forEach(x=>(by[x.day]||(by[x.day]=[])).push(x));
+ return`<div class="card" id="backlog"><div class="dhead"><h2>باقي عليك من الأيام السابقة</h2><span class="sp"></span>${bl.length?`<span class="blc">📘 دراسة: ${ns}</span><span class="blc">🎯 امتحان: ${nt}</span>`:""}</div>
+ ${bl.length?Object.keys(by).sort().map((day,i)=>`<details class="bld" ${i<2?"open":""}><summary>${agoTx(day)} · ${new Date(day+"T12:00").toLocaleDateString("ar",{day:"numeric",month:"long"})} <em>${by[day].length}</em></summary>${by[day].map(x=>{const l=LS.find(o=>o.k===x.lk),e=LSEN[x.lk];
+  return`<div class="blr"><span class="bln"><b>${esc(e?e.n:l?l.n:x.lk)}</b><small>نموذج ${x.k+1}${!x.st&&isStudied(x.k,x.b)?" · ✓ درسته":!x.te&&x.st?" · ✓ امتحنت حالك أو امتحانه بمهام اليوم":""}</small></span>${x.st?`<button class="btn soft" data-blk="${x.k}" data-blb="${x.b}">📘 ادرس</button>`:""}${x.te?`<button class="btn" data-blk="${x.k}" data-blt="${x.lk}">🎯 امتحن حالك</button>`:""}</div>`}).join("")}</details>`).join("")
+ :`<p class="muted" style="margin:8px 0 0">ما عليك شي من قبل 👌 أي صندوق أو امتحان ما بتخلّصه بيومه بتلاقيه هون.</p>`}</div>`}
 function getPlan(){const d=today(),L=LVS[LV]||LVS[1];
  if(!d.plan||d.plan.lv!==LV){const keep=d.plan?d.plan.boxes.filter(b=>(d.sb||[]).includes(b)):[];const pk=pickBoxes(L.b-keep.length,keep);
   d.plan={lv:LV,k:d.plan&&keep.length?d.plan.k:pk.k,boxes:keep.concat(pk.boxes).slice(0,L.b),dq:null};st(KDL,DL)}
@@ -942,10 +965,9 @@ function tasksFor(d,isToday){const L=LVS[LV]||LVS[1];
  const pl=d.plan,nb=pl.boxes.length,lk=planLessons(pl),k=pl.k;
  const studied=pl.boxes.filter(b=>isStudied(k,b)).length,tested=lk.filter(x=>(d.lsk||[]).includes(x)).length;
  const t=[{id:"sb",ic:"📘",b:`ادرس ${nb} صناديق من نموذج ${k+1}`,s:"مواضيع اليوم، وأشّر «درسته» على كل صندوق",v:studied,g:nb,go:"today"},
-  {id:"dq",ic:"✍️",b:`حلّ ${L.q} سؤال من مواضيع اليوم`,s:d.dq?`دقتك فيهم ${Math.round((d.dc||0)/d.dq*100)}%`:"أسئلة جاهزة على نفس الصناديق",v:d.dq||0,g:L.q,go:"day"},
   {id:"ls",ic:"🎯",b:`امتحن حالك على الـ ${lk.length} صناديق`,s:"زر «امتحن حالك» تحت كل صندوق",v:tested,g:Math.max(1,lk.length),go:"todayls"}];
  const wr=isToday?todayWrong().length:0,fcT=d.fcT||0;
- if(!wr&&!fcT){const done=(d.dq||0)>=L.q;t.push({id:"fc",ic:"🃏",b:"راجع غلطك بمواضيع اليوم",s:done?"ما غلطت ولا سؤال من مواضيع اليوم 👌":"بتجهز لما تحلّ أسئلة اليوم",v:done?1:0,g:1,go:"fc",none:1})}
+ if(!wr&&!fcT){const done=tested>=lk.length&&lk.length>0;t.push({id:"fc",ic:"🃏",b:"راجع غلطك بمواضيع اليوم",s:done?"ما غلطت ولا سؤال من مواضيع اليوم 👌":"بتجهز لما تمتحن حالك على الصناديق",v:done?1:0,g:1,go:"fc",none:1})}
  else t.push({id:"fc",ic:"🃏",b:`راجع غلطك بمواضيع اليوم (${wr} كرت)`,s:"الغلط اللي بتراجعه ما بتعيده",v:fcT,g:fcT+wr,go:"fc"});
  t.forEach(x=>{x.p=Math.max(0,Math.min(1,x.v/x.g));x.ok=x.p>=1});return t}
 const dayScore=(d,it)=>{const t=tasksFor(d,it);return Math.round(t.reduce((a,x)=>a+x.p,0)/t.length*100)};
@@ -977,7 +999,7 @@ function dailyHTML(cnt,md){const d=today(),pl=getPlan(),t=tasksFor(d,1),sc=daySc
   <div class="week">${days.map(x=>`<div class="${x.td?"td":""}" title="${x.v}%"><i class="${x.v?"":"z"}" style="height:${Math.max(4,x.v*.46)}px"></i><span>${x.n}</span></div>`).join("")}</div></div>
   <div class="gauge">${gaugeSVG(allP,{id:"t",small:1,aria:"إنجازك الكلي"})}<div class="lbl">إنجازك الكلي</div><div class="sub">أسئلة ونماذج</div></div>
   <div class="gauge">${gaugeSVG(Math.round(cnt/Q.length*100),{id:"b",small:1,aria:"تغطية البنك"})}<div class="lbl">تغطية البنك</div><div class="sub">${cnt} من ${Q.length}</div></div>
- </div></div></div>`}
+ </div></div></div>${backlogHTML()}`}
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
@@ -988,8 +1010,11 @@ document.addEventListener("click",e=>{
  if(d.lvl!==undefined){LV=+d.lvl;st(KLV,LV);drawHome();animGauges();return}
  if(d.sb){const k=SG.k;SB[k]=SB[k]||[];const ix=SB[k].indexOf(d.sb);if(ix<0){SB[k].push(d.sb);const dd=today();dd.sb=dd.sb||[];if(!dd.sb.includes(d.sb))dd.sb.push(d.sb);st(KDL,DL)}else SB[k].splice(ix,1);st(KSB,SB);
   const y=scrollY;drawStudy();scrollTo({top:y,behavior:"instant"});return}
+ if(d.blk!==undefined){const k=+d.blk;
+  if(d.blt){if(SS["ls:"+d.blt])return resume("ls:"+d.blt);SG.k=k;SG.today=false;lessonQuiz(d.blt,"");return}
+  openStudy(k);const el=document.querySelector(`[data-bk="${d.blb}"]`);if(el)setTimeout(()=>scrollTo({top:el.getBoundingClientRect().top+scrollY-84,behavior:"instant"}),60);return}
  if(d.dgo){const g=d.dgo;if(g==="today")openToday(d.box);else if(g==="todayls"){const pl=getPlan(),dd=today();const nx=pl.boxes.find(b=>!(dd.lsk||[]).includes(b.split("|")[1]));openToday(nx)}
-  else if(g==="day")startDay();else if(g==="fc"){const ks=todayWrong();if(!ks.length){if((today().dq||0)<(LVS[LV]||LVS[1]).q)startDay();return}startCards(shuf(ks).map(k=>({i:IX[k],ch:null})),"غلط مواضيع اليوم");FC.today=true}
+  else if(g==="day")startDay();else if(g==="fc"){const ks=todayWrong();if(!ks.length){openToday();return}startCards(shuf(ks).map(k=>({i:IX[k],ch:null})),"غلط مواضيع اليوم");FC.today=true}
   else{if(g==="cards")FC=null;view(g)}return}
  if(d.res){resume(d.res);return}
  if(d.study!==undefined){openStudy(+d.study);return}
