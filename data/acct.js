@@ -68,10 +68,19 @@ async function once(){
 /* stats/<uid>: a small study summary that only the site owner can read (see firestore.rules) */
 async function stat(){if(!S||S.exp||!app.stats)return;const s=S,j=JSON.stringify(app.stats()),k=get(K_S)||{};if(k.j===j&&k.n===s.nm&&Date.now()-k.t<18e5)return;
  try{const t=await idTok(),la=Date.now();await req(FT+"/"+s.uid,{method:"PATCH",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({fields:{nm:{stringValue:s.nm||""},em:{stringValue:s.em},c:{integerValue:String(s.c||0)},la:{integerValue:String(la)},j:{stringValue:j}}})});if(S===s)put(K_S,{j,n:s.nm,t:la})}catch(e){}}
-const isAdm=()=>!!(C.admin&&S&&!S.exp&&S.em.toLowerCase()===C.admin);
+const isAdm=()=>!!(C.admin&&S&&!S.exp&&S.uid===C.admin);
 async function list(){const go=async()=>{const o=[];let p="";do{const r=await req(FT+"?pageSize=300"+(p?"&pageToken="+encodeURIComponent(p):""),{headers:{Authorization:"Bearer "+await idTok()}});o.push(...(r.documents||[]));p=r.nextPageToken}while(p);return o};
- /* a token made before the e-mail was confirmed is refused: take a new one and try again */
- try{return await go()}catch(e){if(e.status!=="PERMISSION_DENIED")throw e;await seen();tok=null;return go()}}
+ return go()}
+/* names/<key> = {u: uid}: one account per username and per mailbox. The service lets only the first one create a key.
+   Spelling variants count as the same: case, spaces, dots, marks, hamza; and dots or +tags in an e-mail. */
+const FN=FS.replace(/users\/$/,"names/"),nkey=n=>"n."+n.normalize("NFKC").toLowerCase().replace(/[\p{M}\s._\u0640-]/gu,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632);
+async function ekey(e){let[a,d]=e.trim().toLowerCase().split("@");a=a.split("+")[0];if(d==="googlemail.com")d="gmail.com";if(d==="gmail.com")a=a.replace(/\./g,"");
+ return"e."+[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(a+"@"+d)))].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const holder=async k=>{try{return(await req(FN+encodeURIComponent(k)+"?key="+C.key)).fields.u.stringValue}catch(e){if(e.status==="NOT_FOUND"||e.status===404)return"";throw e}};
+const claim=async(t,u,k)=>{try{await req(FN+encodeURIComponent(k)+"?currentDocument.exists=false",{method:"PATCH",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({fields:{u:{stringValue:u}}})});return true}catch(e){if(e.code==="NET")throw e;const h=await holder(k);if(!h)throw e;return h===u}};
+const release=(t,k)=>req(FN+encodeURIComponent(k),{method:"DELETE",headers:{Authorization:"Bearer "+t}}).catch(()=>{});
+/* accounts made before this check, or cut off half-way, take their keys on the next save */
+async function reserve(){const s=S;if(!s||s.exp)return;const k=s.nm?nkey(s.nm):"";if(s.rk===k+"!")return;try{const t=await idTok();await claim(t,s.uid,await ekey(s.em));if(k&&!await claim(t,s.uid,k)){app.toast("اسم المستخدم «"+s.nm+"» محجوز لحساب تاني. غيّره من حسابك.");return}if(S===s){s.rk=k+"!";put(K_U,s)}}catch(e){}}
 async function seen(){const u=(await auth("lookup",{idToken:await idTok()})).users[0],v=!!u.emailVerified,n=u.displayName||"",c=+u.createdAt||0;if(S&&(v!==!!S.vf||n!==(S.nm||"")||c!==S.c)){S.vf=v;S.nm=n;S.c=c;put(K_U,S);paint();return true}}
 const gate=on=>document.documentElement.classList.toggle("gate",on);
 
@@ -94,7 +103,7 @@ function boot(){return booting||(booting=(async()=>{const H=document.documentEle
 const start1=()=>boot().then(r=>{if(r){if(S.exp)set("exp");sync()}});
 let later=false,due=0;
 function sync(){if(!ok||!S||S.exp||!app)return Promise.resolve(false);if(busy)return busy.then(()=>dirty?sync():state==="ok");clearTimeout(timer);timer=0;set("sync");
- busy=(async()=>{try{for(let i=0;;i++){try{later=false;await once();break}catch(e){if(i<4&&(e.status==="FAILED_PRECONDITION"||e.status==="ALREADY_EXISTS"||e.status==="ABORTED"))continue;throw e}}last=Date.now();set("ok");stat();return true}
+ busy=(async()=>{try{for(let i=0;;i++){try{later=false;await once();break}catch(e){if(i<4&&(e.status==="FAILED_PRECONDITION"||e.status==="ALREADY_EXISTS"||e.status==="ABORTED"))continue;throw e}}last=Date.now();set("ok");stat();reserve();return true}
  catch(e){dirty=true;if(EXP.test(e.code)&&S){S.exp=1;put(K_U,S);set("exp")}else{set(e.code==="NET"?"off":"err");clearTimeout(timer);timer=setTimeout(sync,6e4)}return false}finally{busy=null}})();return busy}
 function touch(k){if(!ok||!S||S.exp||!(k in KEYS))return;dirty=true;const w=C.wait||(/sessions/.test(k)?6e4:15e3),at=Date.now()+w;if(!timer||at<due){clearTimeout(timer);due=at;timer=setTimeout(()=>{timer=0;sync()},w)}paint()}
 const PULL=()=>{if(S&&(dirty||later||Date.now()-last>(C.pull||3e4)))sync()};
@@ -102,7 +111,7 @@ function wipe(){for(const k in KEYS)LS.removeItem(k);[K_U,K_B,K_P,K_R,K_S].forEa
 
 /* ---------- screens ---------- */
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const MSG={EMAIL_EXISTS:"هاد الإيميل إله حساب من قبل. ادخل فيه من «دخول».",INVALID_LOGIN_CREDENTIALS:"الإيميل أو كلمة السر غلط.",INVALID_PASSWORD:"الإيميل أو كلمة السر غلط.",EMAIL_NOT_FOUND:"الإيميل أو كلمة السر غلط.",INVALID_EMAIL:"الإيميل مش مكتوب صح.",WEAK_PASSWORD:"كلمة السر ضعيفة، خلّيها 8 أحرف أو أكتر.",PASSWORD_DOES_NOT_MEET_REQUIREMENTS:"كلمة السر ضعيفة، زيد أرقام وأحرف كبيرة.",TOO_MANY_ATTEMPTS_TRY_LATER:"محاولات كتير. استنى كم دقيقة وجرّب.",USER_DISABLED:"هاد الحساب موقوف.",NET:"ما في اتصال بالخدمة. تأكد من النت وجرّب كمان مرة."};
+const MSG={NAME_TAKEN:"اسم المستخدم محجوز. اختار اسم تاني.",EMAIL_EXISTS:"هاد الإيميل إله حساب من قبل. ادخل فيه من «دخول».",INVALID_LOGIN_CREDENTIALS:"الإيميل أو كلمة السر غلط.",INVALID_PASSWORD:"الإيميل أو كلمة السر غلط.",EMAIL_NOT_FOUND:"الإيميل أو كلمة السر غلط.",INVALID_EMAIL:"الإيميل مش مكتوب صح.",WEAK_PASSWORD:"كلمة السر ضعيفة، خلّيها 8 أحرف أو أكتر.",PASSWORD_DOES_NOT_MEET_REQUIREMENTS:"كلمة السر ضعيفة، زيد أرقام وأحرف كبيرة.",TOO_MANY_ATTEMPTS_TRY_LATER:"محاولات كتير. استنى كم دقيقة وجرّب.",USER_DISABLED:"هاد الحساب موقوف.",NET:"ما في اتصال بالخدمة. تأكد من النت وجرّب كمان مرة."};
 const say=e=>MSG[e.code]||"صار خطأ ("+e.code+"). جرّب كمان مرة.";
 let mode="in",note="",bad=false,wait=false,ask="",em="",nm="",D;
 const ago=()=>last?new Date(last).toLocaleTimeString("ar",{hour:"numeric",minute:"2-digit"}):"";
@@ -138,10 +147,10 @@ async function submit(f){const v=i=>(D.querySelector(i)||{}).value||"",e=v("#ace
  if(f==="up"){if(p.length<8)return tell(MSG.WEAK_PASSWORD,1);if(p!==v("#acpw2"))return tell("كلمتين السر مش زي بعض.",1)}
  wait=true;note="";D.querySelectorAll("button.btn").forEach(b=>b.disabled=true);
  try{
-  if(f==="nm"){await rename(await idTok(),N);S.nm=N;put(K_U,S);ask="";wait=false;paint();stat();return tell("تم حفظ اسم المستخدم.")}
+  if(f==="nm"){const t=await idTok(),o=S.nm?nkey(S.nm):"",k=nkey(N);if(!await claim(t,S.uid,k))throw err("NAME_TAKEN");await rename(t,N);if(o&&o!==k&&await holder(o)===S.uid)await release(t,o);S.nm=N;put(K_U,S);ask="";wait=false;paint();stat();return tell("تم حفظ اسم المستخدم.")}
   if(f==="fg"){try{await auth("sendOobCode",{requestType:"PASSWORD_RESET",email:e})}catch(x){if(x.code!=="EMAIL_NOT_FOUND")throw x}wait=false;return tell("إذا الإيميل إله حساب، وصله رابط هلأ. شوف كمان البريد المزعج (Spam).")}
-  if(f==="del"){const j=await auth("signInWithPassword",{email:S.em,password:p,returnSecureToken:true});if(busy)await busy;await req(FT+"/"+S.uid,{method:"DELETE",headers:{Authorization:"Bearer "+j.idToken}});await req(FS+S.uid,{method:"DELETE",headers:{Authorization:"Bearer "+j.idToken}});await auth("delete",{idToken:j.idToken});leave();return}
-  if(f==="up"){const j=await auth("signUp",{email:e,password:p,returnSecureToken:true});let nn=N;try{await rename(j.idToken,N)}catch(x){nn=""}auth("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:j.idToken}).catch(()=>{});const r=await entered(j,false,keep,nn,Date.now());wait=false;return tell("تم! حسابك جاهز."+(nn?"":" بس اسم المستخدم ما انحفظ، ضيفه من هون.")+(r?"":" بس لسا ما زبط الحفظ، رح يحاول لحاله."),!r)}
+  if(f==="del"){const j=await auth("signInWithPassword",{email:S.em,password:p,returnSecureToken:true});if(busy)await busy;for(const k of[await ekey(S.em),S.nm&&nkey(S.nm)])if(k)await release(j.idToken,k);await req(FT+"/"+S.uid,{method:"DELETE",headers:{Authorization:"Bearer "+j.idToken}});await req(FS+S.uid,{method:"DELETE",headers:{Authorization:"Bearer "+j.idToken}});await auth("delete",{idToken:j.idToken});leave();return}
+  if(f==="up"){const ek=await ekey(e),nk=nkey(N);if(await holder(nk))throw err("NAME_TAKEN");if(await holder(ek))throw err("EMAIL_EXISTS");const j=await auth("signUp",{email:e,password:p,returnSecureToken:true});let nn=N;try{await claim(j.idToken,j.localId,ek);if(!await claim(j.idToken,j.localId,nk))throw 0;await rename(j.idToken,N)}catch(x){nn=""}auth("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:j.idToken}).catch(()=>{});const r=await entered(j,false,keep,nn,Date.now());wait=false;return tell("تم! حسابك جاهز."+(nn?"":" بس اسم المستخدم ما انحفظ، ضيفه من هون.")+(r?"":" بس لسا ما زبط الحفظ، رح يحاول لحاله."),!r)}
   const j=await auth("signInWithPassword",{email:e,password:p,returnSecureToken:true});if(S&&S.exp&&j.localId!==S.uid)throw err("OTHER_ACCOUNT");
   let vf=true,cr=0,un=j.displayName||"";try{const u=await auth("lookup",{idToken:j.idToken});vf=!!u.users[0].emailVerified;un=u.users[0].displayName||un;cr=+u.users[0].createdAt}catch(x){}
   const r=await entered(j,vf,keep,un,cr);wait=false;tell(r?"أهلاً"+(un?" "+un:"")+"! تقدّمك جاهز على هاد الجهاز.":"دخلت، بس لسا ما زبط يجيب تقدّمك. رح يحاول لحاله.",!r)
@@ -158,7 +167,7 @@ async function act(a,b){
   if(a==="verify"){await auth("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:await idTok()});return tell("انبعتت. شوف كمان البريد المزعج (Spam).")}}catch(x){tell(say(x),1)}}
 async function open(m){note="";ask="";if(m)mode=m;draw();if(!D.open)D.showModal();if(S&&!S.exp)try{if(await seen()&&!ask&&!wait)draw()}catch(e){}}
 let adm=null;
-async function admin(el){if(!isAdm())return app.home();if(adm)return adm(el);el.innerHTML="";const s=document.createElement("script");s.src="data/admin.js?v=1";s.onload=()=>{adm=e=>window.ADMIN(e,{list,parts:app.parts,verified:()=>S&&S.vf,open:()=>open()});if(isAdm())adm(el)};s.onerror=()=>{el.textContent="ما قدرت أفتح اللوحة. تأكد من النت وجرّب كمان مرة."};document.head.append(s)}
+async function admin(el){if(!isAdm())return app.home();if(adm)return adm(el);el.innerHTML="";const s=document.createElement("script");s.src="data/admin.js?v=2";s.onload=()=>{adm=e=>window.ADMIN(e,{list,parts:app.parts});if(isAdm())adm(el)};s.onerror=()=>{el.textContent="ما قدرت أفتح اللوحة. تأكد من النت وجرّب كمان مرة."};document.head.append(s)}
 window.ACCT={merge,touch,admin,reset(ks){if(S){put(K_R,[...new Set([...(get(K_R)||[]),...ks])]);touch(ks[0])}},ready(a){app=a},start(files){const b=$("#acb");if(!ok){b.remove();const H=document.documentElement.classList;if(H.contains("load")&&!S)return files();H.remove("load");H.add("gate");document.querySelectorAll("[data-acopen]").forEach(x=>{x.disabled=true;x.textContent="حدّث المتصفح لتقدر تدخل"});return}
  gate(!S);document.addEventListener("click",e=>{const x=e.target.closest("[data-acopen]");if(x)open(x.dataset.acopen)});
  /* signed in or out in another tab */

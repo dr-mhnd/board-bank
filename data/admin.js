@@ -48,11 +48,11 @@ function draw(){const t=dk(Date.now()),w=days(7),ks=days(14),sum=(k,i)=>U.reduce
  <div class="card"><div class="ahd"><h2>المستخدمين</h2><input id="afind" type="search" placeholder="دوّر بالاسم أو الإيميل" aria-label="دوّر بالاسم أو الإيميل" value="${esc(find)}"></div><p class="muted">اكبس على اسم المستخدم لتشوف تفاصيله.</p><div id="atab">${table()}</div></div><div id="atip" role="status" hidden></div>`}
 async function load(){el.innerHTML=`<div class="card"><p class="muted">عم يجيب بيانات المستخدمين…</p></div>`;
  try{U=(await api.list()).map(d=>read(d.fields||{},d.name.split("/").pop()));at=Date.now();draw()}
- catch(e){const un=!api.verified();el.innerHTML=`<div class="card"><h2>${un?"أكّد إيميلك أول":"ما قدرت أجيب البيانات"}</h2><p class="muted">${un?"اللوحة بتفتح بعد ما تأكد إيميلك: افتح الرسالة اللي وصلتك واكبس الرابط، وبعدها ارجع لهون.":e.code==="NET"?"ما في اتصال بالنت.":"الخدمة رفضت الطلب ("+esc(e.code)+")."}</p><div class="row"><button class="btn" data-ar="1">جرّب كمان مرة</button>${un?`<button class="btn ghost" data-ao="1">افتح حسابي</button>`:""}</div></div>`}}
+ catch(e){el.innerHTML=`<div class="card"><h2>ما قدرت أجيب البيانات</h2><p class="muted">${e.code==="NET"?"ما في اتصال بالنت.":"الخدمة رفضت الطلب ("+esc(e.code)+")."}</p><div class="row"><button class="btn" data-ar="1">جرّب كمان مرة</button></div></div>`}}
 const tip=e=>{const t=el.querySelector("#atip");if(!t)return;const x=e.target.closest&&e.target.closest("[data-tip]");if(!x||e.type==="pointerleave"){t.hidden=true;return}t.textContent=x.dataset.tip;t.hidden=false;const r=t.getBoundingClientRect();t.style.left=Math.max(8,Math.min(innerWidth-r.width-8,e.clientX-r.width/2))+"px";t.style.top=Math.max(8,e.clientY-r.height-14)+"px"};
 el.onpointermove=el.onpointerdown=el.onpointerleave=tip;
 el.onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,T=()=>el.querySelector("#atab").innerHTML=table();
- if(d.ar)return load();if(d.ao)return api.open();
+ if(d.ar)return load();
  if(d.ap){pf=d.ap;el.querySelectorAll("[data-ap]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.ap===pf));el.querySelector("#aint").innerHTML=interests();return}
  if(d.as){if(sort===d.as)dir=-dir;else{sort=d.as;dir=["nm","top","weak"].includes(sort)?1:-1}T();el.querySelector(`[data-as=${sort}]`).focus();return}
  if(d.au){openId=openId===d.au?"":d.au;T()}};
