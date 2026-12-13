@@ -6,7 +6,7 @@
 <title>بنك الأسئلة · د. مهند حمد</title>
 <meta name="theme-color" content="#082828">
 <meta name="claude:search" content="بنك الأسئلة: Dr. Mohanad Hamad's study question bank for Palestinian medical exams, in two parts: التصنيفي (Board classification exam, surgical track, about 2400 questions, 23 models) and الامتياز (internship exam, past papers 2022 to 2025 and medical council models). An information box is shown before every question, then the question, explanations, daily question tasks, flashcards of wrong answers and statistics.">
-<script>/* the app stays hidden until sign-in (not in the copy inside claude.ai, which has no accounts) */if(/github\.io$|^localhost$|^127\./.test(location.hostname)){let u=null;try{u=localStorage.getItem("pbank-acct")}catch(e){}document.documentElement.classList.add(u?"load":"gate")}else document.documentElement.classList.add("load")</script>
+<script>/* the app stays hidden until sign-in (not in the copy inside claude.ai, which has no accounts) */if(/github\.io$|^localhost$|^127\./.test(location.hostname)){let u=null;try{u=localStorage.getItem("pbank-acct")}catch(e){}document.documentElement.classList.add(u?"load":"gate","np")}else document.documentElement.classList.add("load")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Open+Sans:wght@400;600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
@@ -360,7 +360,7 @@ footer .sign::before{display:none}
  main{padding-bottom:110px}
 }
 /* landing page: shown instead of the app until the visitor signs in */
-#land,#ldg{display:none}.gate #land{display:block}.load #ldg{display:grid;gap:16px;place-content:center;justify-items:center;text-align:center;min-height:60vh;font-size:18px;font-weight:700}#ldg p{margin:0}.load main>:not(#ldg):not(footer),.load #nav{display:none!important}.load .acb{margin-inline-start:auto}.gate main>:not(#land):not(footer),.gate #nav{display:none!important}.gate .acb{margin-inline-start:auto}#admnav[hidden]{display:none}
+.np:not([data-pen]) main{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.np main footer,.np main input,.np main textarea{-webkit-user-select:text;user-select:text}@media print{.np body{display:none!important}}#ldv{display:grid;gap:14px;justify-items:center;max-width:440px;font-weight:400;font-size:16px}#ldv h2{margin:0}#ldv .row{justify-content:center}#ldv[hidden]{display:none}#land,#ldg{display:none}.gate #land{display:block}.load #ldg{display:grid;gap:16px;place-content:center;justify-items:center;text-align:center;min-height:60vh;font-size:18px;font-weight:700}#ldg p{margin:0}.load main>:not(#ldg):not(footer),.load #nav{display:none!important}.load .acb{margin-inline-start:auto}.gate main>:not(#land):not(footer),.gate #nav{display:none!important}.gate .acb{margin-inline-start:auto}#admnav[hidden]{display:none}
 .lh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(10px,3vw,36px) 0 clamp(30px,5vw,56px)}
 .lh h1{font-size:clamp(31px,5.2vw,54px);font-weight:900;line-height:1.25;margin:0 0 14px;text-wrap:balance}.lh .lp{font-size:17.5px;color:var(--mute);max-width:46ch;margin:0 0 24px}.lh .btn{min-height:54px;font-size:17px;padding:12px 28px}.lh .sign{color:var(--br2);margin-top:28px}.lh .sign::before{background:var(--br2)}
 .ld{border-radius:26px;padding:clamp(16px,2.4vw,26px);background:radial-gradient(420px 260px at 90% 0%,#55c8b455,transparent 70%),linear-gradient(135deg,#082828,#0F4A47 60%,#1A756B);box-shadow:0 30px 60px -36px #0F4A47}.ld>p{margin:0 0 12px;color:#d9f5ee;font-weight:700;font-size:15px}
@@ -402,7 +402,7 @@ footer .sign::before{display:none}
 </div></header>
 
 <main>
-<div id="ldg"><p id="ldgm" role="status">عم يفتح الأسئلة…</p><button class="btn hide" id="ldgr">جرّب كمان مرة</button></div>
+<div id="ldg"><p id="ldgm" role="status">عم يفتح الأسئلة…</p><button class="btn hide" id="ldgr">جرّب كمان مرة</button><div id="ldv" hidden><h2>أكّد إيميلك ليفتح الموقع</h2><p>بعتنالك رسالة على <b id="ldve" dir="ltr"></b>. افتحها واكبس الرابط اللي فيها، وبعدها ارجع لهون. إذا ما لقيتها، شوف البريد المزعج (Spam).</p><p id="ldvn" role="status" class="muted"></p><div class="row"><button class="btn" id="ldvc">أكّدته، افتح الموقع</button><button class="btn ghost" id="ldvs">ابعتها كمان مرة</button><button class="btn ghost" id="ldvo">الإيميل غلط، ابدأ من جديد</button></div></div></div>
 <div id="land">
 <section class="lh"><div><h1>ادرس المعلومة، وبعدها حلّ سؤالها</h1>
  <p class="lp">بنك أسئلة لامتحان التصنيفي وامتحان الامتياز بفلسطين. قبل كل سؤال بيطلعلك صندوق قصير فيه الفكرة اللي بيسأل عنها، وبعد الحل بتقرا الشرح.</p>
@@ -443,7 +443,7 @@ footer .sign::before{display:none}
 </main>
 
 <script src="data/acct_cfg.js?v=3"></script>
-<script src="data/acct.js?v=5"></script>
+<script src="data/acct.js?v=6"></script>
 <script>
 /* the app itself: started once the questions are loaded */
 window.BOOT=function(){
