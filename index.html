@@ -224,7 +224,6 @@ html[data-pen=erase] mark.hl{cursor:cell;outline:1px dashed var(--bad)}
 .hlbar{position:fixed;right:18px;bottom:18px;z-index:45}
 .hlbar .fab{touch-action:none;-webkit-user-select:none;user-select:none}.hlbar.drag .fab{cursor:grabbing;transform:scale(1.1);box-shadow:0 0 0 3px var(--glow),0 18px 40px -10px #000c}
 .hlbar.lt .pal{right:auto;left:0;transform-origin:0 100%}.hlbar.dn .pal{bottom:auto;top:66px;transform-origin:100% 0}.hlbar.dn.lt .pal{transform-origin:0 0}
-#wm{position:fixed;inset:0;pointer-events:none;z-index:28;background-repeat:repeat}html.gate #wm,html.load #wm{display:none}
 .fab{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--s1);box-shadow:0 10px 30px -10px #000a;display:grid;place-items:center;cursor:pointer;padding:0;overflow:hidden;transition:box-shadow .15s}
 .fab svg{width:18px;height:40px;transform:rotate(38deg)}.fab .fo svg{opacity:.9}.fab[data-on]{box-shadow:0 0 0 3px var(--glow),0 10px 30px -10px #000a}
 .pal{position:absolute;right:0;bottom:66px;width:min(340px,calc(100vw - 24px));background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:10px 14px 14px;box-shadow:0 24px 60px -18px #000d;display:grid;gap:12px;transform-origin:100% 100%;animation:palin .16s ease-out}
@@ -464,7 +463,6 @@ footer .sign::before{display:none}
  <button id="hltog" class="fab" aria-label="القلم والهايلايت" aria-expanded="false"></button>
 </div>
 <div class="hltip hide" id="hltip"></div>
-<div id="wm" aria-hidden="true"></div>
 <footer><div class="sign">د. مهند حمد</div>
  <div class="ctt">للتواصل معي</div>
  <div class="ctc"><a href="https://www.instagram.com/dr.mhn.d/" target="_blank" rel="noopener" aria-label="صفحتي على إنستغرام dr.mhn.d"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg><span dir="ltr">@dr.mhn.d</span></a>
@@ -1030,11 +1028,6 @@ let FABMV=0;{const B=$("#hlbar"),F=$("#hltog"),KF="pbank-fab-v1",S0=56;let d=nul
  const end=()=>{if(!d)return;if(d.m){const r=F.getBoundingClientRect();try{localStorage.setItem(KF,JSON.stringify([r.left/innerWidth,r.top/innerHeight]))}catch(x){}FABMV=Date.now()}B.classList.remove("drag");d=null};
  F.addEventListener("pointerup",end);F.addEventListener("pointercancel",end);
  F.addEventListener("dblclick",e=>{try{localStorage.removeItem(KF)}catch(x){}Object.assign(B.style,{left:"",top:"",right:"",bottom:""});B.classList.remove("lt","dn")});}
-/* faint username watermark over the questions */
-{const W=$("#wm");let k="";const draw=()=>{const n=(window.ACCT&&ACCT.who&&ACCT.who())||"",c=getComputedStyle(document.body).color,key=n+"|"+c;if(key===k)return;k=key;if(!n){W.style.backgroundImage="none";return}
- const x=s=>s.replace(/[&<>"']/g,ch=>"&#"+ch.charCodeAt(0)+";"),svg=`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="180"><g transform="rotate(-24 150 90)" fill="${c}" fill-opacity=".11" font-family="system-ui,sans-serif" font-weight="700" font-size="17" text-anchor="middle"><text x="150" y="80" direction="ltr">${x(n)}</text><text x="150" y="102" font-size="11" font-weight="500">بنك أسئلة الوفاء</text></g></svg>`;
- W.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`};
- draw();document.addEventListener("acctpaint",()=>setTimeout(draw));new MutationObserver(()=>setTimeout(draw,50)).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class"]});}
 function palOpen(on){const P=$("#inkpal");P.hidden=!on;$("#hltog").setAttribute("aria-expanded",on);if(on)palDraw()}
 document.addEventListener("click",e=>{
  if(Date.now()-SKIPCLICK<450&&!e.target.closest("#hlbar,.wbt")){SKIPCLICK=0;e.preventDefault();e.stopPropagation();return}
