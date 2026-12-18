@@ -121,7 +121,10 @@ let later=false,due=0;
 function sync(){if(!ok||!S||S.exp||!app)return Promise.resolve(false);if(busy)return busy.then(()=>dirty?sync():state==="ok");clearTimeout(timer);timer=0;set("sync");
  busy=(async()=>{try{for(let i=0;;i++){try{later=false;await once();break}catch(e){if(i<4&&(e.status==="FAILED_PRECONDITION"||e.status==="ALREADY_EXISTS"||e.status==="ABORTED"))continue;throw e}}last=Date.now();set("ok");stat();reserve();return true}
  catch(e){dirty=true;if(EXP.test(e.code)&&S){S.exp=1;put(K_U,S);set("exp")}else{set(e.code==="NET"?"off":"err");clearTimeout(timer);timer=setTimeout(sync,6e4)}return false}finally{busy=null}})();return busy}
-function touch(k){if(!ok||!S||S.exp||!(k in KEYS))return;dirty=true;const w=C.wait||(/sessions/.test(k)?6e4:15e3),at=Date.now()+w;if(!timer||at<due){clearTimeout(timer);due=at;timer=setTimeout(()=>{timer=0;sync()},w)}paint()}
+/* leaving the page or switching apps saves at once, so nothing waits on a button */
+const flush=()=>{if(dirty&&ok&&S&&!S.exp&&app)sync()};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});addEventListener("pagehide",flush);
+function touch(k){if(!ok||!S||S.exp||!(k in KEYS))return;dirty=true;const w=C.wait||(/sessions/.test(k)?2e4:2500),at=Date.now()+w;if(!timer||at<due){clearTimeout(timer);due=at;timer=setTimeout(()=>{timer=0;sync()},w)}paint()}
 const PULL=()=>{if(S&&!S.exp&&!app&&held()){if(!$("#ldv").hidden)start1();return}if(S&&(dirty||later||Date.now()-last>(C.pull||3e4)))sync()};
 function wipe(){for(const k in KEYS)LS.removeItem(k);["pbank-ink-v1","pbank-tool-v1",K_U,K_B,K_P,K_R,K_S].forEach(k=>LS.removeItem(k))}
 

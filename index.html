@@ -472,7 +472,7 @@ footer .sign::before{display:none}
 </main>
 
 <script src="data/acct_cfg.js?v=3"></script>
-<script src="data/acct.js?v=8"></script>
+<script src="data/acct.js?v=9"></script>
 <script>
 /* the app itself: started once the questions are loaded */
 window.BOOT=function(){
@@ -559,7 +559,7 @@ function setPart(p){if(R&&!R.done)persist();clearInterval(tick);R=null;RES=null;
  H=ld(KH,{});MH=ld(KM,{});SS=ld(KS,{});Object.keys(SS).forEach(k=>{if(/^bl:/.test(k)||(/^day:/.test(k)&&k!=="day:"+dkey()+":all"))delete SS[k]});AT=ld(KA,[]);WR=ld(KW,{});DL=ld(KDL,{});LV=ld(KLV,1);DUR=ld(KD,P.dur);
  if(!P.IX){P.IX={};P.HX={};Q.forEach((q,i)=>{P.IX[id(q)]=i;P.HX[hk(id(q))]=i});P.mm=PT==="b"?boardModels():internModels()}
  IX=P.IX;HX=P.HX;MODELS=P.mm.M;MT=P.mm.N;NM=MODELS.length;src="all";sel=new Set(Object.keys(T));
- document.querySelectorAll("#part [data-part]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.part===PT));$("#foot").textContent=P.foot+" · نسخة 19.12";st(KPT,PT)}
+ document.querySelectorAll("#part [data-part]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.part===PT));$("#foot").textContent=P.foot+" · نسخة 19.12b";st(KPT,PT)}
 const fmtD=t=>new Date(t).toLocaleDateString("ar",{day:"numeric",month:"long"})+" · "+new Date(t).toLocaleTimeString("ar",{hour:"numeric",minute:"2-digit"});
 const pc=p=>p>=75?"var(--ok)":p>=55?"var(--amb)":"var(--bad)";
 
