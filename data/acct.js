@@ -86,6 +86,10 @@ const gate=on=>document.documentElement.classList.toggle("gate",on);
 
 /* ---------- questions ----------
    bank/meta + bank/<version>-<n>: readable only with a signed-in account. A copy is kept on the device (IndexedDB) so it opens fast and offline; signing out deletes it. */
+/* drawings and boards: ink/<uid>, a gzip copy next to the progress document, merged by the page (newest wins per paragraph or board) */
+const FI=FS.replace(/users\/$/,"ink/");
+const ink={async get(){if(!ok||!S||S.exp||!app)return null;try{const d=await req(FI+S.uid,{headers:{Authorization:"Bearer "+await idTok()}});return await unpack(d.fields.d.bytesValue)}catch(e){if(e.status==="NOT_FOUND"||e.status===404)return{};throw e}},
+ async put(o){if(!ok||!S||S.exp)return;const p=await pack(o);if(p.length*.75>1e6)throw err("TOO_BIG");await req(FI+S.uid,{method:"PATCH",headers:{Authorization:"Bearer "+await idTok(),"Content-Type":"application/json"},body:JSON.stringify({fields:{d:{bytesValue:p}}})})}};
 const FB=FS.replace(/users\/$/,"bank/"),DBN="pbank-bank";
 const idb=(m,f)=>new Promise((res,rej)=>{const r=indexedDB.open(DBN,1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onerror=()=>rej(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction("s",m),q=f(t.objectStore("s"));t.oncomplete=()=>{d.close();res(q.result)};t.onerror=t.onabort=()=>{d.close();rej(t.error)}}});
 const bget=async i=>(await req(FB+i,{headers:{Authorization:"Bearer "+await idTok()}})).fields,meta=async()=>{const f=await bget("meta");return{v:f.v.stringValue,n:+f.n.integerValue}};
@@ -114,7 +118,7 @@ function sync(){if(!ok||!S||S.exp||!app)return Promise.resolve(false);if(busy)re
  catch(e){dirty=true;if(EXP.test(e.code)&&S){S.exp=1;put(K_U,S);set("exp")}else{set(e.code==="NET"?"off":"err");clearTimeout(timer);timer=setTimeout(sync,6e4)}return false}finally{busy=null}})();return busy}
 function touch(k){if(!ok||!S||S.exp||!(k in KEYS))return;dirty=true;const w=C.wait||(/sessions/.test(k)?6e4:15e3),at=Date.now()+w;if(!timer||at<due){clearTimeout(timer);due=at;timer=setTimeout(()=>{timer=0;sync()},w)}paint()}
 const PULL=()=>{if(S&&!S.exp&&!app&&held()){if(!$("#ldv").hidden)start1();return}if(S&&(dirty||later||Date.now()-last>(C.pull||3e4)))sync()};
-function wipe(){for(const k in KEYS)LS.removeItem(k);[K_U,K_B,K_P,K_R,K_S].forEach(k=>LS.removeItem(k))}
+function wipe(){for(const k in KEYS)LS.removeItem(k);["pbank-ink-v1","pbank-tool-v1",K_U,K_B,K_P,K_R,K_S].forEach(k=>LS.removeItem(k))}
 
 /* ---------- screens ---------- */
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -156,7 +160,7 @@ async function submit(f){const v=i=>(D.querySelector(i)||{}).value||"",e=v("#ace
  try{
   if(f==="nm"){const t=await idTok(),o=S.nm?nkey(S.nm):"",k=nkey(N);if(!await claim(t,S.uid,k))throw err("NAME_TAKEN");await rename(t,N);if(o&&o!==k&&await holder(o)===S.uid)await release(t,o);S.nm=N;put(K_U,S);ask="";wait=false;paint();stat();return tell("تم حفظ اسم المستخدم.")}
   if(f==="fg"){try{await auth("sendOobCode",{requestType:"PASSWORD_RESET",email:e})}catch(x){if(x.code!=="EMAIL_NOT_FOUND")throw x}wait=false;return tell("إذا الإيميل إله حساب، وصله رابط هلأ. شوف كمان البريد المزعج (Spam).")}
-  if(f==="del"){const j=await auth("signInWithPassword",{email:S.em,password:p,returnSecureToken:true});if(busy)await busy;for(const k of[await ekey(S.em),S.nm&&nkey(S.nm)])if(k)await release(j.idToken,k);await req(FT+"/"+S.uid,{method:"DELETE",headers:{Authorization:"Bearer "+j.idToken}});await req(FS+S.uid,{method:"DELETE",headers:{Authorization:"Bearer "+j.idToken}});await auth("delete",{idToken:j.idToken});leave();return}
+  if(f==="del"){const j=await auth("signInWithPassword",{email:S.em,password:p,returnSecureToken:true});if(busy)await busy;for(const k of[await ekey(S.em),S.nm&&nkey(S.nm)])if(k)await release(j.idToken,k);await req(FT+"/"+S.uid,{method:"DELETE",headers:{Authorization:"Bearer "+j.idToken}});await req(FI+S.uid,{method:"DELETE",headers:{Authorization:"Bearer "+j.idToken}}).catch(()=>{});await req(FS+S.uid,{method:"DELETE",headers:{Authorization:"Bearer "+j.idToken}});await auth("delete",{idToken:j.idToken});leave();return}
   if(f==="up"){const ek=await ekey(e),nk=nkey(N);if(await holder(nk))throw err("NAME_TAKEN");if(await holder(ek))throw err("EMAIL_EXISTS");const j=await auth("signUp",{email:e,password:p,returnSecureToken:true});let nn=N;try{await claim(j.idToken,j.localId,ek);if(!await claim(j.idToken,j.localId,nk))throw 0;await rename(j.idToken,N)}catch(x){nn=""}auth("sendOobCode",{requestType:"VERIFY_EMAIL",idToken:j.idToken}).catch(()=>{});const r=await entered(j,false,keep,nn,Date.now());wait=false;return tell("تم! حسابك جاهز."+(nn?"":" بس اسم المستخدم ما انحفظ، ضيفه من هون.")+(r||!app?"":" بس لسا ما زبط الحفظ، رح يحاول لحاله."),!r&&app)}
   const j=await auth("signInWithPassword",{email:e,password:p,returnSecureToken:true});if(S&&S.exp&&j.localId!==S.uid)throw err("OTHER_ACCOUNT");
   let vf=true,cr=0,un=j.displayName||"";try{const u=await auth("lookup",{idToken:j.idToken});vf=!!u.users[0].emailVerified;un=u.users[0].displayName||un;cr=+u.users[0].createdAt}catch(x){}
@@ -175,7 +179,7 @@ async function act(a,b){
 async function open(m){note="";ask="";if(m)mode=m;draw();if(!D.open)D.showModal();if(S&&!S.exp)try{if(await seen()&&!ask&&!wait)draw()}catch(e){}}
 let adm=null;
 async function admin(el){if(!isAdm())return app.home();if(adm)return adm(el);el.innerHTML="";const s=document.createElement("script");s.src="data/admin.js?v=2";s.onload=()=>{adm=e=>window.ADMIN(e,{list,parts:app.parts});if(isAdm())adm(el)};s.onerror=()=>{el.textContent="ما قدرت أفتح اللوحة. تأكد من النت وجرّب كمان مرة."};document.head.append(s)}
-window.ACCT={merge,touch,admin,reset(ks){if(S){put(K_R,[...new Set([...(get(K_R)||[]),...ks])]);touch(ks[0])}},ready(a){app=a},start(files){const b=$("#acb");if(!ok){b.remove();const H=document.documentElement.classList;if(H.contains("load")&&!S)return files();H.remove("load");H.add("gate");document.querySelectorAll("[data-acopen]").forEach(x=>{x.disabled=true;x.textContent="حدّث المتصفح لتقدر تدخل"});return}
+window.ACCT={merge,touch,admin,ink,reset(ks){if(S){put(K_R,[...new Set([...(get(K_R)||[]),...ks])]);touch(ks[0])}},ready(a){app=a},start(files){const b=$("#acb");if(!ok){b.remove();const H=document.documentElement.classList;if(H.contains("load")&&!S)return files();H.remove("load");H.add("gate");document.querySelectorAll("[data-acopen]").forEach(x=>{x.disabled=true;x.textContent="حدّث المتصفح لتقدر تدخل"});return}
  gate(!S);document.addEventListener("click",e=>{const x=e.target.closest("[data-acopen]");if(x)open(x.dataset.acopen)});
  /* signed in or out in another tab */
  addEventListener("storage",e=>{if(e.key===K_U&&!e.newValue===!!S){if(app)app.drop();location.reload()}});
