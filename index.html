@@ -559,7 +559,7 @@ function setPart(p){if(R&&!R.done)persist();clearInterval(tick);R=null;RES=null;
  H=ld(KH,{});MH=ld(KM,{});SS=ld(KS,{});Object.keys(SS).forEach(k=>{if(/^bl:/.test(k)||(/^day:/.test(k)&&k!=="day:"+dkey()+":all"))delete SS[k]});AT=ld(KA,[]);WR=ld(KW,{});DL=ld(KDL,{});LV=ld(KLV,1);DUR=ld(KD,P.dur);
  if(!P.IX){P.IX={};P.HX={};Q.forEach((q,i)=>{P.IX[id(q)]=i;P.HX[hk(id(q))]=i});P.mm=PT==="b"?boardModels():internModels()}
  IX=P.IX;HX=P.HX;MODELS=P.mm.M;MT=P.mm.N;NM=MODELS.length;src="all";sel=new Set(Object.keys(T));
- document.querySelectorAll("#part [data-part]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.part===PT));$("#foot").textContent=P.foot;st(KPT,PT)}
+ document.querySelectorAll("#part [data-part]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.part===PT));$("#foot").textContent=P.foot+" · نسخة 19.12";st(KPT,PT)}
 const fmtD=t=>new Date(t).toLocaleDateString("ar",{day:"numeric",month:"long"})+" · "+new Date(t).toLocaleTimeString("ar",{hour:"numeric",minute:"2-digit"});
 const pc=p=>p>=75?"var(--ok)":p>=55?"var(--amb)":"var(--bad)";
 
@@ -1066,7 +1066,9 @@ function pickDay(g,n,ex){if(n<=0)return[];const cm=new Set(PT==="b"?MODELS[curMo
    What is left of a day is still unsolved, so it simply comes first the next day, and new ones fill up to the day's number. */
 let MI=null;const modelOf=i=>{if(!MI||MI.n!==NM){MI={n:NM};MODELS.forEach((m,k)=>m.forEach(x=>{if(MI[x]===undefined)MI[x]=k}))}return MI[i]};
 function seqPick(n,ex){const out=[];for(const pass of[0,1])for(let k=0;k<NM&&out.length<n;k++)for(const i of MODELS[k]){if(out.length>=n)break;const q=Q[i],h=hk(id(q));if(ex.has(h)||(!pass&&H[id(q)]))continue;ex.add(h);out.push(h)}return out}
-function getPlan(){const d=today(),L0=LVS[LV]||LVS[1];
+function getPlan(){const d=today(),L0=LVS[LV]||LVS[1],dk=dayKey()+":all";
+ /* a mixed day session from before the questions went in order (it can come back from another device) */
+ if(SS[dk]&&/تشكيلة/.test(SS[dk].title||"")){delete SS[dk];st(KS,SS)}
  if(!d.plan||d.plan.v!==2||d.plan.lv!==LV||!d.plan.sq){const dn=new Set(d.dn||[]),keep=planIds(d.plan).filter(h=>dn.has(h)),ex=new Set(keep);
   d.plan={v:2,lv:LV,sq:1,sets:{seq:keep.concat(seqPick(Math.max(0,L0.q-keep.length),ex))}};d.dn=d.dn||[];
   Object.keys(SS).forEach(k=>{if(k.startsWith(dayKey()+":"))delete SS[k]});st(KS,SS);st(KDL,DL)}
