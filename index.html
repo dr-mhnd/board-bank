@@ -710,10 +710,10 @@ function view(v){if(document.documentElement.classList.contains("gate"))return;V
 function meta(q,exam){const r=reps(q);return`<span class="tag">${T[q.t]}</span>${isCase(q)?`<span class="case">حالة سريرية</span>`:""}${wb(q)}${exam?"":`${r>1?`<span class="rep">تكرر ${r} مرات</span>`:""}<span class="src">${PT==="i"||isUni(q)?esc(q.s):isPast(q)?"امتحان "+esc(q.s):"سؤال مشابه"}</span>${q.k?`<span class="src" title="ما في مفتاح رسمي لهاد السؤال؛ الجواب محلول ومراجَع طبياً">بدون مفتاح رسمي</span>`:""}`}`}
 function bar(name,c,n){const p=Math.round(c/n*100);return`<div class="tb"><span>${name}</span><span class="m"><i style="width:${p}%;background:${pc(p)}"></i></span><span>${p}% (${c}/${n})</span></div>`}
 function sessKeys(){return Object.keys(SS).filter(k=>SS[k]&&SS[k].ids&&SS[k].ids.length)}
-function contHTML(k){const s=SS[k],n=s.ids.length,a=s.ans.filter(x=>x!==null).length,p=Math.round(a/n*100);
+function contHTML(k){const s=SS[k];if(!s||!s.ids)return"";const n=s.ids.length,a=s.ans.filter(x=>x!==null).length,p=Math.round(a/n*100);
  return`<div class="cont"><span class="ring" style="--p:${p}"></span><div><b>${esc(s.title)}</b><span>حليت ${a} من ${n}${s.exam?" · العلامة بتطلع لما تسلّم":""}${s.exam&&s.left?` · باقي ${Math.round(s.left/60000)} دقيقة`:""} · ${fmtD(s.d)}</span></div><span class="sp"></span><button class="btn" data-res="${k}">كمّل</button></div>`}
 
-function drawHome(){setTimeout(animGauges,40);
+function drawHome(){setTimeout(animGauges,40);getPlan();/* builds the day first: it may drop a stale day session */
  let tc=0,tn=0,cnt=0;const by={};
  Q.forEach(q=>{const h=H[id(q)];if(!h)return;cnt++;const s=by[q.t]||(by[q.t]={c:0,n:0});s.c+=h[1];s.n+=h[0];tc+=h[1];tn+=h[0]});
  /* answers inside an exam not handed in yet count as solved too (they are graded when it is handed in) */
@@ -1062,33 +1062,33 @@ function pickDay(g,n,ex){if(n<=0)return[];const cm=new Set(PT==="b"?MODELS[curMo
  c.sort((a,b)=>a[0]-b[0]);const cap=G[g].length>3?Math.ceil(n*.3):n,by={},out=[],rest=[];
  c.forEach(([,i])=>{const tp=Q[i].t;if(out.length<n&&(by[tp]||0)<cap){by[tp]=(by[tp]||0)+1;out.push(i)}else rest.push(i)});
  return out.concat(rest.slice(0,n-out.length)).map(i=>hk(id(Q[i])))}
-/* a new day starts with what was left of the last day's plan; new questions only fill up to the day's number */
-function carry(){const tk=dkey(),k=Object.keys(DL).filter(x=>x<tk&&DL[x].plan&&DL[x].plan.v===2).sort().pop();if(!k)return null;
- const p=DL[k],dn=new Set(p.dn||[]),o={};for(const g in p.plan.sets)o[g]=p.plan.sets[g].filter(h=>!dn.has(h)&&HX[h]!==undefined);return{sets:o,all:planIds(p.plan)}}
+/* The day's questions walk through the models in order: the first questions not solved yet, model 1 then 2 and so on.
+   What is left of a day is still unsolved, so it simply comes first the next day, and new ones fill up to the day's number. */
+let MI=null;const modelOf=i=>{if(!MI||MI.n!==NM){MI={n:NM};MODELS.forEach((m,k)=>m.forEach(x=>{if(MI[x]===undefined)MI[x]=k}))}return MI[i]};
+function seqPick(n,ex){const out=[];for(const pass of[0,1])for(let k=0;k<NM&&out.length<n;k++)for(const i of MODELS[k]){if(out.length>=n)break;const q=Q[i],h=hk(id(q));if(ex.has(h)||(!pass&&H[id(q)]))continue;ex.add(h);out.push(h)}return out}
 function getPlan(){const d=today(),L0=LVS[LV]||LVS[1];
- if(!d.plan||d.plan.v!==2||d.plan.lv!==LV){const cy=d.plan?null:carry(),old=d.plan&&d.plan.v===2?d.plan.sets:cy?cy.sets:{},dn=new Set(d.dn||[]),ex=new Set(planIds(d.plan).concat(cy?cy.all:[])),gs=Object.keys(G),sets={};
-  let left=L0.q;
-  gs.forEach((g,i)=>{const n=i===gs.length-1?left:Math.round(L0.q*W[g]/100);left-=n;
-   const o=(old[g]||[]).slice().sort((a,b)=>dn.has(b)-dn.has(a)),keep=o.slice(0,Math.max(n,o.filter(h=>dn.has(h)).length));
-   sets[g]=keep.concat(pickDay(g,n-keep.length,ex))});
-  d.plan={v:2,lv:LV,sets};d.dn=d.dn||[];
+ if(!d.plan||d.plan.v!==2||d.plan.lv!==LV||!d.plan.sq){const dn=new Set(d.dn||[]),keep=planIds(d.plan).filter(h=>dn.has(h)),ex=new Set(keep);
+  d.plan={v:2,lv:LV,sq:1,sets:{seq:keep.concat(seqPick(Math.max(0,L0.q-keep.length),ex))}};d.dn=d.dn||[];
   Object.keys(SS).forEach(k=>{if(k.startsWith(dayKey()+":"))delete SS[k]});st(KS,SS);st(KDL,DL)}
  return d.plan}
+/* "نموذج 3" or "نموذج 3 و4" for the day's questions */
+function planModels(pl){const ks=[...new Set(planIds(pl).map(h=>HX[h]).filter(i=>i!==undefined).map(modelOf).filter(k=>k!==undefined))].sort((a,b)=>a-b);
+ return ks.length?"نموذج "+ks.map(k=>k+1).join(" و"):""}
 /* called for every answered question, wherever it was answered */
 function dayDone(qid,ok){const h=hk(qid),d=today();if(!planIds(d.plan).includes(h)||(d.dn||[]).includes(h))return;(d.dn=d.dn||[]).push(h);if(ok)d.dc=(d.dc||0)+1;st(KDL,DL)}
 /* a day that was missed is not owed: every day has only its own tasks, so unfinished sessions of earlier days are dropped */
 const dayKey=()=>"day:"+dkey();
 /* one mixed task: questions of all subjects shuffled together */
 function startDay(){const pl=getPlan(),k=dayKey()+":all",dn=new Set(today().dn||[]);if(SS[k])return resume(k);
- const all=planIds(pl);let l=all.filter(h=>!dn.has(h));if(!l.length)l=all;l=shuf(l.map(h=>HX[h]).filter(i=>i!==undefined));if(!l.length)return;
- begin({key:k,title:"مهمة اليوم · تشكيلة",exam:false,list:l,back:{daily:1}})}
+ const all=planIds(pl);let l=all.filter(h=>!dn.has(h));if(!l.length)l=all;l=l.map(h=>HX[h]).filter(i=>i!==undefined);if(!l.length)return;
+ begin({key:k,title:"مهمة اليوم"+(planModels(pl)?" · "+planModels(pl):""),exam:false,list:l,back:{daily:1}})}
 function todayWrong(){const s=new Set(today().dn||[]);return Object.keys(WR).filter(k=>IX[k]!==undefined&&s.has(hk(k)))}
 function tasksFor(d,isToday){const L0=LVS[LV]||LVS[1],pl=d.plan;
  if(!pl)return[{p:Math.min(1,(d.q||0)/L0.q)}];
  if(pl.v!==2){const lk=[...new Set(pl.boxes.map(b=>b.split("|")[1]).filter(x=>x!=="_"))],te=lk.filter(x=>(d.lsk||[]).includes(x)).length;
   return[{p:pl.boxes.filter(b=>(SB[pl.k]||[]).includes(b)).length/Math.max(1,pl.boxes.length)},{p:te/Math.max(1,lk.length)},{p:d.fcT||(lk.length&&te>=lk.length)?1:0}]}
  const dn=new Set(d.dn||[]),ids=planIds(pl),n=ids.length,v=ids.filter(h=>dn.has(h)).length;
- const t=[{id:"mix",ic:"🧩",b:`تشكيلة اليوم: ${n} سؤال من كل المواد`,s:v>=n?"خلّصتها 👏":v?`باقي ${n-v}، كمّل من وين وقفت`:"المعلومة أول، وبعدها سؤالها",v,g:Math.max(1,n),go:"dg",gr:"all"}];
+ const t=[{id:"mix",ic:"🧩",b:`أسئلة اليوم: ${n} سؤال بالترتيب${pl.sq&&planModels(pl)?" من "+planModels(pl):""}`,s:v>=n?"خلّصتها 👏":v?`باقي ${n-v}، كمّل من وين وقفت`:"المعلومة أول، وبعدها سؤالها",v,g:Math.max(1,n),go:"dg",gr:"all"}];
  const all=t.every(x=>x.v>=x.g),wr=isToday?todayWrong().length:0,fcT=d.fcT||0;
  if(!wr&&!fcT)t.push({id:"fc",ic:"🃏",b:"راجع غلطك من أسئلة اليوم",s:all?"ما عليك غلط من أسئلة اليوم 👌":dn.size?"لهلأ ما غلطت 👌":"بتجهز لما تبلّش تحل",v:all?1:0,g:1,go:"fc",none:1});
  else t.push({id:"fc",ic:"🃏",b:`راجع غلطك من أسئلة اليوم (${wr} كرت)`,s:"فلاش كاردز: اقلب الكرت واحفظ المعلومة",v:fcT,g:fcT+wr,go:"fc"});
@@ -1119,7 +1119,7 @@ function dailyHTML(cnt,md){const d=today(),pl=getPlan(),t=tasksFor(d,1),sc=daySc
  <div class="tops">${tops.map(x=>`<button class="tp ${x.ok?"ok":""}" dir="rtl" data-dgo="dg" data-g="${grpOf(x.k)}">${x.ok?"✓ ":""}${esc(x.n)} (${x.c})</button>`).join("")}</div>
  <div class="daily"><div>${t.map(x=>`<button class="task ${x.ok?"ok":""}" data-dgo="${x.go}" data-g="${x.gr||""}"><span class="ck">${x.ok?"✓":x.ic}</span><span class="tx"><b>${x.b}</b><small>${x.s}</small><span class="tbar"><i style="width:${Math.round(x.p*100)}%"></i></span></span><span class="tn">${x.none?(x.ok?"✓":"—"):`${Math.min(x.v,x.g)}/${x.g}`}</span></button>`).join("")}
  ${sc>=100?`<div class="dallok">🎉 خلّصت كل مهام اليوم! كمّل إذا بدك، أو ارتاح، بكرا في مهام جديدة.</div>`:""}
- <p class="muted dnote">الأسئلة اللي ما بتلحق تحلها بتترحّل لليوم اللي بعده، وبينضاف عليها أسئلة جديدة لحد ما يكمل عدد اليوم.</p></div>
+ <p class="muted dnote">أسئلة اليوم بتمشي بالترتيب على النماذج: بتخلّص نموذج وبعدها اللي بعده. اللي ما بتلحق تحله بيضل لبكرا، وبينضاف عليه أسئلة جديدة لحد ما يكمل عدد اليوم.</p></div>
  <div class="gauges"><div class="gauge gbig">${gaugeSVG(sc,{id:"d",aria:"إنجاز اليوم"})}<div class="lbl">إنجاز اليوم</div><div class="sub">${t.filter(x=>x.ok).length} من ${t.length} مهام</div>
   <div class="week">${days.map(x=>`<div class="${x.td?"td":""}" title="${x.v}%"><i class="${x.v?"":"z"}" style="height:${Math.max(4,x.v*.46)}px"></i><span>${x.n}</span></div>`).join("")}</div></div>
   <div class="gauge">${gaugeSVG(allP,{id:"t",small:1,aria:"إنجازك الكلي"})}<div class="lbl">إنجازك الكلي</div><div class="sub">أسئلة ونماذج</div></div>
