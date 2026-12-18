@@ -712,11 +712,13 @@ function meta(q,exam){const r=reps(q);return`<span class="tag">${T[q.t]}</span>$
 function bar(name,c,n){const p=Math.round(c/n*100);return`<div class="tb"><span>${name}</span><span class="m"><i style="width:${p}%;background:${pc(p)}"></i></span><span>${p}% (${c}/${n})</span></div>`}
 function sessKeys(){return Object.keys(SS).filter(k=>SS[k]&&SS[k].ids&&SS[k].ids.length)}
 function contHTML(k){const s=SS[k],n=s.ids.length,a=s.ans.filter(x=>x!==null).length,p=Math.round(a/n*100);
- return`<div class="cont"><span class="ring" style="--p:${p}"></span><div><b>${esc(s.title)}</b><span>حليت ${a} من ${n}${s.exam&&s.left?` · باقي ${Math.round(s.left/60000)} دقيقة`:""} · ${fmtD(s.d)}</span></div><span class="sp"></span><button class="btn" data-res="${k}">كمّل</button></div>`}
+ return`<div class="cont"><span class="ring" style="--p:${p}"></span><div><b>${esc(s.title)}</b><span>حليت ${a} من ${n}${s.exam?" · العلامة بتطلع لما تسلّم":""}${s.exam&&s.left?` · باقي ${Math.round(s.left/60000)} دقيقة`:""} · ${fmtD(s.d)}</span></div><span class="sp"></span><button class="btn" data-res="${k}">كمّل</button></div>`}
 
 function drawHome(){setTimeout(animGauges,40);
  let tc=0,tn=0,cnt=0;const by={};
  Q.forEach(q=>{const h=H[id(q)];if(!h)return;cnt++;const s=by[q.t]||(by[q.t]={c:0,n:0});s.c+=h[1];s.n+=h[0];tc+=h[1];tn+=h[0]});
+ /* answers inside an exam not handed in yet count as solved too (they are graded when it is handed in) */
+ {const pend=new Set();for(const k in SS){const s=SS[k];if(s&&s.exam&&s.ids)s.ids.forEach((x,c)=>{if(s.ans[c]!=null&&!H[x]&&IX[x]!==undefined)pend.add(x)})}cnt+=pend.size}
  const md=Object.keys(MH).length,wn=wrongN(),sk=sessKeys();
  const past=Q.filter(isPast),pb={};past.forEach(q=>pb[q.t]=(pb[q.t]||0)+1);const mx=Math.max(1,...Object.values(pb));
  $("#v-home").innerHTML=`
